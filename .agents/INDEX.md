@@ -6,16 +6,14 @@ should treat the copied files as plain instructions. Plugin skills are listed, n
 ## Skills
 | Skill | Why listed | Where | Last used here |
 |---|---|---|---|
-| grill-me | core | copied: .agents/skills/grill-me/SKILL.md | 2026-10-16 |
-| superpowers:brainstorming | core | listed only (install from its plugin) | 2026-10-16 |
+| grill-me | core | copied: .agents/skills/grill-me/SKILL.md | never in this repo |
+| superpowers:brainstorming | core | listed only (install from its plugin) | never in this repo |
 | superpowers:writing-plans | core | listed only (install from its plugin) | never in this repo |
 | superpowers:verification-before-completion | core | listed only (install from its plugin) | never in this repo |
-| anthropic-skills:deep-research | used here | listed only (install from its plugin) | 2026-10-16 |
-| design:user-research | used here | listed only (install from its plugin) | 2026-10-16 |
 
 ## Agents
 | Agent | Where | Last used here |
 |---|---|---|
-| general-purpose | built-in / plugin | 2026-10-16 |
+| (none recorded in this repo) | | |
 
 See `.agents/TOOLS.md` for plugins and MCP servers.
