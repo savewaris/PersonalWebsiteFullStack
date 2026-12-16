@@ -490,3 +490,14 @@
   background: var(--accent-glow);
 }
 
+
+.statePill {
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  font-weight: 500;
+  vertical-align: middle;
+}

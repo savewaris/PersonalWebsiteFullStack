@@ -1,12 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import { FaEdit, FaExternalLinkAlt, FaGithub, FaVideo, FaImages, FaLock, FaGlobe } from 'react-icons/fa';
-import { useAdminCrud, useQuickAddParam } from '@/lib/useAdminCrud';
+import { FaEdit, FaExternalLinkAlt, FaGithub, FaVideo, FaImages, FaLock, FaGlobe, FaEye, FaEyeSlash, FaStar, FaRegStar } from 'react-icons/fa';
+import { useAdminCrud, useQuickAddParam, toggleAdminFlag } from '@/lib/useAdminCrud';
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader';
 import { DeleteConfirmModal } from '@/components/admin/DeleteConfirmModal';
 import { RowActions } from '@/components/admin/RowActions';
-import { StatusToggleButtons } from '@/components/admin/StatusToggleButtons';
 import { SortableTable, SortableRow, SortableHandleTh } from '@/components/admin/SortableTable';
 import { ProjectFormModal, type ProjectFormData } from './ProjectFormModal';
 import styles from '@/components/admin/admin.module.css';
@@ -155,6 +154,8 @@ export default function ProjectsClient({ initialProjects }: { initialProjects: P
                     <td>
                       <div style={{ fontWeight: 600, color: 'var(--text-primary)', marginBottom: '3px' }}>
                         {project.title}
+                        {project.isFeatured && <span className={styles.statePill}>Featured</span>}
+                        {!project.isVisible && <span className={styles.statePill}>Hidden</span>}
                       </div>
                       <div
                         style={{
@@ -233,10 +234,21 @@ export default function ProjectsClient({ initialProjects }: { initialProjects: P
                     </td>
                     <td>
                       <div className={styles.tableActions}>
-                        <StatusToggleButtons item={project} endpoint="/api/projects" setItems={setItems} />
                         <RowActions
                         itemName={project.title}
                         primary={{ label: 'Edit', icon: <FaEdit size={13} aria-hidden="true" />, onClick: () => handleOpenEdit(project) }}
+                        menu={[
+                          {
+                            label: project.isVisible ? 'Hide from site' : 'Show on site',
+                            icon: project.isVisible ? <FaEyeSlash size={13} aria-hidden="true" /> : <FaEye size={13} aria-hidden="true" />,
+                            onClick: () => toggleAdminFlag('/api/projects', project, 'isVisible', setItems),
+                          },
+                          {
+                            label: project.isFeatured ? 'Unfeature' : 'Feature',
+                            icon: project.isFeatured ? <FaRegStar size={13} aria-hidden="true" /> : <FaStar size={13} aria-hidden="true" />,
+                            onClick: () => toggleAdminFlag('/api/projects', project, 'isFeatured', setItems),
+                          },
+                        ]}
                         onDelete={() => setDeletingItem(project)}
                         deleteLabel="Delete project"
                       />
