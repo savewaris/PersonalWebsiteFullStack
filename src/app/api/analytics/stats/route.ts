@@ -143,7 +143,7 @@ export async function GET(request: Request) {
       timeseriesMap[dateKey].clicks += 1;
     });
 
-    const timeseries = Object.values(timeseriesMap).map((entry) => ({
+    const timeseries = Object.values(timeseriesMap).sort((a, b) => a.date.localeCompare(b.date)).map((entry) => ({
       date: entry.date,
       views: entry.views,
       visitors: entry.visitors.size,

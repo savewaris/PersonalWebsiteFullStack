@@ -10,6 +10,7 @@ const WINDOW_MS = 60 * 1000; // 1 minute
 
 function checkRateLimit(ip: string): { allowed: boolean; retryAfterSec?: number } {
   const now = Date.now();
+  for (const [key, r] of rateLimitMap) if (now > r.resetTime) rateLimitMap.delete(key); // prune expired entries
   const record = rateLimitMap.get(ip);
 
   if (!record || now > record.resetTime) {

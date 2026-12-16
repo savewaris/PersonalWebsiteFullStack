@@ -1,4 +1,4 @@
-import { apiSuccess, apiError, requireAuthSession } from '@/lib/api-utils';
+import { apiSuccess, apiError, requireAuthSession, handleDbError } from '@/lib/api-utils';
 
 interface RawTopicItem {
   name: string;
@@ -204,6 +204,6 @@ export async function GET(request: Request) {
 
     return apiSuccess({ query: searchQuery, type, results });
   } catch (err: any) {
-    return apiError('Failed to fetch live web recommendations', 500, err?.message);
+    return handleDbError('Failed to fetch live web recommendations', err);
   }
 }

@@ -1,6 +1,6 @@
 import { prisma } from '@/lib/prisma';
 import { saveResumeFile, removeResumeFile, isPdf, MAX_RESUME_BYTES } from '@/lib/resume-files';
-import { apiSuccess, apiError, parseJsonBody, requireAuthSession, revalidatePortfolioData } from '@/lib/api-utils';
+import { apiSuccess, apiError, parseJsonBody, requireAuthSession, revalidatePortfolioData, handleDbError } from '@/lib/api-utils';
 
 export async function PUT(
   request: Request,
@@ -71,7 +71,7 @@ export async function PUT(
     revalidatePortfolioData();
     return apiSuccess(updated);
   } catch (err: any) {
-    return apiError('Failed to update resume', 500, err?.message);
+    return handleDbError('Failed to update resume', err);
   }
 }
 
@@ -99,6 +99,6 @@ export async function DELETE(
     revalidatePortfolioData();
     return apiSuccess({ deleted: true, id });
   } catch (err: any) {
-    return apiError('Failed to delete resume', 500, err?.message);
+    return handleDbError('Failed to delete resume', err);
   }
 }
