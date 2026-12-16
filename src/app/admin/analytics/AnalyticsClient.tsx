@@ -72,18 +72,30 @@ export default function AnalyticsClient({ initialData }: { initialData: Analytic
   const [range, setRange] = useState<string>(initialData.range || '30d');
   const [trafficFilter, setTrafficFilter] = useState<'real' | 'all' | 'test'>('real');
   const [isLoading, setIsLoading] = useState(false);
+  const [fetchError, setFetchError] = useState<string | null>(null);
+  // null until mounted so SSR and first client render match (no Date.now() during hydration)
+  const [now, setNow] = useState<number | null>(null);
+  useEffect(() => {
+    const t = setTimeout(() => setNow(Date.now()), 0);
+    return () => clearTimeout(t);
+  }, []);
   const [hoveredPoint, setHoveredPoint] = useState<{ date: string; views: number; visitors: number; clicks: number } | null>(null);
 
   const fetchStats = async (selectedRange: string = range, selectedFilter: 'real' | 'all' | 'test' = trafficFilter) => {
     setIsLoading(true);
+    setFetchError(null);
     try {
       const res = await fetch(`/api/analytics/stats?range=${selectedRange}&filter=${selectedFilter}`);
       if (res.ok) {
         const json = await res.json();
         setData(json.data || json);
+        setNow(Date.now());
+      } else {
+        setFetchError(`Failed to load analytics (HTTP ${res.status})`);
       }
     } catch (err) {
       console.error('Failed to fetch analytics:', err);
+      setFetchError('Failed to load analytics');
     } finally {
       setIsLoading(false);
     }
@@ -110,7 +122,8 @@ export default function AnalyticsClient({ initialData }: { initialData: Analytic
   const maxViews = Math.max(...data.timeseries.map((t) => t.views), 1);
 
   const formatRelativeTime = (isoString: string) => {
-    const diffSec = Math.floor((Date.now() - new Date(isoString).getTime()) / 1000);
+    if (now === null) return new Date(isoString).toISOString().slice(0, 10);
+    const diffSec = Math.max(0, Math.floor((now - new Date(isoString).getTime()) / 1000));
     if (diffSec < 60) return `${diffSec}s ago`;
     if (diffSec < 3600) return `${Math.floor(diffSec / 60)}m ago`;
     if (diffSec < 86400) return `${Math.floor(diffSec / 3600)}h ago`;
@@ -119,6 +132,7 @@ export default function AnalyticsClient({ initialData }: { initialData: Analytic
 
   return (
     <div className={styles.container}>
+      {fetchError && <div role="alert" style={{ color: 'var(--danger)', marginBottom: 12 }}>{fetchError}</div>}
       <AdminPageHeader
         title="Visitor Analytics & Telemetry"
         description="Cookieless, privacy-friendly telemetry capturing pageviews, referrers, and outbound conversion clicks."

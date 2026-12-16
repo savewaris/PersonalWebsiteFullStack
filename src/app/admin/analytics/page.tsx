@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/prisma';
+import { safeQuery } from '@/lib/safe-query';
 import AnalyticsClient from './AnalyticsClient';
 
 export const revalidate = 0;
@@ -8,7 +9,7 @@ async function fetchInitialAnalyticsData() {
   const whereClause = { createdAt: { gte: startDate }, trafficType: 'real' };
 
   const [pageViews, clicks, recentPageViews, recentClicks] = await Promise.all([
-    prisma.pageView.findMany({
+    safeQuery(prisma.pageView.findMany({
       where: whereClause,
       select: {
         id: true,
@@ -21,8 +22,8 @@ async function fetchInitialAnalyticsData() {
         createdAt: true,
       },
       orderBy: { createdAt: 'asc' },
-    }),
-    prisma.clickEvent.findMany({
+    }), []),
+    safeQuery(prisma.clickEvent.findMany({
       where: whereClause,
       select: {
         id: true,
@@ -35,8 +36,8 @@ async function fetchInitialAnalyticsData() {
         createdAt: true,
       },
       orderBy: { createdAt: 'asc' },
-    }),
-    prisma.pageView.findMany({
+    }), []),
+    safeQuery(prisma.pageView.findMany({
       where: { trafficType: 'real' },
       take: 15,
       orderBy: { createdAt: 'desc' },
@@ -50,8 +51,8 @@ async function fetchInitialAnalyticsData() {
         trafficType: true,
         createdAt: true,
       },
-    }),
-    prisma.clickEvent.findMany({
+    }), []),
+    safeQuery(prisma.clickEvent.findMany({
       where: { trafficType: 'real' },
       take: 15,
       orderBy: { createdAt: 'desc' },
@@ -64,7 +65,7 @@ async function fetchInitialAnalyticsData() {
         trafficType: true,
         createdAt: true,
       },
-    }),
+    }), []),
   ]);
 
   const totalViews = pageViews.length;

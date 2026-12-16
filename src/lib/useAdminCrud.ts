@@ -45,7 +45,7 @@ export function useAdminCrud<T extends Identifiable>(initialItems: T[], endpoint
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
         });
-        const resData = await res.json();
+        const resData = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(resData.error || 'Failed to update item');
 
         setItems((prev) => prev.map((item) => (item.id === editingItem.id ? resData : item)));
@@ -56,7 +56,7 @@ export function useAdminCrud<T extends Identifiable>(initialItems: T[], endpoint
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
         });
-        const resData = await res.json();
+        const resData = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(resData.error || 'Failed to create item');
 
         setItems((prev) => [resData, ...prev]);
@@ -79,7 +79,7 @@ export function useAdminCrud<T extends Identifiable>(initialItems: T[], endpoint
     try {
       const res = await fetch(`${endpoint}/${id}`, { method: 'DELETE' });
       if (!res.ok) {
-        const resData = await res.json();
+        const resData = await res.json().catch(() => ({}));
         throw new Error(resData.error || 'Failed to delete item');
       }
 
