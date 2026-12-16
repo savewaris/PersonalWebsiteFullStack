@@ -439,6 +439,7 @@
   .segmentBtn,
   .rangeGroup .rangeButton {
     flex: 1;
+    min-height: 44px;
     justify-content: center;
   }
 }
