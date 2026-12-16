@@ -11,7 +11,7 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
   return (
     <StaggerItem id="skills" className={`${styles.bentoItem} ${styles.span2}`}>
       <h2 className={styles.bentoTitle}>Core Skills</h2>
-      <div className={styles.bentoScrollArea} style={{ maxHeight: '300px' }}>
+      <div className={styles.bentoScrollArea} style={{ maxHeight: '300px' }} tabIndex={0} role="region" aria-label="Core skills list">
         <div className={styles.skillsGrid} style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px' }}>
           {skills.map((skill) => (
             <div key={skill.id} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
