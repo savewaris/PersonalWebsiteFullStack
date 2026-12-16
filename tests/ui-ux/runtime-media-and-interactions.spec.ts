@@ -43,6 +43,8 @@ test.describe('Runtime media & interactions on "/"', () => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     await page.waitForLoadState('networkidle');
     const tab = page.getByRole('tab', { name: /Full-Stack/ });
+    // The projects section only renders when the DB has projects (absent in CI).
+    test.skip((await tab.count()) === 0, 'no projects section rendered');
     await tab.scrollIntoViewIfNeeded();
     await tab.click();
     await expect(tab).toHaveAttribute('aria-selected', 'true');
