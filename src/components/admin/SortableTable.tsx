@@ -105,7 +105,7 @@ export function SortableTable<T extends Identifiable & { order?: number }>({
         onDragEnd={handleDragEnd}
       >
         <SortableContext items={items.map((i) => i.id)} strategy={verticalListSortingStrategy}>
-          <table className={className}>{children}</table>
+          <table className={[className, styles.cards].filter(Boolean).join(" ")}>{children}</table>
         </SortableContext>
       </DndContext>
       {error &&
