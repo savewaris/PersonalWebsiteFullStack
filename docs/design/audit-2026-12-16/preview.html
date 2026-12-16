@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PersonalWebsite design audit 2026-12-16 – Current vs Proposed</title>
+<style>
+:root{--bg:#000;--bg2:#0A0A0A;--t3:rgba(255,255,255,.04);--t4:rgba(255,255,255,.08);--tx:#EDEDED;--tx2:#878787;--ac:#5e6ad2;--bd:rgba(255,255,255,.08);--or:#ff8a1f;--ok:#34d399;--dg:#ef4444}
+*{box-sizing:border-box}body{margin:0;background:#111;color:var(--tx);font:14px/1.5 Inter,system-ui,sans-serif;padding:24px;max-width:1100px;margin:auto}
+h1{font:600 24px Outfit,Inter,sans-serif;margin:0 0 4px}h2{font:600 17px Outfit,Inter;margin:0}.sub{color:#aaa;margin:0 0 16px}
+.note{background:#1b1b1b;border:1px solid #333;border-radius:10px;padding:12px 14px;margin:10px 0;color:#ccc}.note b{color:#fff}
+.card{background:#181818;border:1px solid #2a2a2a;border-radius:14px;padding:16px;margin:18px 0}
+.hd{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.id{background:var(--or);color:#000;font-weight:700;border-radius:6px;padding:2px 8px;font-size:12px}
+.sev{font-size:11px;border:1px solid #444;border-radius:20px;padding:1px 8px;color:#bbb}
+.sw{display:inline-flex;background:#000;border:1px solid #333;border-radius:20px;padding:2px;margin-left:auto}
+.sw button{background:none;border:0;color:#aaa;padding:4px 14px;border-radius:18px;cursor:pointer;font:inherit;transition:background .2s,color .2s}
+.sw button.on{background:var(--ac);color:#fff}
+.stage{background:#050505;border:1px solid #2a2a2a;border-radius:12px;padding:16px;overflow:auto}
+.lbl{position:relative}.lbl::after{content:attr(data-f);position:absolute;top:-9px;right:-6px;background:var(--or);color:#000;font:700 10px Inter;padding:1px 6px;border-radius:5px;z-index:3}
+.cur .lbl::after{display:none}
+ul.ch{margin:8px 0 0;padding-left:18px;color:#bbb}
+.dec{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;align-items:center}.dec label{border:1px solid #444;border-radius:8px;padding:4px 12px;cursor:pointer;transition:transform .12s,background .2s}.dec label:active{transform:scale(.95)}
+.dec input{display:none}.dec input:checked+span{color:#000}.dec label:has(input:checked){background:var(--ok);color:#000;border-color:var(--ok)}
+.dec textarea{flex:1 1 100%;background:#0d0d0d;border:1px solid #333;border-radius:8px;color:#eee;padding:8px;font:inherit;min-height:44px}
+/* mock UI */
+.m{background:var(--bg);border:1px solid var(--bd);border-radius:14px;color:var(--tx)}.m *{box-sizing:border-box}
+.pill{font-size:11px;border-radius:6px;padding:1px 7px;background:var(--t4)}.red{background:rgba(239,68,68,.25);color:#fca5a5}
+.btn{background:#fff;color:#000;border:0;border-radius:8px;padding:6px 12px;font:600 12px Inter;cursor:pointer;transition:transform .12s}.btn:active{transform:scale(.95)}
+.ib{width:28px;height:28px;border-radius:7px;border:1px solid var(--bd);background:var(--t3);color:var(--tx);display:inline-grid;place-items:center;cursor:pointer;font-size:12px;transition:transform .12s,background .2s}.ib:active{transform:scale(.9)}.ib:hover{background:var(--t4)}
+.nav{width:48px;padding:10px 6px;display:flex;flex-direction:column;gap:6px}.nav .ni{height:34px;border-radius:9px;display:flex;align-items:center;gap:10px;padding:0 9px;color:var(--tx2);cursor:pointer;white-space:nowrap;overflow:hidden;transition:background .2s,width .25s}
+.nav .ni.a{background:var(--t4);color:#fff}.nav .ni span{opacity:0}
+.nav.lab{width:170px}.nav.lab .ni span{opacity:1}
+.skills{width:300px;padding:14px}.bar{height:5px;background:var(--t4);border-radius:5px;margin:5px 0 12px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),#9aa4ff);width:0;transition:width .8s}
+.gridd{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.dc{padding:12px;min-height:90px;border-radius:12px;border:1px solid var(--bd);background:var(--bg2);overflow:hidden}.dc h4{margin:0 0 6px;font:600 13px Outfit}.dc p{margin:3px 0;color:var(--tx2);font-size:12px}
+.tr{display:grid;grid-template-columns:20px 1.3fr 1fr auto;gap:10px;align-items:center;padding:8px;border-bottom:1px solid var(--bd)}
+.menu{position:absolute;right:0;top:32px;background:#161616;border:1px solid var(--bd);border-radius:10px;padding:4px;z-index:5;width:150px;display:none}.menu div{padding:6px 8px;border-radius:6px;cursor:pointer;font-size:12px}.menu div:hover{background:var(--t4)}
+.tip{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);background:#000;border:1px solid #444;border-radius:6px;padding:2px 8px;font-size:11px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}.ib:hover .tip,.ib:focus-visible .tip{opacity:1}
+.copy{position:sticky;bottom:12px;background:var(--ac);color:#fff;border:0;border-radius:12px;padding:12px 20px;font:600 14px Inter;cursor:pointer;float:right;box-shadow:0 8px 24px #000a;transition:transform .12s}.copy:active{transform:scale(.96)}
+.rm .rmo{transition:none!important}
+</style></head><body>
+<h1>PersonalWebsite – design audit, Current vs Proposed</h1>
+<p class="sub">Home page + admin screens · 2026-12-16 · 7 fixes. Pick Fix / Skip / Later on each card, add a note if you want something extra, then press <b>Copy decisions</b> at the bottom and paste it to me.</p>
+
+<div class="note"><b>How to read this.</b> "Current" mockups are redrawn by hand from real screenshots of the live site and the local admin (dashboard and Projects at desktop width, 2026-12-16), so they are approximations, not pixel copies. "Proposed" is my suggested change, built with the project's own colours (#000/#0A0A0A, accent #5e6ad2, Inter/Outfit). Orange <b style="background:var(--or);color:#000;padding:0 5px;border-radius:4px">F-xx</b> tags mark what changed. Everything on the stage is clickable. Hover the icons, open menus, press buttons.</div>
+<div class="note"><b>NOT CHECKED:</b> phone/tablet/foldable widths (the browser would not resize), light/dark theme, keyboard walkthrough of dialogs, motion on the real app, the design-critique / ux-copy / accessibility-review skills (not run), and the real admin edit dialogs. The Next.js "1 issue" badge is a dev-mode indicator with no console error behind it, so it has no card.</div>
+
+<label class="note" style="display:block"><input type="checkbox" id="rm"> <b>Reduce motion</b> demo – turn on to see every animation below become an instant change (how the real site should behave with the OS setting).</label>
+
+<!-- F-01 -->
+<div class="card" data-id="F-01"><div class="hd"><span class="id">F-01</span><h2>Home: label the left navigation</h2><span class="sev">Medium · effort S</span>
+<span class="sw"><button class="on" data-v="cur">Current</button><button data-v="pro">Proposed</button></span></div>
+<p class="sub" style="margin:0 0 8px">Problem: the side rail is icons only; a first-time visitor must guess what each icon does (Nielsen: recognition over recall).</p>
+<div class="stage cur" id="s1"><div class="m" style="display:flex;width:420px;height:200px">
+<div class="nav lbl" id="nv" data-f="F-01"><div class="ni a">🏠<span>Home</span></div><div class="ni">🛠<span>Skills</span></div><div class="ni">🗂<span>Projects</span></div><div class="ni">💼<span>Experience</span></div><div class="ni">✉️<span>Contact</span></div></div>
+<div style="padding:16px;color:var(--tx2);font-size:12px">Hover or focus the rail (Proposed) to expand with text labels. On touch screens the labels stay visible under each icon.</div></div></div>
+<ul class="ch"><li>Rail expands on hover/focus to show the section name; stays icon-only otherwise.</li><li>Every icon gets an aria-label and a visible focus ring.</li><li>Mobile bottom bar shows icon + 10px label.</li></ul>
+<div class="dec"><label><input type="radio" name="F-01" value="Fix"><span>Fix</span></label><label><input type="radio" name="F-01" value="Skip"><span>Skip</span></label><label><input type="radio" name="F-01" value="Later"><span>Later</span></label><textarea placeholder="Note / extra request (optional)"></textarea></div></div>
+
+<!-- F-02 -->
+<div class="card" data-id="F-02"><div class="hd"><span class="id">F-02</span><h2>Home: Core Skills without a nested scroll box</h2><span class="sev">Medium · effort S</span>
+<span class="sw"><button class="on" data-v="cur">Current</button><button data-v="pro">Proposed</button></span></div>
+<p class="sub" style="margin:0 0 8px">Problem: skills sit in a 300px scroll area inside the page, so some are hidden until you scroll inside the box; scroll-in-scroll is awkward on touch.</p>
+<div class="stage cur" id="s2"><div class="m skills lbl" data-f="F-02"><h4 style="margin:0 0 8px;font:600 15px Outfit">Core Skills</h4><div id="sk"></div><button class="btn" id="more" style="display:none;width:100%;background:var(--t4);color:#fff">Show all 23 skills</button></div></div>
+<ul class="ch"><li>Show the top 8 by proficiency, bars animate to their value on first view.</li><li>"Show all 23 skills" expands the card in place (height animates), no inner scrollbar.</li></ul>
+<div class="dec"><label><input type="radio" name="F-02" value="Fix"><span>Fix</span></label><label><input type="radio" name="F-02" value="Skip"><span>Skip</span></label><label><input type="radio" name="F-02" value="Later"><span>Later</span></label><textarea placeholder="Note / extra request (optional)"></textarea></div></div>
+
+<!-- F-03 -->
+<div class="card" data-id="F-03"><div class="hd"><span class="id">F-03</span><h2>Admin dashboard: Analytics card header</h2><span class="sev">Medium · effort S</span>
+<span class="sw"><button class="on" data-v="cur">Current</button><button data-v="pro">Proposed</button></span></div>
+<p class="sub" style="margin:0 0 8px">Problem: the title wraps to 3 lines beside a red "52 clicks" badge and an unlabelled "1902"; the numbers have no meaning without reading the body.</p>
+<div class="stage cur" id="s3"><div class="m dc lbl" data-f="F-03" style="width:260px" id="an"></div></div>
+<ul class="ch"><li>Title on one line ("Analytics"), two labelled stats: <b>1,902 views</b> · <b>52 clicks</b>.</li><li>Red is reserved for errors; clicks use the neutral pill.</li></ul>
+<div class="dec"><label><input type="radio" name="F-03" value="Fix"><span>Fix</span></label><label><input type="radio" name="F-03" value="Skip"><span>Skip</span></label><label><input type="radio" name="F-03" value="Later"><span>Later</span></label><textarea placeholder="Note / extra request (optional)"></textarea></div></div>
+
+<!-- F-04 -->
+<div class="card" data-id="F-04"><div class="hd"><span class="id">F-04</span><h2>Admin dashboard: even cards, readable lists</h2><span class="sev">Low · effort S</span>
+<span class="sw"><button class="on" data-v="cur">Current</button><button data-v="pro">Proposed</button></span></div>
+<p class="sub" style="margin:0 0 8px">Problem: list items are cut mid-word ("Bachelor of Science (Mahid…", "Nutrin — Smart Nutrition As…") and card heights differ.</p>
+<div class="stage cur" id="s4"><div class="gridd lbl" data-f="F-04" id="g4"></div></div>
+<ul class="ch"><li>Equal-height cards (grid rows stretch), two-line clamp instead of one-line cut, full text in the tooltip.</li><li>Each card gets a "View all →" link; empty cards say what to do ("No messages yet").</li></ul>
+<div class="dec"><label><input type="radio" name="F-04" value="Fix"><span>Fix</span></label><label><input type="radio" name="F-04" value="Skip"><span>Skip</span></label><label><input type="radio" name="F-04" value="Later"><span>Later</span></label><textarea placeholder="Note / extra request (optional)"></textarea></div></div>
+
+<!-- F-05 -->
+<div class="card" data-id="F-05"><div class="hd"><span class="id">F-05</span><h2>Admin Projects: clearer row actions</h2><span class="sev">Medium · effort M</span>
+<span class="sw"><button class="on" data-v="cur">Current</button><button data-v="pro">Proposed</button></span></div>
+<p class="sub" style="margin:0 0 8px">Problem: each row has 5 small controls (drag, eye, star, Edit, ⋯) and the icons have no visible meaning.</p>
+<div class="stage cur" id="s5"><div class="m lbl" data-f="F-05" style="width:560px" id="pr"></div></div>
+<ul class="ch"><li>Keep drag + <b>Edit</b> visible; move Hide/Feature into the ⋯ menu with text labels.</li><li>A "Hidden" / "Featured" pill shows state, so the eye/star guess disappears.</li><li>Icon buttons get aria-labels and tooltips; the menu opens with a short fade/scale.</li></ul>
+<div class="dec"><label><input type="radio" name="F-05" value="Fix"><span>Fix</span></label><label><input type="radio" name="F-05" value="Skip"><span>Skip</span></label><label><input type="radio" name="F-05" value="Later"><span>Later</span></label><textarea placeholder="Note / extra request (optional)"></textarea></div></div>
+
+<!-- F-06 -->
+<div class="card" data-id="F-06"><div class="hd"><span class="id">F-06</span><h2>Admin Analytics: name the 3 unnamed controls</h2><span class="sev">Medium (accessibility) · effort S</span>
+<span class="sw"><button class="on" data-v="cur">Current</button><button data-v="pro">Proposed</button></span></div>
+<p class="sub" style="margin:0 0 8px">Problem: 3 buttons/links on the Analytics page have no text or aria-label, so a screen reader announces "button" only. (Which ones: refresh and the outbound-link icons; exact nodes to be confirmed when built.)</p>
+<div class="stage cur" id="s6"><div class="m lbl" data-f="F-06" style="width:360px;padding:12px;display:flex;gap:8px;align-items:center" id="an2"></div></div>
+<ul class="ch"><li>Add aria-label + tooltip: "Refresh analytics", "Open <i>target</i> in new tab".</li><li>Refresh icon spins while loading and the button is disabled.</li></ul>
+<div class="dec"><label><input type="radio" name="F-06" value="Fix"><span>Fix</span></label><label><input type="radio" name="F-06" value="Skip"><span>Skip</span></label><label><input type="radio" name="F-06" value="Later"><span>Later</span></label><textarea placeholder="Note / extra request (optional)"></textarea></div></div>
+
+<!-- F-07 -->
+<div class="card" data-id="F-07"><div class="hd"><span class="id">F-07</span><h2>Motion: press feedback + sliding active indicator</h2><span class="sev">Medium · effort M</span>
+<span class="sw"><button class="on" data-v="cur">Current</button><button data-v="pro">Proposed</button></span></div>
+<p class="sub" style="margin:0 0 8px">Problem: the admin sidebar highlight jumps instantly and most buttons give no press feedback. Quality bar: feedback within 100ms, transform/opacity only, 150–300ms, honours Reduce motion.</p>
+<div class="stage cur" id="s7"><div class="m lbl" data-f="F-07" style="width:220px;padding:8px;position:relative" id="sb"></div></div>
+<ul class="ch"><li>Click items: the highlight slides to the new item (200ms ease-out).</li><li>All buttons/rows scale to 0.96 on press (100ms) – try the button below.</li><li>With Reduce motion on, the slide becomes an instant change and press scale is removed.</li></ul>
+<button class="btn" style="margin:8px 0">Press me (Proposed press feedback)</button>
+<div class="dec"><label><input type="radio" name="F-07" value="Fix"><span>Fix</span></label><label><input type="radio" name="F-07" value="Skip"><span>Skip</span></label><label><input type="radio" name="F-07" value="Later"><span>Later</span></label><textarea placeholder="Note / extra request (optional)"></textarea></div></div>
+
+<div class="card"><h2>Test script (5 people, 10 minutes)</h2><ol class="ch"><li>"Find where you'd read about the author's projects." (watch the nav rail)</li><li>"How many skills does the author list?" (nested scroll)</li><li>In admin: "Hide a project from the public site." (row actions)</li><li>"How many visitors this month?" (analytics card)</li><li>Repeat with a screen reader on the Analytics page.</li></ol></div>
+
+<button class="copy" id="copy">Copy decisions</button><div style="clear:both;height:60px"></div>
+<pre id="out" style="background:#000;border:1px solid #333;border-radius:10px;padding:12px;white-space:pre-wrap;display:none"></pre>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rm=$('#rm');rm.onchange=()=>document.body.classList.toggle('rm',rm.checked);
+// switch per card
+$$('.card[data-id]').forEach(c=>{const st=c.querySelector('.stage');c.querySelectorAll('.sw button').forEach(b=>b.onclick=()=>{c.querySelectorAll('.sw button').forEach(x=>x.classList.toggle('on',x===b));st.classList.toggle('cur',b.dataset.v==='cur');render(c.dataset.id,b.dataset.v);});});
+const skills=[['Antigravity CLI',95],['HTML / CSS',95],['Git & GitHub',90],['Problem Solving',90],['Tailwind CSS',85],['Vercel',85],['Next',85],['React',85],['Opcode',80],['TypeScript',80],['REST API Design',80],['Next.js',80]];
+function render(id,v){
+ const pro=v==='pro';
+ if(id==='F-01'){$('#nv').classList.toggle('lab',false);$('#nv').onmouseenter=$('#nv').onfocusin=()=>{if(!$('#s1').classList.contains('cur'))$('#nv').classList.add('lab')};$('#nv').onmouseleave=()=>$('#nv').classList.remove('lab');}
+ if(id==='F-02'){const list=pro?skills.slice(0,8):skills;$('#sk').innerHTML=(pro?'':'<div style="max-height:190px;overflow:auto;padding-right:6px;border-right:2px solid #333">')+list.map(s=>`<div style="font-size:12px;display:flex;justify-content:space-between"><span>${s[0]}</span><span style="color:var(--tx2)">${s[1]}%</span></div><div class="bar" role="progressbar" aria-valuenow="${s[1]}"><i data-w="${s[1]}"></i></div>`).join('')+(pro?'':'</div>');$('#more').style.display=pro?'block':'none';$('#more').textContent='Show all 23 skills';$('#more').onclick=()=>{$('#sk').innerHTML=skills.map(s=>`<div style="font-size:12px;display:flex;justify-content:space-between"><span>${s[0]}</span><span style="color:var(--tx2)">${s[1]}%</span></div><div class="bar"><i style="width:${s[1]}%"></i></div>`).join('');$('#more').style.display='none'};setTimeout(()=>$$('#sk i[data-w]').forEach(i=>i.style.width=i.dataset.w+'%'),30);}
+ if(id==='F-03'){$('#an').innerHTML=pro?`<h4>Analytics</h4><div style="display:flex;gap:6px;margin:6px 0"><span class="pill">1,902 views</span><span class="pill">52 clicks</span></div><p>1902 pageviews recorded</p><p>52 outbound conversions</p>`:`<div style="display:flex;gap:6px;align-items:flex-start"><h4 style="width:90px">Analytics &amp; Telemetry</h4><span class="pill red">52 clicks</span><span class="pill">1902</span></div><p>1902 pageviews recorded</p><p>52 outbound conversions</p>`;}
+ if(id==='F-04'){const cards=[['Skills',['Antigravity CLI (95%)','HTML / CSS (95%)','Git & GitHub (90%)']],['Projects',['Nutrin — Smart Nutrition Assistant','Hexagonal Architecture & DDD Blueprint']],['Education',['Bachelor of Science (Mahidol University)']],['Messages',[]],['Experience',['Data Analyst Internship at G…']],['Languages',['English','Thai']]];
+  $('#g4').innerHTML=cards.map(c=>`<div class="dc" style="${pro?'':'height:'+(70+c[1].length*18)+'px'}"><h4>${c[0]}</h4>${c[1].length?c[1].map(t=>`<p title="${t}" style="${pro?'display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden':'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px'}">${t}</p>`).join(''):'<p>'+(pro?'No messages yet. Share your site to get some.':'No messages yet')+'</p>'}${pro?`<p style="color:#9aa4ff;cursor:pointer;margin-top:6px">View all →</p>`:''}</div>`).join('');$('#g4').style.alignItems=pro?'stretch':'start';}
+ if(id==='F-05'){const rows=['Hexagonal Architecture & DDD Blueprint','Personal Planner','Agent Second Brain'];$('#pr').innerHTML=rows.map((r,i)=>`<div class="tr"><span style="color:var(--tx2)">⠿</span><b style="font-size:13px">${r}${pro&&i==1?' <span class="pill">Featured</span>':''}${pro&&i==2?' <span class="pill">Hidden</span>':''}</b><span class="pill" style="width:fit-content">Next.js · TS</span><div style="display:flex;gap:6px;position:relative;align-items:center">${pro?'':'<button class="ib" aria-label="Toggle visibility"><span class="tip">Visibility</span>👁</button><button class="ib" aria-label="Toggle featured"><span class="tip">Featured</span>★</button>'}<button class="btn" style="background:var(--t4);color:#fff">✎ Edit</button><button class="ib" aria-label="More actions" onclick="const m=this.nextElementSibling;m.style.display=m.style.display==='block'?'none':'block'">⋯<span class="tip">More</span></button><div class="menu rmo">${pro?'<div>👁 Hide from site</div><div>★ Feature</div>':''}<div style="color:var(--dg)">🗑 Delete…</div></div></div></div>`).join('');}
+ if(id==='F-06'){$('#an2').innerHTML=pro?`<button class="ib" id="rf" aria-label="Refresh analytics" onclick="this.disabled=true;this.firstChild.style.animation='sp .8s linear 2';setTimeout(()=>{this.disabled=false;this.firstChild.style.animation=''},1600)"><span style="display:inline-block">⟳</span><span class="tip">Refresh analytics</span></button><span style="color:var(--tx2);font-size:12px">/projects</span><a class="ib" aria-label="Open /projects in new tab" style="text-decoration:none"><span>↗</span><span class="tip">Open /projects in new tab</span></a>`:`<button class="ib">⟳</button><span style="color:var(--tx2);font-size:12px">/projects</span><a class="ib" style="text-decoration:none">↗</a><span style="color:#fca5a5;font-size:11px;margin-left:auto">screen reader: "button" "link"</span>`;}
+ if(id==='F-07'){const items=['Dashboard','Analytics','Projects','Skills'];$('#sb').innerHTML=(pro?'<div id="ind" class="rmo" style="position:absolute;left:8px;right:8px;top:8px;height:32px;background:var(--t4);border-radius:8px;transition:transform .2s ease-out"></div>':'')+items.map((t,i)=>`<div data-i="${i}" style="position:relative;height:32px;margin-bottom:0;padding:0 10px;display:flex;align-items:center;border-radius:8px;cursor:pointer;${!pro&&i==0?'background:var(--t4)':''}">${t}</div>`).join('');$$('#sb [data-i]').forEach(e=>e.onclick=()=>{const i=+e.dataset.i;if(pro){$('#ind').style.transform=`translateY(${i*32}px)`}else{$$('#sb [data-i]').forEach(x=>x.style.background=x===e?'var(--t4)':'')}});}
+}
+['F-01','F-02','F-03','F-04','F-05','F-06','F-07'].forEach(id=>render(id,'cur'));
+const sty=document.createElement('style');sty.textContent='@keyframes sp{to{transform:rotate(360deg)}} .rm *{transition-duration:0s!important;animation-duration:0s!important}';document.head.append(sty);
+$('#copy').onclick=()=>{const out=$$('.card[data-id]').map(c=>{const id=c.dataset.id,v=(c.querySelector('input:checked')||{}).value||'(no decision)',n=c.querySelector('textarea').value.trim();return `${id} ${c.querySelector('h2').textContent}: ${v}${n?' — '+n:''}`}).join('\n');const o=$('#out');o.style.display='block';o.textContent=out;navigator.clipboard&&navigator.clipboard.writeText(out).catch(()=>{});$('#copy').textContent='Copied ✓';setTimeout(()=>$('#copy').textContent='Copy decisions',1500)};
+</script></body></html>
