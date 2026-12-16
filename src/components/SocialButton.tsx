@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { PortfolioIcon } from '@/components/PortfolioIcon';
 
 interface SocialButtonProps {
@@ -25,6 +25,8 @@ export function SocialButton({
   showPlatformLabel = false,
 }: SocialButtonProps) {
   const [copied, setCopied] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
 
   const handleCopy = async (e: React.MouseEvent) => {
     e.preventDefault();
@@ -33,7 +35,8 @@ export function SocialButton({
       const textToCopy = url.replace(/^mailto:/, '').replace(/^https?:\/\//, '');
       await navigator.clipboard.writeText(textToCopy);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      if (timer.current) clearTimeout(timer.current);
+      timer.current = setTimeout(() => setCopied(false), 2000);
     } catch (err) {
       console.error('Failed to copy to clipboard:', err);
     }
@@ -50,7 +53,6 @@ export function SocialButton({
           style={{
             cursor: 'pointer',
             border: 'none',
-            outline: 'none',
             background: 'inherit',
             color: 'inherit',
             display: 'inline-flex',

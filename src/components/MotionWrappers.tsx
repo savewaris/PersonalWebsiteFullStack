@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ReactNode, CSSProperties } from "react";
 
 export function FadeIn({
@@ -22,9 +22,10 @@ export function FadeIn({
     none: { x: 0, y: 0 },
   };
 
+  const reduce = useReducedMotion();
   return (
     <motion.div
-      initial={{ opacity: 0, ...directions[direction] }}
+      initial={reduce ? false : { opacity: 0, ...directions[direction] }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once: true, margin: "-100px" }}
       transition={{
@@ -50,10 +51,11 @@ export function StaggerContainer({
   style?: CSSProperties;
   id?: string;
 }) {
+  const reduce = useReducedMotion();
   return (
     <motion.div
       id={id}
-      initial="hidden"
+      initial={reduce ? false : "hidden"}
       whileInView="visible"
       viewport={{ once: true, margin: "-100px" }}
       variants={{
@@ -85,9 +87,11 @@ export function StaggerItem({
   style?: CSSProperties;
   id?: string;
 }) {
+  const reduce = useReducedMotion();
   return (
     <motion.div
       id={id}
+      initial={reduce ? false : undefined}
       variants={{
         hidden: { opacity: 0, y: 20 },
         visible: {

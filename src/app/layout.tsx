@@ -3,8 +3,17 @@ import { AnalyticsBeacon } from '@/components/AnalyticsBeacon';
 import { PostHogAnalytics } from '@/components/PostHogAnalytics';
 import './globals.css';
 
+function siteUrl() {
+  const raw = process.env.NEXT_PUBLIC_SITE_URL || 'https://waris.dev';
+  try {
+    return new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`);
+  } catch {
+    return new URL('https://waris.dev');
+  }
+}
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://waris.dev'),
+  metadataBase: siteUrl(),
   title: 'Waris Khamkaweepart | Full Stack Developer & Agentic Architect',
   description:
     'Portfolio of Waris Khamkaweepart, a Full Stack Developer building pixel-perfect, accessible, and performant web applications.',
@@ -30,7 +39,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="overflow-x-hidden w-full antialiased bg-background text-foreground">
+      <body>
         <AnalyticsBeacon />
         <PostHogAnalytics />
         {children}

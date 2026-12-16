@@ -15,7 +15,7 @@ function isLocalOrTestTraffic() {
   const isLocalhost = hostname === 'localhost' || hostname === '127.0.0.1';
   const urlParams = new URLSearchParams(window.location.search);
   const isTestParam = urlParams.get('test') === 'true' || urlParams.get('preview') === 'true';
-  const hasAdminCookie = document.cookie.includes('admin_token=');
+  const hasAdminCookie = document.cookie.includes('admin_session=');
   return isLocalhost || isTestParam || hasAdminCookie;
 }
 

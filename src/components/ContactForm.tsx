@@ -32,10 +32,10 @@ export default function ContactForm() {
     return (
         <div className={styles.container}>
             {status === 'success' ? (
-                <div className={styles.successMessage}>
+                <div className={styles.successMessage} role="status">
                     <h3>Message Sent!</h3>
                     <p>Thanks for reaching out. I&apos;ll get back to you soon.</p>
-                    <button onClick={() => setStatus('idle')} className={styles.resetButton}>Send Another Message</button>
+                    <button type="button" onClick={() => setStatus('idle')} className={styles.resetButton}>Send Another Message</button>
                 </div>
             ) : (
                 <form onSubmit={handleSubmit} className={styles.form}>
@@ -81,7 +81,7 @@ export default function ContactForm() {
                         {status === 'loading' ? 'Sending...' : 'Send Message'}
                     </button>
                     {status === 'error' && (
-                        <p className={styles.errorMessage}>Failed to send message. Please try again later.</p>
+                        <p className={styles.errorMessage} role="alert">Failed to send message. Please try again later.</p>
                     )}
                 </form>
             )}

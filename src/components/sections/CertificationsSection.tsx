@@ -1,6 +1,7 @@
 import { StaggerItem } from '@/components/MotionWrappers';
 import { PortfolioIcon } from '@/components/PortfolioIcon';
 import { resolveCertificationLogo } from '@/lib/resolve-certification-logo';
+import { ensureHttps } from '@/lib/url-utils';
 import { formatSafeDate } from '@/lib/format-utils';
 import { FaExternalLinkAlt } from 'react-icons/fa';
 import styles from '@/app/page.module.css';
@@ -22,7 +23,7 @@ export function CertificationsSection({ certifications }: CertificationsSectionP
         <h2 className={certStyles.sectionTitle}>
           <span>📜</span> Verified Certifications &amp; Credentials
         </h2>
-        <span className={styles.badgeCount}>{certifications.length} Credentials</span>
+        <span className={certStyles.badgeCount}>{certifications.length} Credentials</span>
       </div>
 
       <div className={certStyles.certGrid}>
@@ -63,7 +64,8 @@ export function CertificationsSection({ certifications }: CertificationsSectionP
 
                 {cert.credentialUrl && (
                   <a
-                    href={cert.credentialUrl}
+                    href={ensureHttps(cert.credentialUrl) ?? cert.credentialUrl}
+                    aria-label={`Verify ${cert.title}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={certStyles.verifyBtn}

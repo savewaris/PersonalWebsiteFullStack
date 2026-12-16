@@ -25,6 +25,25 @@
   --radius-sm: 8px;
   --radius-md: 16px;
   --radius-lg: 24px;
+  --radius-full: 9999px;
+
+  /* Shared semantic aliases used by modal/admin modules */
+  --bg-card: var(--bg-tertiary);
+  --bg-card-hover: var(--bg-elevated);
+  --border-subtle: var(--border);
+  --accent-primary: var(--accent);
+  --text-muted: var(--text-secondary);
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-2xl: 1.5rem;
+  --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 * {
