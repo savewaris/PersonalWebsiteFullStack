@@ -19,6 +19,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     "docs/.vitepress/dist/**",
     "docs/.vitepress/cache/**",
+    ".worktrees/**",
   ]),
 ]);
 
