@@ -161,6 +161,8 @@ h6 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
+  padding: 0 8px;
   min-width: 28px;
   min-height: 28px;
 }

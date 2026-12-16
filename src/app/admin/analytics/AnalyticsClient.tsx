@@ -187,7 +187,7 @@ export default function AnalyticsClient({ initialData }: { initialData: Analytic
                 className={`${styles.rangeButton} ${range === r ? styles.rangeButtonActive : ''}`}
                 onClick={() => handleRangeChange(r)}
               >
-                {r === '7d' ? '7 Days' : r === '30d' ? '30 Days' : r === '90d' ? '90 Days' : 'All Time'}
+                {r === 'all' ? 'All' : r}
               </button>
             ))}
           </div>
