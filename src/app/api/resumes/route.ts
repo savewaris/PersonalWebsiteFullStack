@@ -2,7 +2,8 @@ import { NextResponse } from 'next/server';
 import { writeFile, mkdir } from 'fs/promises';
 import path from 'path';
 import { prisma } from '@/lib/prisma';
-import { apiSuccess, apiError, requireAuthSession, revalidatePortfolioData } from '@/lib/api-utils';
+import { apiSuccess, apiError, requireAuthSession, parseJsonBody, revalidatePortfolioData } from '@/lib/api-utils';
+import { MAX_RESUME_BYTES } from '@/lib/resume-files';
 
 /**
  * Validates whether the incoming request is authenticated as admin
@@ -65,10 +66,13 @@ export async function POST(request: Request) {
     // Handle Multipart Form Upload (from Admin UI or CLI plugin)
     if (contentType.includes('multipart/form-data')) {
       const formData = await request.formData();
-      const file = formData.get('file') as File | null;
+      const file = formData.get('file');
 
-      if (!file) {
+      if (!(file instanceof File)) {
         return apiError('No file provided in form data', 400);
+      }
+      if (file.size > MAX_RESUME_BYTES) {
+        return apiError('Resume exceeds the 10MB limit', 400);
       }
 
       if (!file.type.includes('pdf') && !file.name.toLowerCase().endsWith('.pdf')) {
@@ -98,7 +102,9 @@ export async function POST(request: Request) {
       fileUrl = `/uploads/resumes/${fileName}`;
     } else {
       // Handle JSON payload (for external plugin adapter)
-      const body = await request.json();
+      const parsed = await parseJsonBody<Record<string, any>>(request);
+      if (parsed.error || !parsed.data) return apiError('Invalid JSON body', 400);
+      const body = parsed.data;
       if (!body.fileUrl) {
         return apiError('fileUrl is required for external JSON payload', 400);
       }

@@ -31,7 +31,7 @@ export async function POST(request: Request) {
     const userAgent = headers.get('user-agent') || '';
     const origin = headers.get('origin') || headers.get('host') || '';
     const cookieHeader = headers.get('cookie') || '';
-    const hasAdminSession = cookieHeader.includes('admin_token=');
+    const hasAdminSession = cookieHeader.includes('admin_session=true');
 
     // Run multi-signal domain classifier
     const { trafficType, isTest } = classifyTraffic({

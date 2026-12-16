@@ -40,9 +40,13 @@ export async function POST(request: Request) {
     const formData = await request.formData();
     
     // Check for single file or batch files
-    const singleFile = formData.get('file') as File | null;
-    const multiFiles = formData.getAll('files') as File[];
-    const rawFiles: File[] = multiFiles.length > 0 ? multiFiles : singleFile ? [singleFile] : [];
+    const singleFile = formData.get('file');
+    const multiFiles = formData.getAll('files');
+    const candidates = multiFiles.length > 0 ? multiFiles : singleFile ? [singleFile] : [];
+    if (candidates.some((c) => !(c instanceof File) || c.size === 0)) {
+      return apiError('Form fields "file"/"files" must be non-empty files.', 400);
+    }
+    const rawFiles = candidates as File[];
 
     if (rawFiles.length === 0) {
       return apiError('No file provided in form data. Expected "file" or "files" field.', 400);

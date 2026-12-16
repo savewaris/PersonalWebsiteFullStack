@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/prisma';
-import { apiSuccess, apiError, parseJsonBody, requireAuthSession, revalidatePortfolioData, ensureHttps } from '@/lib/api-utils';
+import { apiSuccess, apiError, parseJsonBody, requireAuthSession, revalidatePortfolioData, ensureHttps, handleDbError } from '@/lib/api-utils';
 
 export async function PUT(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const authError = await requireAuthSession();
@@ -22,7 +22,9 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
 
   let formattedUrl: string | undefined = undefined;
   if (data.url !== undefined) {
-    const isCopy = data.actionType === 'copy';
+    const existing = await prisma.socialLink.findUnique({ where: { id }, select: { actionType: true } });
+    if (!existing) return apiError('Record not found', 404);
+    const isCopy = (data.actionType ?? existing.actionType) === 'copy';
     formattedUrl = isCopy
       ? data.url.trim()
       : (data.url.includes('@') && !data.url.startsWith('mailto:') && !data.url.startsWith('http'))
@@ -46,7 +48,7 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
     revalidatePortfolioData();
     return apiSuccess(social);
   } catch (err: any) {
-    return apiError('Failed to update social link', 500, err?.message);
+    return handleDbError('Failed to update social link', err);
   }
 }
 
@@ -60,6 +62,6 @@ export async function DELETE(_request: Request, { params }: { params: Promise<{ 
     revalidatePortfolioData();
     return apiSuccess({ message: 'Social link deleted successfully' });
   } catch (err: any) {
-    return apiError('Failed to delete social link', 500, err?.message);
+    return handleDbError('Failed to delete social link', err);
   }
 }

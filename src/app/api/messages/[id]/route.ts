@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/prisma';
-import { apiSuccess, apiError, parseJsonBody, requireAuthSession, revalidatePortfolioData } from '@/lib/api-utils';
+import { apiSuccess, apiError, parseJsonBody, requireAuthSession, revalidatePortfolioData, handleDbError } from '@/lib/api-utils';
 
 export async function PUT(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const authError = await requireAuthSession();
@@ -20,7 +20,7 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
     revalidatePortfolioData();
     return apiSuccess(message);
   } catch (err: any) {
-    return apiError('Failed to update message status', 500, err?.message);
+    return handleDbError('Failed to update message status', err);
   }
 }
 
@@ -34,6 +34,6 @@ export async function DELETE(_request: Request, { params }: { params: Promise<{ 
     revalidatePortfolioData();
     return apiSuccess({ message: 'Message deleted successfully' });
   } catch (err: any) {
-    return apiError('Failed to delete message', 500, err?.message);
+    return handleDbError('Failed to delete message', err);
   }
 }

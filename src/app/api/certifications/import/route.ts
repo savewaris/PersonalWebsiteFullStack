@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { requireAuthSession, apiSuccess, apiError, revalidatePortfolioData, ensureHttps } from '@/lib/api-utils';
+import { requireAuthSession, parseJsonBody, apiSuccess, apiError, revalidatePortfolioData, ensureHttps } from '@/lib/api-utils';
 import { resolveCertificationLogo } from '@/lib/resolve-certification-logo';
 
 export interface RawImportCertItem {
@@ -105,7 +105,9 @@ export async function POST(request: Request) {
   if (authError) return authError;
 
   try {
-    const body = await request.json();
+    const parsed = await parseJsonBody<Record<string, any>>(request);
+    if (parsed.error || !parsed.data) return apiError('Invalid JSON body', 400);
+    const body = parsed.data;
     const { mode, csvData, jsonData, items, url, title, issuer } = body;
 
     const existingCerts = await prisma.certification.findMany({

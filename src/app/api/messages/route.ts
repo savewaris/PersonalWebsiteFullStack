@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/prisma';
-import { apiSuccess, apiError, parseJsonBody, requireAuthSession, revalidatePortfolioData } from '@/lib/api-utils';
+import { apiSuccess, apiError, parseJsonBody, requireAuthSession, revalidatePortfolioData, handleDbError } from '@/lib/api-utils';
 import { dispatchMessageNotification } from '@/lib/notifications';
 
 export async function GET() {
@@ -53,6 +53,6 @@ export async function POST(request: Request) {
     revalidatePortfolioData();
     return apiSuccess(newMessage, 201);
   } catch (err: any) {
-    return apiError('Failed to send message', 500, err?.message);
+    return handleDbError('Failed to send message', err);
   }
 }

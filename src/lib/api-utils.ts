@@ -19,6 +19,14 @@ export function apiError(message: string, status = 500, details?: unknown) {
   );
 }
 
+/** Maps Prisma failures to HTTP codes: P2025 -> 404, invalid values (NaN, Invalid Date) -> 400, else 500. */
+export function handleDbError(message: string, err: unknown) {
+  const e = err as { code?: string; name?: string; message?: string } | null;
+  if (e?.code === 'P2025') return apiError('Record not found', 404);
+  if (e?.name === 'PrismaClientValidationError') return apiError('Invalid field value in request', 400);
+  return apiError(message, 500, e?.message);
+}
+
 export function revalidatePortfolioData() {
   try {
     revalidatePath('/', 'page');

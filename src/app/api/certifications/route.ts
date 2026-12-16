@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/prisma';
-import { apiSuccess, apiError, parseJsonBody, requireAuthSession, revalidatePortfolioData, ensureHttps } from '@/lib/api-utils';
+import { apiSuccess, apiError, parseJsonBody, requireAuthSession, revalidatePortfolioData, ensureHttps, handleDbError } from '@/lib/api-utils';
 
 export async function GET() {
   try {
@@ -54,6 +54,6 @@ export async function POST(request: Request) {
     revalidatePortfolioData();
     return apiSuccess(cert, 201);
   } catch (err: any) {
-    return apiError('Failed to create certification', 500, err?.message);
+    return handleDbError('Failed to create certification', err);
   }
 }
