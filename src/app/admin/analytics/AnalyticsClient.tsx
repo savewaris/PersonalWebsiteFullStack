@@ -271,6 +271,11 @@ export default function AnalyticsClient({ initialData }: { initialData: Analytic
                     key={point.date}
                     onMouseEnter={() => setHoveredPoint(point)}
                     onMouseLeave={() => setHoveredPoint(null)}
+                    onFocus={() => setHoveredPoint(point)}
+                    onBlur={() => setHoveredPoint(null)}
+                    tabIndex={0}
+                    role="img"
+                    aria-label={`${point.date}: ${point.views} views, ${point.visitors} visitors, ${point.clicks} clicks`}
                     style={{
                       flex: 1,
                       height: `${heightPercent}%`,
@@ -341,7 +346,9 @@ export default function AnalyticsClient({ initialData }: { initialData: Analytic
                       href={link.targetUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      style={{ color: 'var(--text-muted)', display: 'inline-flex' }}
+                      aria-label={`Open ${link.elementText || link.targetUrl} in a new tab`}
+                      title="Open in a new tab"
+                      style={{ color: 'var(--text-muted)', display: 'inline-flex', minWidth: 24, minHeight: 24, alignItems: 'center', justifyContent: 'center' }}
                     >
                       <FaExternalLinkAlt size={10} />
                     </a>
