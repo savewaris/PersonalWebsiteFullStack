@@ -215,12 +215,12 @@ export default function ProjectsClient({ initialProjects }: { initialProjects: P
                     <td>
                       <div style={{ display: 'flex', gap: '8px', fontSize: '0.85rem' }}>
                         {project.demoUrl && (
-                          <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)' }} title="Open Demo">
+                          <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="admin-touch-link" aria-label={`Open live demo for ${project.title}`} style={{ color: 'var(--accent)' }} title="Open Demo">
                             <FaExternalLinkAlt />
                           </a>
                         )}
                         {project.repoUrl && (
-                          <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-secondary)' }} title="Open Repo">
+                          <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="admin-touch-link" aria-label={`Open repository for ${project.title}`} style={{ color: 'var(--text-secondary)' }} title="Open Repo">
                             <FaGithub />
                           </a>
                         )}

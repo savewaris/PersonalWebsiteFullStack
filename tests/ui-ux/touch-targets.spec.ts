@@ -1,21 +1,8 @@
 import { test, expect } from '@playwright/test';
+import type { Page } from '@playwright/test';
 
-/**
- * Touch Target & Interactive Usability Test Suite
- * Validates WCAG 2.5.8 (Target Size Minimum - 24x24px) & Apple/Google Usability Guidelines (≥44px touch area)
- * for standalone buttons, icon triggers, and interactive elements.
- */
-test.describe('Global Standards: Interactive Touch Targets & Usability', () => {
-  const routes = ['/', '/login'];
-
-  for (const route of routes) {
-    test(`Interactive controls on "${route}" should meet target size requirements`, async ({ page }, testInfo) => {
-      // Phones must meet the 44px guideline (design G-02); larger viewports keep the 24px WCAG 2.5.8 minimum.
-      const minSize = testInfo.project.name.startsWith('Mobile') ? 44 : 24;
-      await page.goto(route, { waitUntil: 'domcontentloaded' });
-      await page.waitForTimeout(800);
-
-      const undersizedElements = await page.evaluate((min) => {
+function findUndersized(page: Page, minSize: number) {
+  return page.evaluate((min) => {
         const issues: Array<{ tag: string; text: string; width: number; height: number; outerHTML: string }> = [];
         const interactiveElements = document.querySelectorAll('button, a, input:not([type="hidden"]), select, textarea, [role="button"]');
 
@@ -43,7 +30,25 @@ test.describe('Global Standards: Interactive Touch Targets & Usability', () => {
         });
 
         return issues;
-      }, minSize);
+  }, minSize);
+}
+
+/**
+ * Touch Target & Interactive Usability Test Suite
+ * Validates WCAG 2.5.8 (Target Size Minimum - 24x24px) & Apple/Google Usability Guidelines (≥44px touch area)
+ * for standalone buttons, icon triggers, and interactive elements.
+ */
+test.describe('Global Standards: Interactive Touch Targets & Usability', () => {
+  const routes = ['/', '/login'];
+
+  for (const route of routes) {
+    test(`Interactive controls on "${route}" should meet target size requirements`, async ({ page }, testInfo) => {
+      // Phones must meet the 44px guideline (design G-02); larger viewports keep the 24px WCAG 2.5.8 minimum.
+      const minSize = testInfo.project.name.startsWith('Mobile') ? 44 : 24;
+      await page.goto(route, { waitUntil: 'domcontentloaded' });
+      await page.waitForTimeout(800);
+
+      const undersizedElements = await findUndersized(page, minSize);
 
       expect(
         undersizedElements.length,
@@ -52,4 +57,23 @@ test.describe('Global Standards: Interactive Touch Targets & Usability', () => {
       ).toBe(0);
     });
   }
+});
+
+test.describe('Admin: phone touch targets', () => {
+  test('/admin, /admin/projects and /admin/analytics controls are at least 44px on phones', async ({ page, request }, testInfo) => {
+    // Phone project only: one login keeps us under the 5/min login rate limit.
+    test.skip(!testInfo.project.name.startsWith('Mobile'), 'phone-only check');
+    const login = await request.post('/api/auth', { data: { password: process.env.ADMIN_PASSWORD || 'admin123' } });
+    test.skip(!login.ok(), 'ADMIN_PASSWORD not valid for this environment');
+    await page.context().addCookies((await request.storageState()).cookies);
+
+    for (const route of ['/admin', '/admin/projects', '/admin/analytics']) {
+      await page.goto(route, { waitUntil: 'networkidle' });
+      const issues = await findUndersized(page, 44);
+      expect(
+        issues.length,
+        `${route}:\n` + issues.map((e) => `• <${e.tag}> "${e.text}" ${e.width}x${e.height}px`).join('\n')
+      ).toBe(0);
+    }
+  });
 });

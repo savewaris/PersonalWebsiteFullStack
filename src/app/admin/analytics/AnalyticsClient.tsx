@@ -348,7 +348,8 @@ export default function AnalyticsClient({ initialData }: { initialData: Analytic
                       rel="noopener noreferrer"
                       aria-label={`Open ${link.elementText || link.targetUrl} in a new tab`}
                       title="Open in a new tab"
-                      style={{ color: 'var(--text-muted)', display: 'inline-flex', minWidth: 24, minHeight: 24, alignItems: 'center', justifyContent: 'center' }}
+                      className="admin-touch-link"
+                      style={{ color: 'var(--text-muted)' }}
                     >
                       <FaExternalLinkAlt size={10} />
                     </a>
