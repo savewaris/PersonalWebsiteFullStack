@@ -30,7 +30,8 @@ test.describe('Admin auth & smoke', () => {
     const problems: string[] = [];
     page.on('pageerror', (e) => problems.push(`pageerror: ${e.message}`));
     page.on('console', (m) => {
-      if (m.type() === 'error') problems.push(`console: ${m.text()}`);
+      // Next dev replays server-side logs (e.g. DB-unreachable DATA_ERROR in CI) into the browser console; those are not client errors.
+      if (m.type() === 'error' && !/DATA_ERROR/.test(m.text())) problems.push(`console: ${m.text()}`);
     });
     for (const route of ADMIN_ROUTES) {
       const res = await page.goto(route, { waitUntil: 'networkidle' });
