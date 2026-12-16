@@ -570,3 +570,23 @@
     font-size: 1.25rem;
   }
 }
+.skillsToggle {
+  margin-top: 16px;
+  width: 100%;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.skillsToggle:hover {
+  background: var(--bg-elevated);
+}
+
+.skillsToggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
