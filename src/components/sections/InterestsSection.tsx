@@ -24,7 +24,7 @@ export function InterestsSection({ interests, className }: InterestsSectionProps
   const categories = Object.keys(groupedInterests);
 
   return (
-    <div className={className} style={{ flex: 1, minWidth: '280px' }}>
+    <div className={className} style={{ flex: 1, minWidth: 'min(280px, 100%)' }}>
       <h2 className={styles.bentoTitle}>Interests & Focus Areas</h2>
       
       {categories.length === 0 ? (

@@ -121,11 +121,14 @@ export function PortfolioIcon({
   className,
   style,
 }: PortfolioIconProps) {
-  const [imgError, setImgError] = useState(false);
+  const [failedIcon, setFailedIcon] = useState<string | null | undefined>(null);
+  const imgError = Boolean(icon) && failedIcon === icon;
+
+  const isRemoteImage = !imgError && Boolean(icon) && /^(\/uploads\/|https?:\/\/|data:image)/.test(icon as string);
 
   const getIconElement = () => {
     // 1. Remote Image URL (CDN / Google Favicon / Custom Upload)
-    if (!imgError && icon && (icon.startsWith('http://') || icon.startsWith('https://') || icon.startsWith('data:image'))) {
+    if (!imgError && icon && (icon.startsWith('/uploads/') || icon.startsWith('http://') || icon.startsWith('https://') || icon.startsWith('data:image'))) {
       return (
         <img
           src={icon}
@@ -144,7 +147,7 @@ export function PortfolioIcon({
           className={className}
           onError={() => {
             // Gracefully switch to fallback vector icon/symbol
-            setImgError(true);
+            setFailedIcon(icon);
           }}
         />
       );
@@ -368,7 +371,7 @@ export function PortfolioIcon({
   };
 
   return (
-    <span aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', lineHeight: 1 }}>
+    <span aria-hidden={isRemoteImage ? undefined : true} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', lineHeight: 1 }}>
       {getIconElement()}
     </span>
   );
