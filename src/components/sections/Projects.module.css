@@ -312,7 +312,7 @@
   font-weight: 600;
   text-decoration: none;
   transition: opacity 0.2s ease, transform 0.15s ease;
-  min-height: 32px;
+  min-height: 44px;
   box-sizing: border-box;
 }
 
@@ -334,7 +334,7 @@
   font-weight: 700;
   text-decoration: none;
   transition: all 0.2s ease;
-  min-height: 32px;
+  min-height: 44px;
   box-sizing: border-box;
   box-shadow: 0 3px 12px rgba(16, 185, 129, 0.25);
 }
@@ -359,7 +359,7 @@
   font-weight: 600;
   text-decoration: none;
   transition: border-color 0.2s ease, background 0.2s ease;
-  min-height: 32px;
+  min-height: 44px;
   box-sizing: border-box;
 }
 

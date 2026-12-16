@@ -9,11 +9,13 @@ test.describe('Global Standards: Interactive Touch Targets & Usability', () => {
   const routes = ['/', '/login'];
 
   for (const route of routes) {
-    test(`Interactive controls on "${route}" should meet target size requirements`, async ({ page }) => {
+    test(`Interactive controls on "${route}" should meet target size requirements`, async ({ page }, testInfo) => {
+      // Phones must meet the 44px guideline (design G-02); larger viewports keep the 24px WCAG 2.5.8 minimum.
+      const minSize = testInfo.project.name.startsWith('Mobile') ? 44 : 24;
       await page.goto(route, { waitUntil: 'domcontentloaded' });
       await page.waitForTimeout(800);
 
-      const undersizedElements = await page.evaluate(() => {
+      const undersizedElements = await page.evaluate((min) => {
         const issues: Array<{ tag: string; text: string; width: number; height: number; outerHTML: string }> = [];
         const interactiveElements = document.querySelectorAll('button, a, input:not([type="hidden"]), select, textarea, [role="button"]');
 
@@ -29,7 +31,7 @@ test.describe('Global Standards: Interactive Touch Targets & Usability', () => {
           if (isInlineLink && rect.height >= 16) return;
 
           // Standard standalone interactive target size threshold (24px absolute minimum for WCAG 2.2 AA)
-          if (rect.width < 24 || rect.height < 24) {
+          if (rect.width < min - 0.5 || rect.height < min - 0.5) {
             issues.push({
               tag: el.tagName.toLowerCase(),
               text: (el.textContent || '').trim().slice(0, 30),
@@ -41,7 +43,7 @@ test.describe('Global Standards: Interactive Touch Targets & Usability', () => {
         });
 
         return issues;
-      });
+      }, minSize);
 
       expect(
         undersizedElements.length,
