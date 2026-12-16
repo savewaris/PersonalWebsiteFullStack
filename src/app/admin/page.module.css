@@ -29,6 +29,8 @@
     transition: all 0.2s ease;
     position: relative;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
 }
 
 .statCard:hover {
@@ -38,6 +40,7 @@
 }
 
 .statCard h3 {
+    white-space: nowrap;
     font-size: 1.25rem;
     margin-bottom: 8px;
     color: var(--text-primary);
@@ -51,6 +54,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
     margin-bottom: 16px;
 }
 
@@ -74,9 +79,21 @@
     color: var(--text-secondary);
     padding: 8px 0;
     border-bottom: 1px solid var(--border);
-    white-space: nowrap;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
     overflow: hidden;
-    text-overflow: ellipsis;
+}
+
+.emptyItem {
+    font-style: italic;
+}
+
+.viewAll {
+    margin-top: auto;
+    padding-top: 12px;
+    font-size: 0.85rem;
+    color: var(--accent-hover);
 }
 
 .previewList li:last-child {

@@ -78,9 +78,11 @@ export default async function AdminDashboard() {
 
   const cards = [
     {
-      title: 'Analytics & Telemetry',
+      title: 'Analytics',
       count: pageViewsCount,
-      extraBadge: `${clicksCount} clicks`,
+      countLabel: 'views',
+      extraBadge: `${clicksCount.toLocaleString()} clicks`,
+      extraBadgeNeutral: true,
       href: '/admin/analytics',
       items: [`${pageViewsCount} Pageviews recorded`, `${clicksCount} Outbound conversions`],
       emptyText: 'No telemetry recorded yet',
@@ -156,20 +158,24 @@ export default async function AdminDashboard() {
               <h3>{card.title}</h3>
               <div style={{ display: 'flex', gap: '6px' }}>
                 {card.extraBadge && (
-                  <span className={styles.countBadge} style={{ background: 'rgba(239, 68, 68, 0.2)', color: '#f87171' }}>
+                  <span className={styles.countBadge} style={'extraBadgeNeutral' in card ? undefined : { background: 'rgba(239, 68, 68, 0.2)', color: '#f87171' }}>
                     {card.extraBadge}
                   </span>
                 )}
-                <span className={styles.countBadge}>{card.count}</span>
+                <span className={styles.countBadge}>
+                  {card.count.toLocaleString()}
+                  {'countLabel' in card ? ` ${card.countLabel}` : ''}
+                </span>
               </div>
             </div>
             <ul className={styles.previewList}>
               {card.items.length > 0 ? (
-                card.items.map((item, idx) => <li key={idx}>{item}</li>)
+                card.items.map((item, idx) => <li key={idx} title={item}>{item}</li>)
               ) : (
-                <li>{card.emptyText}</li>
+                <li className={styles.emptyItem}>{card.emptyText}</li>
               )}
             </ul>
+            <span className={styles.viewAll}>View all →</span>
           </Link>
         ))}
       </div>
