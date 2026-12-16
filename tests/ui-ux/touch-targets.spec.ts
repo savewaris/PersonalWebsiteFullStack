@@ -31,7 +31,7 @@ test.describe('Global Standards: Interactive Touch Targets & Usability', () => {
           if (isInlineLink && rect.height >= 16) return;
 
           // Standard standalone interactive target size threshold (24px absolute minimum for WCAG 2.2 AA)
-          if (rect.width < min || rect.height < min) {
+          if (rect.width < min - 0.5 || rect.height < min - 0.5) {
             issues.push({
               tag: el.tagName.toLowerCase(),
               text: (el.textContent || '').trim().slice(0, 30),

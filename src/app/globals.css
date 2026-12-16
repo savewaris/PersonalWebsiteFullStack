@@ -168,7 +168,7 @@ h6 {
   [class*='submitButton'],
   footer a,
   footer button {
-    min-height: 44px;
+    min-height: 44px !important; /* beats SocialButton's inline minHeight */
     min-width: 44px;
     display: inline-flex;
     align-items: center;
