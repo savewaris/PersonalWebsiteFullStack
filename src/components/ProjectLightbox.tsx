@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import { FaChevronLeft, FaChevronRight, FaTimes } from 'react-icons/fa';
 
@@ -25,10 +26,18 @@ function LightboxModal({
 }) {
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
 
+  const [failed, setFailed] = useState<Set<string>>(new Set());
+  const markFailed = (src: string) => setFailed((prev) => new Set(prev).add(src));
+  const dialogRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    const prevFocus = document.activeElement as HTMLElement | null;
     document.body.style.overflow = 'hidden';
+    dialogRef.current?.focus();
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = prevOverflow;
+      prevFocus?.focus?.();
     };
   }, []);
 
@@ -57,15 +66,17 @@ function LightboxModal({
 
   const currentImage = images[currentIndex] || images[0];
 
-  return (
+  return createPortal(
     <div
+      ref={dialogRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-label={title ? `${title} Screenshot Lightbox` : 'Project Screenshots'}
       style={{
         position: 'fixed',
         inset: 0,
-        zIndex: 9999,
+        zIndex: 10001,
         background: 'rgba(0, 0, 0, 0.88)',
         backdropFilter: 'blur(12px)',
         display: 'flex',
@@ -161,14 +172,21 @@ function LightboxModal({
         )}
 
         <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-          <Image
-            src={currentImage}
-            alt={title ? `${title} Screenshot ${currentIndex + 1}` : 'Project Screenshot'}
-            fill
-            style={{ objectFit: 'contain' }}
-            sizes="(max-width: 1200px) 100vw, 1100px"
-            priority
-          />
+          {failed.has(currentImage) ? (
+            <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'rgba(255,255,255,0.7)' }}>
+              Screenshot unavailable
+            </div>
+          ) : (
+            <Image
+              src={currentImage}
+              alt={title ? `${title} Screenshot ${currentIndex + 1}` : 'Project Screenshot'}
+              fill
+              style={{ objectFit: 'contain' }}
+              sizes="(max-width: 1200px) 100vw, 1100px"
+              priority
+              onError={() => markFailed(currentImage)}
+            />
+          )}
         </div>
 
         {images.length > 1 && (
@@ -224,6 +242,8 @@ function LightboxModal({
                 key={idx}
                 type="button"
                 onClick={() => setCurrentIndex(idx)}
+                aria-label={`Show screenshot ${idx + 1} of ${images.length}`}
+                aria-current={isSelected ? 'true' : undefined}
                 style={{
                   position: 'relative',
                   width: '60px',
@@ -239,19 +259,23 @@ function LightboxModal({
                   transition: 'all 0.2s',
                 }}
               >
-                <Image
-                  src={img}
-                  alt={`Thumbnail ${idx + 1}`}
-                  fill
-                  style={{ objectFit: 'cover' }}
-                  sizes="60px"
-                />
+                {!failed.has(img) && (
+                  <Image
+                    src={img}
+                    alt=""
+                    fill
+                    style={{ objectFit: 'cover' }}
+                    sizes="60px"
+                    onError={() => markFailed(img)}
+                  />
+                )}
               </button>
             );
           })}
         </div>
       )}
-    </div>
+    </div>,
+    document.body
   );
 }
 

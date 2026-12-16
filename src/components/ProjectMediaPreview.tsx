@@ -24,11 +24,17 @@ export function ProjectMediaPreview({
 }: ProjectMediaPreviewProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const [failedImg, setFailedImg] = useState<string | null>(null);
+  const [failedVideo, setFailedVideo] = useState<string | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+
+  // Errors are keyed by URL so changing the URL naturally clears them.
+  const showVideo = Boolean(videoPreviewUrl) && failedVideo !== videoPreviewUrl;
+  const showImage = Boolean(imageUrl) && failedImg !== imageUrl;
 
   const handleMouseEnter = () => {
     setIsHovered(true);
-    if (videoPreviewUrl && videoRef.current) {
+    if (showVideo && videoRef.current) {
       videoRef.current
         .play()
         .then(() => setIsPlaying(true))
@@ -40,7 +46,7 @@ export function ProjectMediaPreview({
 
   const handleMouseLeave = () => {
     setIsHovered(false);
-    if (videoPreviewUrl && videoRef.current) {
+    if (showVideo && videoRef.current) {
       videoRef.current.pause();
       videoRef.current.currentTime = 0;
       setIsPlaying(false);
@@ -66,15 +72,32 @@ export function ProjectMediaPreview({
           onOpenGallery(0);
         }
       }}
+      {...(allImages.length > 0
+        ? {
+            role: 'button',
+            tabIndex: 0,
+            'aria-label': `Open ${title} gallery`,
+            onKeyDown: (e: React.KeyboardEvent) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onOpenGallery(0);
+              }
+            },
+          }
+        : {})}
     >
       {/* Video Element (rendered if videoPreviewUrl is available) */}
-      {videoPreviewUrl && (
+      {showVideo && (
         <video
           ref={videoRef}
-          src={videoPreviewUrl}
+          src={videoPreviewUrl ?? undefined}
           muted
           loop
           playsInline
+          onError={() => {
+            setFailedVideo(videoPreviewUrl);
+            setIsPlaying(false);
+          }}
           poster={imageUrl || undefined}
           style={{
             position: 'absolute',
@@ -90,9 +113,9 @@ export function ProjectMediaPreview({
       )}
 
       {/* Main Poster Image */}
-      {imageUrl ? (
+      {showImage ? (
         <Image
-          src={imageUrl}
+          src={imageUrl as string}
           alt={title}
           fill
           className={styles.projectImage}
@@ -103,6 +126,7 @@ export function ProjectMediaPreview({
             transform: isHovered && !isPlaying ? 'scale(1.03)' : 'scale(1)',
           }}
           sizes="(max-width: 768px) 100vw, 50vw"
+          onError={() => setFailedImg(imageUrl)}
         />
       ) : (
         <div
@@ -118,7 +142,8 @@ export function ProjectMediaPreview({
             fontSize: '0.9rem',
           }}
         >
-          No Preview Image
+          <FaImages aria-hidden="true" style={{ marginRight: 8 }} />
+          {imageUrl ? 'Preview unavailable' : 'No Preview Image'}
         </div>
       )}
 
@@ -149,7 +174,7 @@ export function ProjectMediaPreview({
       )}
 
       {/* Video Hover Indicator Badge (Bottom Left) */}
-      {videoPreviewUrl && (
+      {showVideo && (
         <div
           style={{
             position: 'absolute',

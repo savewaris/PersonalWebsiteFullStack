@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   FaDesktop,
   FaTabletAlt,
@@ -12,6 +12,7 @@ import {
 } from 'react-icons/fa';
 import type { Project } from '@prisma/client';
 import { Modal } from '@/components/ui/Modal';
+import { ensureHttps } from '@/lib/url-utils';
 import styles from './ProjectLiveDemoModal.module.css';
 
 type DeviceMode = 'desktop' | 'tablet' | 'mobile';
@@ -26,7 +27,27 @@ export function ProjectLiveDemoModal({ isOpen, project, onClose }: ProjectLiveDe
   const [deviceMode, setDeviceMode] = useState<DeviceMode>('desktop');
   const [copied, setCopied] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [timedOut, setTimedOut] = useState(false);
   const [prevProjectId, setPrevProjectId] = useState<string | null>(null);
+  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Reset loading state on every (re)open and fall back if the iframe never fires onLoad (X-Frame-Options/CSP block).
+  const [prevOpen, setPrevOpen] = useState(false);
+  if (isOpen !== prevOpen) {
+    setPrevOpen(isOpen);
+    if (isOpen) {
+      setIsLoading(true);
+      setTimedOut(false);
+    }
+  }
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const t = setTimeout(() => setTimedOut(true), 12000);
+    return () => clearTimeout(t);
+  }, [isOpen, prevProjectId]);
+
+  useEffect(() => () => { if (copyTimer.current) clearTimeout(copyTimer.current); }, []);
 
   // Adjust state during render when project changes
   if (project && project.id !== prevProjectId) {
@@ -37,7 +58,7 @@ export function ProjectLiveDemoModal({ isOpen, project, onClose }: ProjectLiveDe
 
   if (!project) return null;
 
-  const demoUrl = project.demoUrl || '';
+  const demoUrl = ensureHttps(project.demoUrl) || '';
   const isEmbeddable = project.isEmbeddable ?? true;
   const isExternalOnly = project.demoType === 'external' || !isEmbeddable;
 
@@ -46,7 +67,7 @@ export function ProjectLiveDemoModal({ isOpen, project, onClose }: ProjectLiveDe
     try {
       await navigator.clipboard.writeText(project.demoCredentials);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
+      copyTimer.current = setTimeout(() => setCopied(false), 2200);
     } catch {
       // Fallback
     }
@@ -71,6 +92,7 @@ export function ProjectLiveDemoModal({ isOpen, project, onClose }: ProjectLiveDe
           <button
             type="button"
             onClick={() => setDeviceMode('desktop')}
+            aria-pressed={deviceMode === 'desktop'}
             className={`${styles.deviceBtn} ${deviceMode === 'desktop' ? styles.deviceBtnActive : ''}`}
             title="Desktop View (100%)"
           >
@@ -80,6 +102,7 @@ export function ProjectLiveDemoModal({ isOpen, project, onClose }: ProjectLiveDe
           <button
             type="button"
             onClick={() => setDeviceMode('tablet')}
+            aria-pressed={deviceMode === 'tablet'}
             className={`${styles.deviceBtn} ${deviceMode === 'tablet' ? styles.deviceBtnActive : ''}`}
             title="Tablet View (768px)"
           >
@@ -89,6 +112,7 @@ export function ProjectLiveDemoModal({ isOpen, project, onClose }: ProjectLiveDe
           <button
             type="button"
             onClick={() => setDeviceMode('mobile')}
+            aria-pressed={deviceMode === 'mobile'}
             className={`${styles.deviceBtn} ${deviceMode === 'mobile' ? styles.deviceBtnActive : ''}`}
             title="Mobile View (375px)"
           >
@@ -140,7 +164,7 @@ export function ProjectLiveDemoModal({ isOpen, project, onClose }: ProjectLiveDe
     >
       <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, height: '100%' }}>
         {/* Device Frame / Sandboxed Iframe */}
-        <main className={styles.viewportArea} style={{ flex: 1 }}>
+        <div className={styles.viewportArea} style={{ flex: 1 }}>
           {isExternalOnly ? (
             <div className={styles.fallbackCard}>
               <FaShieldAlt size={40} color="var(--accent, #5e6ad2)" style={{ marginBottom: 16 }} />
@@ -166,7 +190,7 @@ export function ProjectLiveDemoModal({ isOpen, project, onClose }: ProjectLiveDe
           ) : (
             <div className={`${styles.deviceBezel} ${getFrameClass()}`}>
               {(deviceMode === 'mobile' || deviceMode === 'tablet') && <div className={styles.cameraNotch} />}
-              {isLoading && (
+              {isLoading && !timedOut && (
                 <div className={styles.loadingOverlay}>
                   <div className={styles.spinner} />
                   <span>Loading View-Only Sandbox...</span>
@@ -179,18 +203,26 @@ export function ProjectLiveDemoModal({ isOpen, project, onClose }: ProjectLiveDe
                 sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
                 onLoad={() => setIsLoading(false)}
               />
+              {timedOut && isLoading && (
+                <div className={styles.loadingOverlay}>
+                  <span>This site may block embedding.</span>
+                  <a href={demoUrl} target="_blank" rel="noopener noreferrer" className={styles.btnAction}>
+                    <FaExternalLinkAlt size={12} /> Open in new tab
+                  </a>
+                </div>
+              )}
             </div>
           )}
-        </main>
+        </div>
 
         {/* Footer Disclaimer */}
-        <footer className={styles.disclaimerBanner}>
+        <div className={styles.disclaimerBanner}>
           <FaShieldAlt size={12} color="#34d399" />
           <span>
             {project.demoNote ||
               '🔒 View-Only Mode: Live guest session sandboxed. Database mutations and administrative privileges are disabled.'}
           </span>
-        </footer>
+        </div>
       </div>
     </Modal>
   );

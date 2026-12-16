@@ -5,7 +5,7 @@
   align-items: center;
   justify-content: center;
   padding: 1.25rem;
-  z-index: 1000;
+  z-index: 10000;
   box-sizing: border-box;
 }
 

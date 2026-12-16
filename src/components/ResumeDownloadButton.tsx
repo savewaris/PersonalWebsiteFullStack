@@ -1,5 +1,6 @@
 'use client';
 
+import { ensureHttps } from '@/lib/url-utils';
 import { useState } from 'react';
 import { FaFilePdf } from 'react-icons/fa';
 import { ResumeDownloadModal, type ResumeItem } from './ResumeDownloadModal';
@@ -17,7 +18,8 @@ export function ResumeDownloadButton({ initialResumes = [] }: ResumeDownloadButt
     const single = initialResumes[0];
     return (
       <a
-        href={single.fileUrl}
+        href={ensureHttps(single.fileUrl) ?? single.fileUrl}
+        {...(/^https?:\/\//i.test(single.fileUrl) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
         download={single.fileName}
         className={heroStyles.ctaSecondary}
         style={{

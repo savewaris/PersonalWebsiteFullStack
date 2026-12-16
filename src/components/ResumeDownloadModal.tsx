@@ -1,5 +1,6 @@
 'use client';
 
+import { ensureHttps } from '@/lib/url-utils';
 import React from 'react';
 import { FaFilePdf, FaDownload, FaExternalLinkAlt, FaCheckCircle } from 'react-icons/fa';
 import { Modal } from '@/components/ui/Modal';
@@ -45,7 +46,7 @@ export function ResumeDownloadModal({ isOpen, onClose, resumes = [] }: ResumeDow
       size="lg"
       ariaLabel="Download Resume Dialog"
     >
-      <div className={styles.body} style={{ padding: 0 }}>
+      <div className={styles.body} style={{ padding: 0, maxHeight: 'none', overflow: 'visible' }}>
         {displayResumes.map((resume) => (
           <div
             key={resume.id}
@@ -63,7 +64,7 @@ export function ResumeDownloadModal({ isOpen, onClose, resumes = [] }: ResumeDow
 
             <div className={styles.roleActions}>
               <a
-                href={resume.fileUrl}
+                href={ensureHttps(resume.fileUrl) ?? resume.fileUrl}
                 download={resume.fileName}
                 className={styles.downloadBtn}
                 aria-label={`Download ${resume.title} PDF resume`}
@@ -72,7 +73,7 @@ export function ResumeDownloadModal({ isOpen, onClose, resumes = [] }: ResumeDow
                 <span>Download</span>
               </a>
               <a
-                href={resume.fileUrl}
+                href={ensureHttps(resume.fileUrl) ?? resume.fileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.previewBtn}
