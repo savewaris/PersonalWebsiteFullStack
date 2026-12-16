@@ -32,8 +32,8 @@ test.describe('Runtime media & interactions on "/"', () => {
     await page.route(/\/_next\/image\?.*uploads|\/uploads\/projects\//, (route) => route.abort());
     await page.goto('/', { waitUntil: 'networkidle' });
     await page.waitForTimeout(1000);
-    const broken = await page.$$eval('#projects img', (imgs) =>
-      imgs.filter((i) => i.complete && i.naturalWidth === 0 && i.offsetParent !== null).length
+    const broken = await page.$$eval('#projects img', (els) =>
+      (els as HTMLImageElement[]).filter((i) => i.complete && i.naturalWidth === 0 && i.offsetParent !== null).length
     );
     expect(broken).toBe(0);
   });
