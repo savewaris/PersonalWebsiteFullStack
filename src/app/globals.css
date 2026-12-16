@@ -166,6 +166,8 @@ h6 {
   [class*='btnPrimary'],
   [class*='ctaSecondary'],
   [class*='submitButton'],
+  main a[href='/'],
+  form button[type='submit'],
   footer a,
   footer button {
     min-height: 44px !important; /* beats SocialButton's inline minHeight */
