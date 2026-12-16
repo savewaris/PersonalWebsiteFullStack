@@ -1,0 +1,41 @@
+# DESIGN.md: PersonalWebsite design guide (single source of truth)
+
+Read by: the owner, partners, clients, every AI agent and every factory skill. If this file and a screen disagree, the file wins until the owner approves a change here.
+
+## 1. Tokens (the only colours, fonts and sizes allowed)
+- Source file: `src/app/globals.css` (`:root`). Never hard-code a value that is not in it.
+- Colours: `--bg-primary #000000` page; `--bg-secondary #0A0A0A` cards; `--bg-tertiary rgba(255,255,255,.04)` and `--bg-elevated rgba(255,255,255,.08)` surfaces; `--text-primary #EDEDED`, `--text-secondary #878787`, `--text-tertiary #5E5E5E`; `--accent #5e6ad2` actions and focus (`--accent-hover #7b85e0`, `--accent-glow`); `--danger #ef4444` errors only; `--border` and `--border-hover` lines. Aliases: `--bg-card`, `--bg-card-hover`, `--border-subtle`, `--accent-primary`, `--text-muted`.
+- Fonts: `--font-sans` Inter for text; `--font-display` Outfit for headings. Sizes: `--font-size-xs..2xl`.
+- Radius: `--radius-sm 8px` controls, `--radius-md 16px` cards, `--radius-lg 24px`, `--radius-full` pills. Shadow: `--shadow-xl`.
+- Motion: `--motion-fast 100ms` press feedback, `--motion-base 200ms` slides and fades, `--motion-ease cubic-bezier(.25,.8,.25,1)`. Transform and opacity only.
+
+## 2. Components (numbered, so everyone names the same thing)
+| Id | What it is | Used on | Source file |
+|---|---|---|---|
+| C-01 | Navbar (left rail, bottom bar on phones) | Home | `src/components/Navbar.tsx` |
+| C-02 | Bento section cards (Skills, Projects, Certifications, ...) | Home | `src/components/sections/*` |
+| C-03 | Modal (portal, focus-managed) | Home, Admin | `src/components/ui/Modal/Modal.tsx` |
+| C-04 | AdminSidebarNav with sliding active highlight | Admin | `src/components/admin/AdminSidebarNav.tsx` |
+| C-05 | AdminPageHeader | Admin | `src/components/admin/AdminPageHeader.tsx` |
+| C-06 | SortableTable and RowActions (Edit + menu) | Admin | `src/components/admin/SortableTable.tsx`, `RowActions.tsx` |
+| C-07 | StatusToggleButtons (visible / featured) | Admin | `src/components/admin/StatusToggleButtons.tsx` |
+| C-08 | Dashboard stat card | Admin | `src/app/admin/page.tsx` |
+
+## 3. Rules
+- Accessibility: text contrast at least 4.5:1 (3:1 large text); touch targets at least 44px on phones; every icon-only control has an accessible name; honour `prefers-reduced-motion`.
+- Wording: plain words; say what happened and what to do next.
+- Motion: every button, tab, toggle and list change responds (press scale 0.96 within 100ms; sliding indicators for active states).
+- One style across every page. Need a new look? Change a token or component here first.
+- PR titles use conventional-commit types (`feat`, `fix`, `docs`, ...).
+
+## 4. Automatic checks
+- `npm run test:ui` : WCAG 2.2 AA (axe), responsive overflow, touch targets (currently 24px minimum; raised to 44px on phones by the approved G-02 fix), landmarks, reduced motion.
+
+## 5. Approval log (append only)
+| Date | Change | Owner's words | Issue / PR |
+|---|---|---|---|
+| 2026-12-16 | F-01..F-07: nav labels, skills show-all, dashboard header and cards, projects row actions, analytics names, motion tokens | "Fix" on all 7 cards | #113-#119 / PRs #120-#125 |
+| 2026-12-16 | G-01..G-04: admin phone menu, 44px touch targets, admin card rows with six-dot reorder handle, this guide | "Fix" on all 4 cards; G-03 "how about 6 dot feature that for move order?" | filed with this PR |
+
+## 6. How to change this guide
+Propose a change with `/factory-design` (preview first), wait for the owner's written yes, then edit this file in the same pull request as the code.

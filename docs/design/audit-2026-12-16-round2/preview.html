@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PersonalWebsite design audit round 2 – re-audit after #113-#119</title>
+<style>
+:root{--bg:#000;--bg2:#0A0A0A;--t3:rgba(255,255,255,.04);--t4:rgba(255,255,255,.08);--tx:#EDEDED;--tx2:#878787;--ac:#5e6ad2;--bd:rgba(255,255,255,.08);--or:#ff8a1f;--ok:#34d399;--dg:#ef4444}
+*{box-sizing:border-box}body{margin:auto;background:#111;color:var(--tx);font:14px/1.5 Inter,system-ui,sans-serif;padding:24px;max-width:1000px}
+h1{font:600 24px Outfit,Inter,sans-serif;margin:0 0 4px}h2{font:600 17px Outfit,Inter;margin:0}.sub{color:#aaa;margin:0 0 12px}
+.note{background:#1b1b1b;border:1px solid #333;border-radius:10px;padding:12px 14px;margin:10px 0;color:#ccc}.note b{color:#fff}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #2a2a2a;padding:6px 8px;text-align:left;font-size:13px}
+.card{background:#181818;border:1px solid #2a2a2a;border-radius:14px;padding:16px;margin:18px 0}
+.hd{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.id{background:var(--or);color:#000;font-weight:700;border-radius:6px;padding:2px 8px;font-size:12px}
+.sev{font-size:11px;border:1px solid #444;border-radius:20px;padding:1px 8px;color:#bbb}
+.sw{display:inline-flex;background:#000;border:1px solid #333;border-radius:20px;padding:2px;margin-left:auto}
+.sw button{background:none;border:0;color:#aaa;padding:4px 14px;border-radius:18px;cursor:pointer;font:inherit}.sw button.on{background:var(--ac);color:#fff}
+.stage{background:#050505;border:1px solid #2a2a2a;border-radius:12px;padding:16px;display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
+.phone{width:300px;height:520px;background:var(--bg);border:2px solid #333;border-radius:26px;overflow:hidden;position:relative;flex:none}
+.lbl::after{content:attr(data-f);position:absolute;top:6px;right:8px;background:var(--or);color:#000;font:700 10px Inter;padding:1px 6px;border-radius:5px;z-index:9}
+.cur .lbl::after{display:none}
+ul.ch{margin:8px 0 0;padding-left:18px;color:#bbb}
+.dec{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.dec label{border:1px solid #444;border-radius:8px;padding:4px 12px;cursor:pointer;transition:transform .12s}.dec label:active{transform:scale(.95)}
+.dec input{display:none}.dec label:has(input:checked){background:var(--ok);color:#000;border-color:var(--ok)}
+.dec textarea{flex:1 1 100%;background:#0d0d0d;border:1px solid #333;border-radius:8px;color:#eee;padding:8px;font:inherit;min-height:44px}
+.top{height:48px;display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid var(--bd);background:var(--bg2)}
+.nl{padding:10px 14px;color:var(--tx2);font-size:13px;border-radius:8px;margin:2px 8px}.nl.a{background:var(--t4);color:#fff}
+.ib{width:44px;height:44px;border-radius:10px;border:1px solid var(--bd);background:var(--t3);color:#fff;font-size:18px;cursor:pointer;transition:transform .12s}.ib:active{transform:scale(.92)}
+.drawer{position:absolute;top:48px;left:0;bottom:0;width:230px;background:#0b0b0b;border-right:1px solid var(--bd);transform:translateX(-100%);transition:transform .22s cubic-bezier(.25,.8,.25,1);z-index:5}
+.drawer.open{transform:none}.rm .drawer{transition:none}
+.btn{background:var(--t4);color:#fff;border:1px solid var(--bd);border-radius:8px;font:600 12px Inter;cursor:pointer}
+.pc{border:1px solid var(--bd);border-radius:12px;padding:10px;margin:8px;background:var(--bg2);font-size:13px}
+.copy{position:sticky;bottom:12px;background:var(--ac);color:#fff;border:0;border-radius:12px;padding:12px 20px;font:600 14px Inter;cursor:pointer;float:right;box-shadow:0 8px 24px #000a}
+</style></head><body>
+<h1>Design audit round 2 – re-audit after #113–#119</h1>
+<p class="sub">Home + admin · 2026-12-16 · compared with round 1 (<code>docs/design/audit-2026-12-16/</code>). Pick Fix / Skip / Later per card, then <b>Copy decisions</b>.</p>
+
+<div class="note"><b>Round-1 fixes confirmed in the real app (checked, not assumed):</b> home mobile bar now shows labels (screenshot at 375 wide); Skills box shows 8 + "Show all 23" with no inner scroll on production; admin Projects row shows Edit + ⋯ only; analytics links named. <b>Not yet confirmed visually:</b> sliding sidebar highlight and press feedback (need real clicks), dashboard card clamp.</div>
+
+<div class="note"><b>What I measured this round (real pages in same-origin frames at phone/tablet widths, logged in with a throwaway local password):</b>
+<table><tr><th>Page</th><th>375/390 wide</th><th>768 wide</th></tr>
+<tr><td>Home <code>/</code></td><td>no horizontal overflow · 42 controls under 44px</td><td>no overflow · 46 under 44px</td></tr>
+<tr><td>Admin <code>/admin</code></td><td>no overflow · 15 under 44px</td><td>no overflow · 15 under 44px</td></tr>
+<tr><td>Admin Projects</td><td>page 379px wide OK, but the table is 915px wide inside a scroll box · 38 under 44px</td><td>38 under 44px</td></tr></table>
+Examples: "Verify …" certificate buttons 81×35, nav Home/Admin icons 38×38.</div>
+
+<div class="note"><b>NOT CHECKED:</b> foldable sizes (360×748 and 884×1104 were run for the overflow count only, no screenshots), light/dark themes, 200% text zoom, keyboard-open, tablet screenshots, admin edit dialogs, the real press/slide motion, the three design skills (not run), a reduce-motion pass in the real app. Frames emulate width by CSS only (not touch or device pixel ratio). The "1 issue" badge is the Next.js dev overlay.</div>
+
+<div class="note"><b>Design guide:</b> this repo had no <code>docs/design/DESIGN.md</code>. Card G-04 proposes one, filled from the real tokens in <code>src/app/globals.css</code>.</div>
+
+<!-- G-01 -->
+<div class="card" data-id="G-01"><div class="hd"><span class="id">G-01</span><h2>Admin on a phone: collapsible menu instead of a full-height sidebar</h2><span class="sev">High · effort M</span>
+<span class="sw"><button class="on" data-v="cur">Current</button><button data-v="pro">Proposed</button></span></div>
+<p class="sub" style="margin:0 0 8px">Seen in the real 390px frame: the sidebar fills the whole screen and the page content sits below 13 links; an admin must scroll past the menu on every page (Nielsen: efficiency, visibility).</p>
+<div class="stage cur"><div class="phone lbl" data-f="G-01" id="p1"></div><div style="color:#aaa;max-width:300px;font-size:13px">Tap ☰ (Proposed) to open the menu; it slides in over the page and closes on a link tap or outside tap. Links ≥ 44px tall.</div></div>
+<ul class="ch"><li>Top bar (48px): ☰ button 44×44, page title; menu slides in 220ms.</li><li>Desktop (≥ 900px) unchanged.</li><li>Reduce motion: instant open/close.</li></ul>
+<div class="dec"><label><input type="radio" name="G-01" value="Fix"><span>Fix</span></label><label><input type="radio" name="G-01" value="Skip"><span>Skip</span></label><label><input type="radio" name="G-01" value="Later"><span>Later</span></label><textarea placeholder="Note / extra request (optional)"></textarea></div></div>
+
+<!-- G-02 -->
+<div class="card" data-id="G-02"><div class="hd"><span class="id">G-02</span><h2>Touch targets: at least 44px on phones</h2><span class="sev">Medium · effort S</span>
+<span class="sw"><button class="on" data-v="cur">Current</button><button data-v="pro">Proposed</button></span></div>
+<p class="sub" style="margin:0 0 8px">Measured: 42 controls on the home page and 38 on admin Projects are under 44px (e.g. "Verify" 81×35, nav Home/Admin 38×38). The current spec only enforces the 24px WCAG minimum.</p>
+<div class="stage cur"><div class="phone lbl" data-f="G-02" id="p2"></div><div style="color:#aaa;max-width:300px;font-size:13px">Left: sizes as measured. Proposed: invisible padding grows each hit area to 44px without changing how it looks. Tap the buttons to feel the difference.</div></div>
+<ul class="ch"><li>Add <code>min-height/min-width: 44px</code> (via padding or a ::after hit-area) on phone widths for Verify, nav Home/Admin, chips and row buttons.</li><li>Raise the touch-target spec to 44px for the Mobile project.</li></ul>
+<div class="dec"><label><input type="radio" name="G-02" value="Fix"><span>Fix</span></label><label><input type="radio" name="G-02" value="Skip"><span>Skip</span></label><label><input type="radio" name="G-02" value="Later"><span>Later</span></label><textarea placeholder="Note / extra request (optional)"></textarea></div></div>
+
+<!-- G-03 -->
+<div class="card" data-id="G-03"><div class="hd"><span class="id">G-03</span><h2>Admin tables on a phone: card rows instead of a 915px-wide table</h2><span class="sev">Medium · effort M</span>
+<span class="sw"><button class="on" data-v="cur">Current</button><button data-v="pro">Proposed</button></span></div>
+<p class="sub" style="margin:0 0 8px">Measured on Projects at 390px: each row is 915px wide inside a scroll box, so the Edit/⋯ buttons are off-screen to the right.</p>
+<div class="stage cur"><div class="phone lbl" data-f="G-03" id="p3"></div><div style="color:#aaa;max-width:300px;font-size:13px">Proposed (updated with your note): one card per project; the six-dot ⠿ drag handle stays on every card (44px wide hit area) for moving the order; Edit and ⋯ always visible.</div></div>
+<ul class="ch"><li>Below 640px the SortableTable renders cards (same data, same actions).</li><li>Applies first to Projects, then other admin tables.</li></ul>
+<div class="dec"><label><input type="radio" name="G-03" value="Fix"><span>Fix</span></label><label><input type="radio" name="G-03" value="Skip"><span>Skip</span></label><label><input type="radio" name="G-03" value="Later"><span>Later</span></label><textarea placeholder="Note / extra request (optional)"></textarea></div></div>
+
+<!-- G-04 -->
+<div class="card" data-id="G-04"><div class="hd"><span class="id">G-04</span><h2>Create the design guide (docs/design/DESIGN.md)</h2><span class="sev">Process · effort S</span>
+<span class="sw"><button class="on" data-v="cur">Current</button><button data-v="pro">Proposed</button></span></div>
+<p class="sub" style="margin:0 0 8px">Today the look lives only in <code>globals.css</code> and habit; there is no written rule for colours, components or motion, so every new screen can drift.</p>
+<div class="stage cur"><div id="p4" class="lbl" data-f="G-04" style="width:100%;font-size:13px;color:#ccc"></div></div>
+<ul class="ch"><li>Draft is filled from the real tokens (colours, radius, motion, fonts) and component names found in <code>src/components</code>.</li><li>Future design issues must cite it; changes need your written yes (approval log).</li></ul>
+<div class="dec"><label><input type="radio" name="G-04" value="Fix"><span>Fix</span></label><label><input type="radio" name="G-04" value="Skip"><span>Skip</span></label><label><input type="radio" name="G-04" value="Later"><span>Later</span></label><textarea placeholder="Note / extra request (optional)"></textarea></div></div>
+
+<div class="card"><h2>Test script (5 people)</h2><ol class="ch"><li>On a phone, open admin and "hide the Nutrin project" (time it).</li><li>Home: "find the certificates and open one" (tap accuracy).</li><li>Repeat G-01 task with a screen reader.</li></ol></div>
+
+<button class="copy" id="copy">Copy decisions</button><div style="clear:both;height:60px"></div>
+<pre id="out" style="background:#000;border:1px solid #333;border-radius:10px;padding:12px;white-space:pre-wrap;display:none"></pre>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$$('.card[data-id]').forEach(c=>{const st=c.querySelector('.stage');c.querySelectorAll('.sw button').forEach(b=>b.onclick=()=>{c.querySelectorAll('.sw button').forEach(x=>x.classList.toggle('on',x===b));st.classList.toggle('cur',b.dataset.v==='cur');render(c.dataset.id,b.dataset.v);});});
+const links=['Dashboard','Analytics','Resumes','Skills','Projects','Experience','Education','Certifications'];
+function render(id,v){const pro=v==='pro';
+ if(id==='G-01'){$('#p1').innerHTML=pro?`<div class="top"><button class="ib" id="hb" aria-label="Open menu">☰</button><b>Projects</b></div><div class="drawer" id="dr">${links.map((l,i)=>`<div class="nl ${i==4?'a':''}" style="padding:13px 14px">${l}</div>`).join('')}</div><div style="padding:14px;color:var(--tx2);font-size:13px">Projects management content is visible immediately under the top bar.</div><div class="pc"><b>Hexagonal Architecture</b><br><button class="btn" style="min-height:44px;padding:0 14px;margin-top:6px">✎ Edit</button></div>`:`<div style="padding:12px;font:600 14px Outfit">Portfolio Admin</div>${links.map((l,i)=>`<div class="nl ${i==4?'a':''}">${l}</div>`).join('')}<div class="nl">…5 more links…</div><div style="padding:12px;color:#fca5a5;font-size:12px">Page content starts below this list → must scroll</div>`;
+  const hb=$('#hb');if(hb)hb.onclick=()=>$('#dr').classList.toggle('open');}
+ if(id==='G-02'){const s=pro?'min-height:44px;min-width:44px;':'height:35px;';$('#p2').innerHTML=`<div style="padding:14px"><b>Certifications</b>${['AIPASS – Gemini','Dart Fundamentals','Claude 101'].map(t=>`<div class="pc" style="display:flex;justify-content:space-between;align-items:center">${t}<button class="btn" style="${s}padding:0 12px;${pro?'':'width:81px'}">Verify</button></div>`).join('')}<div style="display:flex;gap:6px;margin-top:10px;justify-content:center"><button class="btn" style="${pro?'width:44px;height:44px':'width:38px;height:38px'}">🏠</button><button class="btn" style="${pro?'width:44px;height:44px':'width:38px;height:38px'}">🔒</button></div><div style="color:#fca5a5;font-size:12px;margin-top:8px">${pro?'':'Measured: Verify 81×35, icons 38×38'}</div></div>`;}
+ if(id==='G-03'){$('#p3').innerHTML=pro?`<div style="padding:12px 14px"><b>Projects</b> <span style="color:var(--tx2)">5</span></div>${['Hexagonal Architecture & DDD','Personal Planner','Agent Second Brain'].map(t=>`<div class="pc"><div style="display:flex;gap:8px;align-items:center"><span title="Drag to reorder" style="width:32px;height:44px;display:grid;place-items:center;color:var(--tx2);cursor:grab;font-size:18px">⠿</span><b>${t}</b></div><div style="color:var(--tx2);font-size:12px;margin:4px 0 4px 40px">Next.js · TypeScript</div><div style="display:flex;gap:6px"><button class="btn" style="min-height:44px;padding:0 14px;flex:1">✎ Edit</button><button class="btn" style="min-height:44px;min-width:44px">⋯</button></div></div>`).join('')}`:`<div style="overflow:auto;height:100%;padding:12px"><div style="width:915px"><b>Projects</b><div style="display:grid;grid-template-columns:30px 280px 220px 160px 160px;gap:8px;padding:10px 0;border-bottom:1px solid var(--bd);font-size:12px;margin-top:8px"><span>⠿</span><span>Hexagonal Architecture & DDD</span><span>Next.js · TS</span><span>Modal Sandbox</span><span style="color:#fca5a5">Edit ⋯ (off-screen →)</span></div><div style="display:grid;grid-template-columns:30px 280px 220px 160px 160px;gap:8px;padding:10px 0;border-bottom:1px solid var(--bd);font-size:12px"><span>⠿</span><span>Personal Planner</span><span>Next.js · React</span><span>Modal Sandbox</span><span style="color:#fca5a5">Edit ⋯</span></div></div></div>`;}
+ if(id==='G-04'){$('#p4').innerHTML=pro?`<b style="color:#fff;font-size:15px">DESIGN.md – PersonalWebsite design guide</b><table><tr><th>Token</th><th>Value</th><th>Use</th></tr><tr><td>--bg-primary</td><td>#000000</td><td>page</td></tr><tr><td>--bg-secondary</td><td>#0A0A0A</td><td>cards</td></tr><tr><td>--text-primary / secondary</td><td>#EDEDED / #878787</td><td>text</td></tr><tr><td>--accent</td><td>#5e6ad2</td><td>actions, focus</td></tr><tr><td>--radius sm/md/lg</td><td>8 / 16 / 24px</td><td>controls / cards</td></tr><tr><td>--motion-fast / base</td><td>100ms / 200ms</td><td>press / slide</td></tr><tr><td>Fonts</td><td>Inter (text), Outfit (display)</td><td>—</td></tr></table><p>Components: Navbar, SkillsSection, Modal, RowActions, AdminSidebarNav, AdminPageHeader, StatusToggleButtons, SortableTable… (numbered C-01…). Rules: contrast 4.5:1, touch 44px on phones, reduce-motion honoured, one approval row per design change.</p>`:`<span style="color:#fca5a5">No written design guide. Colours/fonts/rules exist only in globals.css and in people's heads.</span>`;}
+}
+['G-01','G-02','G-03','G-04'].forEach(i=>render(i,'cur'));
+$('#copy').onclick=()=>{const out=$$('.card[data-id]').map(c=>{const v=(c.querySelector('input:checked')||{}).value||'(no decision)',n=c.querySelector('textarea').value.trim();return `${c.dataset.id} ${c.querySelector('h2').textContent}: ${v}${n?' — '+n:''}`}).join('\n');const o=$('#out');o.style.display='block';o.textContent=out;navigator.clipboard&&navigator.clipboard.writeText(out).catch(()=>{});$('#copy').textContent='Copied ✓';setTimeout(()=>$('#copy').textContent='Copy decisions',1500)};
+</script></body></html>
