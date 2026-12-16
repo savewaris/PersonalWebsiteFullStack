@@ -1,5 +1,6 @@
 'use client';
 
+import { useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
@@ -40,6 +41,15 @@ const NAV_ITEMS = [
 export function AdminSidebarNav() {
   const pathname = usePathname();
   const router = useRouter();
+  const navRef = useRef<HTMLElement>(null);
+  const [indicator, setIndicator] = useState<{ top: number; height: number } | null>(null);
+
+  // Measure the active link so one highlight element can slide between items.
+  useLayoutEffect(() => {
+    const active = navRef.current?.querySelector<HTMLElement>('[data-active="true"]');
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setIndicator(active ? { top: active.offsetTop, height: active.offsetHeight } : null);
+  }, [pathname]);
 
   const handleLogout = async () => {
     try {
@@ -52,7 +62,14 @@ export function AdminSidebarNav() {
   };
 
   return (
-    <nav className={styles.nav}>
+    <nav className={styles.nav} ref={navRef}>
+      {indicator && (
+        <div
+          aria-hidden="true"
+          className={styles.navIndicator}
+          style={{ transform: `translateY(${indicator.top}px)`, height: indicator.height }}
+        />
+      )}
       {NAV_ITEMS.map((item) => {
         const isActive = item.exact ? pathname === item.href : pathname.startsWith(item.href);
         const Icon = item.icon;
@@ -61,6 +78,7 @@ export function AdminSidebarNav() {
             key={item.href}
             href={item.href}
             prefetch={true}
+            data-active={isActive}
             className={`${styles.navLink} ${isActive ? styles.navLinkActive : ''}`}
           >
             <Icon className={styles.navIcon} />
