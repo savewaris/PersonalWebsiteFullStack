@@ -112,3 +112,15 @@
     display: flex;
   }
 }
+
+/* Phones (fine or coarse pointer): 44px targets */
+@media (max-width: 767px) {
+  .primary,
+  .trigger {
+    min-height: 44px;
+  }
+
+  .trigger {
+    width: 44px;
+  }
+}

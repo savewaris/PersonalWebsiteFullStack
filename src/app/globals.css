@@ -156,9 +156,20 @@ h6 {
   font-family: var(--font-display);
   letter-spacing: -0.02em;
 }
+/* Admin icon-only links: 28px hit area on desktop, 44px on phones (below) */
+.admin-touch-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+}
 /* Phone touch targets: at least 44px (design G-02). Class-substring selectors because CSS Modules hash names. */
 @media (max-width: 767px) {
   [class*='verifyBtn'],
+  [class*='primaryButton'],
+  [class*='rangeButton'],
+  .admin-touch-link,
   [class*='filterPill'],
   [class*='topIconLink'],
   [class*='btnArchitecture'],
