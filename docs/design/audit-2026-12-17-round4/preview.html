@@ -1,0 +1,36 @@
+<!doctype html><meta charset=utf-8><title>PersonalWebsite admin round 4</title>
+<style>
+body{font:15px system-ui;background:#111;color:#eee;max-width:980px;margin:24px auto;padding:0 16px}
+h1{font-size:22px}.card{background:#1b1b1f;border:1px solid #333;border-radius:10px;padding:16px;margin:16px 0}
+.row{display:flex;gap:24px;flex-wrap:wrap}.ph{width:300px;background:#000;border:2px solid #444;border-radius:22px;padding:14px;overflow:hidden}
+.ph small{display:block;color:#aaa;margin-bottom:8px}.lbl{background:#f97316;color:#000;font-weight:700;border-radius:4px;padding:0 6px;font-size:12px}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid #444;background:#222;color:#bbb;font-size:13px;white-space:nowrap}
+.on{background:#5b5fd6;color:#fff;border-color:#5b5fd6}.scroll{display:flex;gap:8px;overflow:hidden}
+.bad .pill{min-height:0;flex-direction:column;padding:6px 12px;white-space:normal;text-align:center}
+h2.x{font-family:system-ui;margin:0;line-height:1.9;font-size:26px}h2.g{margin:0;line-height:1.15;font-size:26px}
+.chip{display:inline-flex;gap:6px;align-items:center;min-height:44px;padding:0 12px;border:1px solid #444;border-radius:8px;color:#ddd;font-size:13px}
+textarea{width:100%;background:#111;color:#eee;border:1px solid #333;border-radius:6px;margin-top:8px}
+button{background:#eee;border:0;border-radius:6px;padding:8px 14px;font-weight:600}
+</style>
+<h1>PersonalWebsite admin: Projects and Analytics at 375px (round 4)</h1>
+<p>Measured on the real running app, 2026-12-17, after PRs #133 and #138. <b>Result: 0 controls under 44px, no horizontal page overflow, no console errors</b> on /admin/projects and /admin/analytics. Remaining issues are visual. Screenshots: <code>docs/design/audit-2026-12-17-round4/</code>. Previews below are approximations redrawn from those screenshots.</p>
+<div class=card><b>NOT CHECKED:</b> other viewports (390, 430, 768, 1280), landscape, 200% text zoom, light theme, motion/press feedback by stepping through, dialogs, the other admin pages. Skills <code>design-critique</code>, <code>ux-copy</code>, <code>accessibility-review</code> were not run; findings are from measurement plus reading the screenshots.</div>
+
+<div class=card id=F-01><h3><span class=lbl>F-01</span> Analytics timeframe and segment pills wrap and clip (M)</h3>
+<p>Real screenshot: "All Time" is cut off at the right edge and every pill breaks into two lines ("7 / Days"). Change: single-line labels (7d, 30d, 90d, All), pills share the row width, 44px tall, no clipping.</p>
+<div class=row><div class="ph bad"><small>Current</small><div class=scroll><span class=pill>7<br>Days</span><span class="pill on">30<br>Days</span><span class=pill>90<br>Days</span><span class=pill>All<br>Time</span></div></div>
+<div class=ph><small>Proposed <span class=lbl>F-01</span></small><div class=scroll style="gap:6px"><span class=pill style="flex:1">7d</span><span class="pill on" style="flex:1">30d</span><span class=pill style="flex:1">90d</span><span class=pill style="flex:1">All</span></div></div></div></div>
+
+<div class=card id=F-02><h3><span class=lbl>F-02</span> Page titles waste space on phones (S)</h3>
+<p>Real screenshot: "Projects Management" takes two lines with very loose line height (about 100px between lines), pushing the first project below the fold. Change: phone line-height 1.15, smaller title step.</p>
+<div class=row><div class=ph><small>Current</small><h2 class=x>Projects Management</h2></div><div class=ph><small>Proposed <span class=lbl>F-02</span></small><h2 class=g>Projects Management</h2></div></div></div>
+
+<div class=card id=F-03><h3><span class=lbl>F-03</span> Project card links are a lone grey icon (S)</h3>
+<p>Real screenshot: the repo link is a small GitHub icon floating with no text; a first-time user cannot tell what it does. Change: labelled chips "Demo" and "Repo", 44px tall, same <code>aria-label</code>s as now.</p>
+<div class=row><div class=ph><small>Current</small><div style="padding:20px">&#9679;</div></div><div class=ph><small>Proposed <span class=lbl>F-03</span></small><span class=chip>&#8599; Demo</span> <span class=chip>&#9679; Repo</span></div></div></div>
+
+<div class=card><h3>Decisions</h3><div id=d></div><button onclick="copy()">Copy decisions</button></div>
+<script>
+const d=document.getElementById('d');['F-01','F-02','F-03'].forEach(f=>d.insertAdjacentHTML('beforeend',`<div><b>${f}</b> <label><input type=radio name=${f} value=Fix checked> Fix</label> <label><input type=radio name=${f} value=Skip> Skip</label> <label><input type=radio name=${f} value=Later> Later</label><textarea id=n${f} placeholder="note (Fix + note = approve plus extra request)"></textarea></div><br>`));
+function copy(){const t=['F-01','F-02','F-03'].map(f=>f+': '+document.querySelector(`input[name=${f}]:checked`).value+' '+document.getElementById('n'+f).value).join('\n');navigator.clipboard.writeText(t);alert('Copied')}
+</script>
