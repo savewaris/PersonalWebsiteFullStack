@@ -156,3 +156,28 @@ h6 {
   font-family: var(--font-display);
   letter-spacing: -0.02em;
 }
+/* Phone touch targets: at least 44px (design G-02). Class-substring selectors because CSS Modules hash names. */
+@media (max-width: 767px) {
+  [class*='verifyBtn'],
+  [class*='filterPill'],
+  [class*='topIconLink'],
+  [class*='btnArchitecture'],
+  [class*='btnSecondary'],
+  [class*='btnPrimary'],
+  [class*='ctaSecondary'],
+  [class*='submitButton'],
+  footer a,
+  footer button {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  input:not([type='checkbox']):not([type='radio']):not([type='hidden']),
+  select,
+  textarea {
+    min-height: 44px;
+  }
+}
