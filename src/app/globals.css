@@ -27,6 +27,11 @@
   --radius-lg: 24px;
   --radius-full: 9999px;
 
+  /* Motion tokens (design F-07) */
+  --motion-fast: 100ms;
+  --motion-base: 200ms;
+  --motion-ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+
   /* Shared semantic aliases used by modal/admin modules */
   --bg-card: var(--bg-tertiary);
   --bg-card-hover: var(--bg-elevated);
@@ -39,6 +44,26 @@
   --font-size-lg: 1.125rem;
   --font-size-2xl: 1.5rem;
   --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Press feedback on every interactive control */
+:where(button:not(:disabled), [role='button']) {
+  transition: transform var(--motion-fast) var(--motion-ease);
+}
+:where(button:not(:disabled), [role='button']):active {
+  transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+  :where(button:not(:disabled), [role='button']):active {
+    transform: none;
+  }
 }
 
 @keyframes fadeInUp {

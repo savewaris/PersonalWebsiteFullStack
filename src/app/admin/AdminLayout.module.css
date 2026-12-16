@@ -32,6 +32,7 @@
 }
 
 .nav {
+  position: relative;
   padding: 20px 16px;
   display: flex;
   flex-direction: column;
@@ -72,10 +73,26 @@
 }
 
 .navLinkActive {
-  background-color: var(--bg-tertiary);
   color: var(--text-primary);
   font-weight: 600;
+}
+
+/* Sliding active highlight (moves between items) */
+.navIndicator {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 0;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-tertiary);
   border-left: 3px solid var(--accent);
+  pointer-events: none;
+  transition: transform var(--motion-base) var(--motion-ease), height var(--motion-base) var(--motion-ease);
+}
+
+.navLink {
+  position: relative;
+  z-index: 1;
 }
 
 .navLinkActive .navIcon {
