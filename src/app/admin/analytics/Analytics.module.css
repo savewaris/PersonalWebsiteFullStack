@@ -424,3 +424,22 @@
   font-size: var(--font-size-base);
   gap: 0.5rem;
 }
+
+.segmentBtn,
+.rangeButton {
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .segmentedControl,
+  .rangeGroup {
+    width: 100%;
+  }
+
+  .segmentBtn,
+  .rangeGroup .rangeButton {
+    flex: 1;
+    min-height: 44px;
+    justify-content: center;
+  }
+}
