@@ -12,6 +12,7 @@ import { ensureHttps } from '@/lib/url-utils';
 import {
   hasActiveLiveDemo,
   isArchitectureProject,
+  parseGalleryImages,
   getProjectStatusLabel,
   getRepoSlug,
   parseProjectTags,
@@ -45,23 +46,17 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
     title: '',
   });
 
-  const parseGalleryImages = (project: Project): string[] => {
+  const collectGalleryImages = (project: Project): string[] => {
     const images: string[] = [];
     if (project.imageUrl) images.push(project.imageUrl);
-    if (project.galleryImages) {
-      const parts = project.galleryImages
-        .split(',')
-        .map((s) => s.trim())
-        .filter(Boolean);
-      for (const part of parts) {
-        if (!images.includes(part)) images.push(part);
-      }
+    for (const part of parseGalleryImages(project.galleryImages)) {
+      if (!images.includes(part)) images.push(part);
     }
     return images;
   };
 
   const handleOpenGallery = (project: Project, initialIndex = 0) => {
-    const images = parseGalleryImages(project);
+    const images = collectGalleryImages(project);
     if (images.length > 0) {
       setActiveLightbox({
         isOpen: true,

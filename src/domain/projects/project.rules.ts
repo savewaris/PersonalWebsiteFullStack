@@ -5,7 +5,12 @@ import type { ProjectEntity } from './project.types';
  */
 export function isGithubUrl(url?: string | null): boolean {
   if (!url) return false;
-  return url.toLowerCase().includes('github.com');
+  try {
+    const host = new URL(/^https?:\/\//i.test(url) ? url : `https://${url}`).hostname.toLowerCase();
+    return host === 'github.com' || host.endsWith('.github.com');
+  } catch {
+    return false;
+  }
 }
 
 /**
@@ -27,12 +32,7 @@ export function isArchitectureProject(project: Pick<ProjectEntity, 'title' | 'ta
   if (project.demoType === 'architecture') return true;
 
   const text = `${project.title} ${project.tags || ''} ${project.repoUrl || ''}`.toLowerCase();
-  return (
-    text.includes('architecture') ||
-    text.includes('nutrin') ||
-    text.includes('second-brain') ||
-    text.includes('swarm')
-  );
+  return /architecture|nutrin|second-brain|swarm/.test(text);
 }
 
 /**
@@ -75,4 +75,21 @@ export function parseProjectTags(tags?: string | null): string[] {
     .split(',')
     .map((t) => t.trim())
     .filter(Boolean);
+}
+
+/**
+ * Parses a gallery string (comma-separated or JSON array like ["a","b"]) into a trimmed list.
+ */
+export function parseGalleryImages(raw?: string | null): string[] {
+  if (!raw) return [];
+  const trimmed = raw.trim();
+  if (trimmed.startsWith('[')) {
+    try {
+      const arr: unknown = JSON.parse(trimmed);
+      if (Array.isArray(arr)) return arr.filter((x): x is string => typeof x === 'string').map((s) => s.trim()).filter(Boolean);
+    } catch {
+      /* fall through to comma parsing */
+    }
+  }
+  return trimmed.split(',').map((s) => s.trim()).filter(Boolean);
 }
