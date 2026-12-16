@@ -59,6 +59,10 @@ export default function Navbar() {
       aria-label="Main navigation"
       onMouseEnter={() => setIsExpanded(true)}
       onMouseLeave={() => setIsExpanded(false)}
+      onFocus={() => setIsExpanded(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setIsExpanded(false);
+      }}
     >
       <Link
         href="/"
@@ -115,6 +119,7 @@ export default function Navbar() {
                     </motion.span>
                   )}
                 </AnimatePresence>
+                <span className={styles.navLinkLabelMobile} aria-hidden="true">{label}</span>
               </Link>
             </li>
           );
