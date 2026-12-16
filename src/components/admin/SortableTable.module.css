@@ -66,3 +66,45 @@
     width: 52px;
   }
 }
+
+/* Phones: each row becomes a card; the six-dot handle stays top-right at 44px for reordering (design G-03). */
+@media (max-width: 700px) {
+  .cards.cards,
+  .cards.cards tbody,
+  .cards.cards tr,
+  .cards.cards td {
+    display: block;
+    width: auto;
+    min-width: 0;
+  }
+
+  .cards.cards thead {
+    display: none;
+  }
+
+  .cards.cards tr {
+    position: relative;
+    margin-bottom: 12px;
+    padding: 12px 56px 12px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-secondary);
+  }
+
+  .cards.cards td {
+    padding: 4px 0;
+    border: none;
+  }
+
+  .cards.cards td.handleCell {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    padding: 0;
+  }
+
+  .handle {
+    width: 44px;
+    height: 44px;
+  }
+}
