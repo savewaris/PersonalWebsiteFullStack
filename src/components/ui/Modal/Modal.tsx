@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect, useCallback } from 'react';
+import React, { useEffect, useCallback, useId, useRef, useSyncExternalStore } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaTimes } from 'react-icons/fa';
 import { MODAL_CONFIG, type ModalSize } from '@/config/modal.config';
@@ -54,18 +55,31 @@ export function Modal({
     [onClose]
   );
 
+  const titleId = useId();
+  const contentRef = useRef<HTMLDivElement>(null);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
+
   useEffect(() => {
-    if (isOpen) {
-      window.addEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'hidden';
-    }
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    const prevFocus = document.activeElement as HTMLElement | null;
+    window.addEventListener('keydown', handleKeyDown);
+    document.body.style.overflow = 'hidden';
+    contentRef.current?.focus();
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = prevOverflow;
+      prevFocus?.focus?.();
     };
   }, [isOpen, handleKeyDown]);
 
-  return (
+  // Portal to <body> so ancestors with overflow/backdrop-filter/transform cannot clip the overlay.
+  if (!mounted) return null;
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
         <motion.div
@@ -80,11 +94,14 @@ export function Modal({
           exit={physics.overlay.exit}
           transition={physics.overlay.transition}
           onClick={closeOnClickOutside ? onClose : undefined}
-          role="dialog"
-          aria-modal="true"
-          aria-label={typeof title === 'string' ? title : ariaLabel || 'Modal Dialog'}
         >
           <motion.div
+            ref={contentRef}
+            tabIndex={-1}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={title ? titleId : undefined}
+            aria-label={title ? undefined : ariaLabel || 'Modal Dialog'}
             className={`${styles.content} ${className}`}
             style={{
               maxWidth: sizeConfig.maxWidth,
@@ -112,7 +129,7 @@ export function Modal({
                   {icon && <div className={styles.iconBox}>{icon}</div>}
                   {(title || subtitle) && (
                     <div className={styles.titleTextGroup}>
-                      {title && <h2 className={styles.title}>{title}</h2>}
+                      {title && <h2 id={titleId} className={styles.title}>{title}</h2>}
                       {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
                     </div>
                   )}
@@ -144,7 +161,8 @@ export function Modal({
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }
 

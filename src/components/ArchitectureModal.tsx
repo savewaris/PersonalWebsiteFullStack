@@ -1,9 +1,7 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState } from 'react';
 import {
-  FaTimes,
   FaGithub,
   FaCube,
   FaCode,
@@ -370,7 +368,6 @@ export function ArchitectureModal({ isOpen, project, onClose }: ArchitectureModa
       href={project.repoUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className={styles.headerBtn}
       style={{
         display: 'inline-flex',
         alignItems: 'center',
@@ -412,10 +409,12 @@ export function ArchitectureModal({ isOpen, project, onClose }: ArchitectureModa
       {/* Body */}
       <div className={styles.modalBody}>
               {/* Tab Navigation */}
-              <div className={styles.tabNav}>
+              <div className={styles.tabNav} role="tablist" aria-label="Architecture views">
                 <button
                   type="button"
                   onClick={() => setActiveTab('diagram')}
+                  role="tab"
+                  aria-selected={activeTab === 'diagram'}
                   className={`${styles.tabBtn} ${activeTab === 'diagram' ? styles.tabBtnActive : ''}`}
                 >
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
@@ -425,6 +424,8 @@ export function ArchitectureModal({ isOpen, project, onClose }: ArchitectureModa
                 <button
                   type="button"
                   onClick={() => setActiveTab('code')}
+                  role="tab"
+                  aria-selected={activeTab === 'code'}
                   className={`${styles.tabBtn} ${activeTab === 'code' ? styles.tabBtnActive : ''}`}
                 >
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
@@ -434,6 +435,8 @@ export function ArchitectureModal({ isOpen, project, onClose }: ArchitectureModa
                 <button
                   type="button"
                   onClick={() => setActiveTab('principles')}
+                  role="tab"
+                  aria-selected={activeTab === 'principles'}
                   className={`${styles.tabBtn} ${activeTab === 'principles' ? styles.tabBtnActive : ''}`}
                 >
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>

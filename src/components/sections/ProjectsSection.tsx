@@ -130,7 +130,9 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                 key={cat}
                 type="button"
                 role="tab"
+                id={`project-tab-${cat}`}
                 aria-selected={isActive}
+                aria-controls="projects-panel"
                 onClick={() => setActiveCategory(cat)}
                 className={`${projectStyles.filterPill} ${isActive ? projectStyles.filterPillActive : ''}`}
               >
@@ -142,13 +144,13 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
         </div>
 
         {/* Projects Bento Grid */}
-        <div className={projectStyles.projectsGrid}>
+        <div className={projectStyles.projectsGrid} role="tabpanel" id="projects-panel" aria-labelledby={`project-tab-${activeCategory}`}>
           {filteredProjects.map((project) => {
             const hasRealLiveDemo = hasActiveLiveDemo(project);
             const isArchitecture = isArchitectureProject(project);
             const liveDemoLink = hasRealLiveDemo ? ensureHttps(project.demoUrl) : null;
             const githubRepoLink = ensureHttps(project.repoUrl);
-            const galleryImages = parseProjectTags(project.galleryImages);
+            const galleryImages = parseGalleryImages(project.galleryImages);
             const tags = parseProjectTags(project.tags);
 
             const isNutrin = project.title.toLowerCase().includes('nutrin');
