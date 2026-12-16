@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef } from 'react';
+import { useRouter } from 'next/navigation';
 import { FaTimes, FaFileUpload, FaLink, FaCode, FaCheck, FaExclamationTriangle, FaPalette } from 'react-icons/fa';
 import { PortfolioIcon } from '@/components/PortfolioIcon';
 import { LogoPickerModal } from '@/components/admin/LogoPickerModal';
@@ -28,6 +29,7 @@ interface CertificationImportModalProps {
 }
 
 export function CertificationImportModal({ isOpen, onClose, onSuccess }: CertificationImportModalProps) {
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState<'csv' | 'url' | 'json'>('csv');
   const [items, setItems] = useState<ImportItem[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -186,9 +188,9 @@ export function CertificationImportModal({ isOpen, onClose, onSuccess }: Certifi
         throw new Error(data.error || 'Failed to save imported certifications');
       }
 
-      if (onSuccess) onSuccess();
-      window.location.reload();
       onClose();
+      if (onSuccess) onSuccess();
+      router.refresh();
     } catch (err: any) {
       setError(err.message || 'Failed to complete import');
       setIsImporting(false);
@@ -211,10 +213,10 @@ export function CertificationImportModal({ isOpen, onClose, onSuccess }: Certifi
           {error && <div className={styles.errorBanner}>{error}</div>}
 
           {/* Tab Navigation */}
-          <div className={styles.tabContainer}>
+          <div className={styles.tabBar}>
             <button
               type="button"
-              className={`${styles.tabButton} ${activeTab === 'csv' ? styles.tabActive : ''}`}
+              className={`${styles.tabButton} ${activeTab === 'csv' ? styles.tabButtonActive : ''}`}
               onClick={() => setActiveTab('csv')}
             >
               <FaFileUpload style={{ marginRight: '6px' }} />
@@ -222,7 +224,7 @@ export function CertificationImportModal({ isOpen, onClose, onSuccess }: Certifi
             </button>
             <button
               type="button"
-              className={`${styles.tabButton} ${activeTab === 'url' ? styles.tabActive : ''}`}
+              className={`${styles.tabButton} ${activeTab === 'url' ? styles.tabButtonActive : ''}`}
               onClick={() => setActiveTab('url')}
             >
               <FaLink style={{ marginRight: '6px' }} />
@@ -232,7 +234,7 @@ export function CertificationImportModal({ isOpen, onClose, onSuccess }: Certifi
 
           {/* Tab Content: CSV / JSON */}
           {activeTab === 'csv' && (
-            <div className={styles.uploadArea}>
+            <div className={styles.dropzone}>
               <input
                 type="file"
                 ref={fileInputRef}
@@ -240,11 +242,11 @@ export function CertificationImportModal({ isOpen, onClose, onSuccess }: Certifi
                 onChange={handleFileUpload}
                 style={{ display: 'none' }}
               />
-              <FaFileUpload className={styles.uploadIcon} />
-              <p className={styles.uploadText}>
+              <FaFileUpload className={styles.dropzoneIcon} />
+              <p className={styles.dropzoneText}>
                 Drag and drop your LinkedIn <strong>Certifications.csv</strong> or backup <strong>.json</strong> file
               </p>
-              <p className={styles.uploadSubtext}>
+              <p className={styles.dropzoneSubtext}>
                 (Obtained from LinkedIn &rarr; Settings & Privacy &rarr; Data Privacy &rarr; Get a copy of your data)
               </p>
               <button

@@ -53,9 +53,12 @@ export default function LoginPage() {
           <p style={{ color: '#A0A0A0', fontSize: '0.9rem' }}>Enter password to access dashboard</p>
         </div>
 
-        {error && <p className={styles.error}>{error}</p>}
+        {error && <p className={styles.error} role="alert">{error}</p>}
 
+        <label htmlFor="admin-password" className={styles.srOnly}>Admin password</label>
         <input
+          id="admin-password"
+          autoComplete="current-password"
           ref={inputRef}
           type="password"
           placeholder="Enter Admin Password"

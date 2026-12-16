@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { prisma } from '@/lib/prisma';
+import { safeQuery } from '@/lib/safe-query';
 import styles from './page.module.css';
 
 export const revalidate = 0;
@@ -26,53 +27,53 @@ export default async function AdminDashboard() {
     recentMessages,
     recentSocials,
   ] = await Promise.all([
-    prisma.skill.count(),
-    prisma.project.count(),
-    prisma.experience.count(),
-    prisma.education.count(),
-    prisma.message.count(),
-    prisma.message.count({ where: { read: false } }),
-    prisma.hobby.count(),
-    prisma.language.count(),
-    prisma.socialLink.count(),
-    prisma.certification.count(),
-    prisma.pageView.count(),
-    prisma.clickEvent.count(),
-    prisma.skill.findMany({
+    safeQuery(prisma.skill.count(), 0),
+    safeQuery(prisma.project.count(), 0),
+    safeQuery(prisma.experience.count(), 0),
+    safeQuery(prisma.education.count(), 0),
+    safeQuery(prisma.message.count(), 0),
+    safeQuery(prisma.message.count({ where: { read: false } }), 0),
+    safeQuery(prisma.hobby.count(), 0),
+    safeQuery(prisma.language.count(), 0),
+    safeQuery(prisma.socialLink.count(), 0),
+    safeQuery(prisma.certification.count(), 0),
+    safeQuery(prisma.pageView.count(), 0),
+    safeQuery(prisma.clickEvent.count(), 0),
+    safeQuery(prisma.skill.findMany({
       select: { id: true, name: true, proficiency: true },
       orderBy: { proficiency: 'desc' },
       take: 4,
-    }),
-    prisma.project.findMany({
+    }), []),
+    safeQuery(prisma.project.findMany({
       select: { id: true, title: true },
       orderBy: { createdAt: 'desc' },
       take: 3,
-    }),
-    prisma.experience.findMany({
+    }), []),
+    safeQuery(prisma.experience.findMany({
       select: { id: true, role: true, company: true },
       orderBy: { startDate: 'desc' },
       take: 3,
-    }),
-    prisma.education.findMany({
+    }), []),
+    safeQuery(prisma.education.findMany({
       select: { id: true, degree: true, institution: true },
       orderBy: { startDate: 'desc' },
       take: 3,
-    }),
-    prisma.certification.findMany({
+    }), []),
+    safeQuery(prisma.certification.findMany({
       select: { id: true, title: true, issuer: true },
       orderBy: { issueDate: 'desc' },
       take: 3,
-    }),
-    prisma.message.findMany({
+    }), []),
+    safeQuery(prisma.message.findMany({
       select: { id: true, name: true, message: true },
       orderBy: { createdAt: 'desc' },
       take: 3,
-    }),
-    prisma.socialLink.findMany({
+    }), []),
+    safeQuery(prisma.socialLink.findMany({
       select: { id: true, platform: true, url: true },
       orderBy: { order: 'asc' },
       take: 3,
-    }),
+    }), []),
   ]);
 
   const cards = [
