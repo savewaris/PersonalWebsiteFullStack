@@ -36,6 +36,7 @@ Read by: the owner, partners, clients, every AI agent and every factory skill. I
 |---|---|---|---|
 | 2026-12-16 | F-01..F-07: nav labels, skills show-all, dashboard header and cards, projects row actions, analytics names, motion tokens | "Fix" on all 7 cards | #113-#119 / PRs #120-#125 |
 | 2026-12-16 | G-01..G-04: admin phone menu, 44px touch targets, admin card rows with six-dot reorder handle, this guide | "Fix" on all 4 cards; G-03 "how about 6 dot feature that for move order?" | filed with this PR |
+| 2026-12-17 | H-01..H-04: 44px admin Projects/Analytics controls on phones, named icon links, touch test covers admin pages | "Fix" on all 4 cards | filed with this PR |
 
 ## 6. How to change this guide
 Propose a change with `/factory-design` (preview first), wait for the owner's written yes, then edit this file in the same pull request as the code.
