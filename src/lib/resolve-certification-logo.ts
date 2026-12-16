@@ -17,6 +17,8 @@ export interface ResolveLogoResult {
 
 function extractDomain(url?: string | null): string | null {
   if (!url || !url.trim()) return null;
+  // Site-relative paths (e.g. /uploads/x.pdf) have no host; treating them as one yields domain "uploads".
+  if (url.trim().startsWith('/')) return null;
   try {
     const parsed = new URL(url.startsWith('http') ? url : `https://${url}`);
     return parsed.hostname.toLowerCase().replace(/^www\./, '');
@@ -35,7 +37,7 @@ export function resolveCertificationLogo({
   badgeImageUrl,
 }: ResolveLogoParams): ResolveLogoResult {
   // 1. Direct explicit HTTP/HTTPS image URL
-  if (badgeImageUrl && (badgeImageUrl.startsWith('http://') || badgeImageUrl.startsWith('https://'))) {
+  if (badgeImageUrl && (/^https?:\/\//i.test(badgeImageUrl) || (badgeImageUrl.startsWith('/uploads/') && !badgeImageUrl.startsWith('//')))) {
     return {
       iconKey: badgeImageUrl,
       isCdnUrl: true,
@@ -85,7 +87,7 @@ export function resolveCertificationLogo({
   if (domain) {
     for (const logo of CERTIFICATION_LOGOS) {
       for (const d of logo.domains) {
-        if (domain.includes(d) || d.includes(domain)) {
+        if (domain === d || domain.endsWith(`.${d}`)) {
           return {
             iconKey: logo.iconKey,
             isCdnUrl: false,

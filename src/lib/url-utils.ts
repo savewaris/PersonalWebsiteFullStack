@@ -6,9 +6,7 @@ export function ensureHttps(url?: string | null): string | null {
   const trimmed = url.trim();
   if (!trimmed) return null;
   if (
-    trimmed.startsWith('http://') ||
-    trimmed.startsWith('https://') ||
-    trimmed.startsWith('mailto:') ||
+    /^(https?:\/\/|mailto:)/i.test(trimmed) ||
     trimmed.startsWith('#') ||
     // Site-relative path (e.g. /uploads/certificates/x.pdf); "//host" is protocol-relative, so excluded
     (trimmed.startsWith('/') && !trimmed.startsWith('//'))

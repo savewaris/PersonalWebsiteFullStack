@@ -21,3 +21,13 @@ export async function getSocialLinks(): Promise<SocialLink[]> {
     ];
   }
 }
+
+/** Unfiltered real rows for Admin (no fallback seeds, hidden rows included). */
+export async function getAllSocialLinks(): Promise<SocialLink[]> {
+  try {
+    return await prisma.socialLink.findMany({ orderBy: { order: 'asc' } });
+  } catch (error) {
+    console.error('[DATA_ERROR:allSocials]:', error);
+    return [];
+  }
+}

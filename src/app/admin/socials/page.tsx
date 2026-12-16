@@ -1,7 +1,7 @@
-import { getSocialLinks } from '@/lib/data';
+import { getAllSocialLinks } from '@/lib/data';
 import SocialsClient from './SocialsClient';
 
 export default async function SocialsPage() {
-  const socials = await getSocialLinks();
+  const socials = await getAllSocialLinks();
   return <SocialsClient initialSocials={socials} />;
 }
