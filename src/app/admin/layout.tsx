@@ -1,7 +1,6 @@
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { AdminSidebarNav } from '@/components/admin/AdminSidebarNav';
-import styles from './AdminLayout.module.css';
+import { AdminShell } from '@/components/admin/AdminShell';
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const cookieStore = await cookies();
@@ -11,15 +10,5 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     redirect('/login');
   }
 
-  return (
-    <div className={styles.adminContainer} data-admin-root>
-      <aside className={styles.sidebar}>
-        <div className={styles.sidebarHeader}>
-          <h2>Portfolio Admin</h2>
-        </div>
-        <AdminSidebarNav />
-      </aside>
-      <main className={styles.content}>{children}</main>
-    </div>
-  );
+  return <AdminShell>{children}</AdminShell>;
 }
