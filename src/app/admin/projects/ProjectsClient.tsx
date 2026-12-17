@@ -179,7 +179,7 @@ export default function ProjectsClient({ initialProjects }: { initialProjects: P
                               <span
                                 key={i}
                                 style={{
-                                  fontSize: '0.72rem',
+                                  fontSize: '0.75rem',
                                   padding: '2px 6px',
                                   borderRadius: '4px',
                                   background: 'rgba(255, 255, 255, 0.06)',
@@ -196,7 +196,7 @@ export default function ProjectsClient({ initialProjects }: { initialProjects: P
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
                         <span
                           style={{
-                            fontSize: '0.72rem',
+                            fontSize: '0.75rem',
                             display: 'inline-flex',
                             alignItems: 'center',
                             gap: '4px',

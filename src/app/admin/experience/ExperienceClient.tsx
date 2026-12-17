@@ -153,7 +153,7 @@ export default function ExperienceClient({ initialExperience }: { initialExperie
                     <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap' }}>
                       <span
                         style={{
-                          fontSize: '0.72rem',
+                          fontSize: '0.75rem',
                           padding: '2px 6px',
                           borderRadius: '4px',
                           background: 'rgba(94, 106, 210, 0.12)',
@@ -165,7 +165,7 @@ export default function ExperienceClient({ initialExperience }: { initialExperie
                       </span>
                       <span
                         style={{
-                          fontSize: '0.72rem',
+                          fontSize: '0.75rem',
                           padding: '2px 6px',
                           borderRadius: '4px',
                           background: 'rgba(59, 130, 246, 0.12)',
