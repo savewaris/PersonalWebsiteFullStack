@@ -16,7 +16,28 @@ export async function GET() {
   }
 }
 
+// shortcut: in-memory per-instance limit (resets on restart), move to a shared store if abuse continues
+const sendLog = new Map<string, number[]>();
+const SEND_LIMIT = 5;
+const SEND_WINDOW_MS = 10 * 60 * 1000;
+
+function tooManySends(ip: string): boolean {
+  const now = Date.now();
+  for (const [key, times] of sendLog) {
+    if (times.every((t) => now - t > SEND_WINDOW_MS)) sendLog.delete(key);
+  }
+  const recent = (sendLog.get(ip) ?? []).filter((t) => now - t <= SEND_WINDOW_MS);
+  recent.push(now);
+  sendLog.set(ip, recent);
+  return recent.length > SEND_LIMIT;
+}
+
 export async function POST(request: Request) {
+  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
+  if (tooManySends(ip)) {
+    return apiError('Too many messages. Please try again in a few minutes.', 429);
+  }
+
   const { data, error } = await parseJsonBody<{
     name?: string;
     email?: string;
@@ -25,6 +46,10 @@ export async function POST(request: Request) {
 
   if (error || !data?.name || !data?.email || !data?.message) {
     return apiError('Name, email, and message are required fields', 400);
+  }
+
+  if (data.name.length > 100 || data.email.length > 254 || data.message.length > 5000) {
+    return apiError('Name, email or message is too long', 400);
   }
 
   // Basic email pattern check
