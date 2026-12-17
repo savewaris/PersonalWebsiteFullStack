@@ -44,6 +44,7 @@ Read by: the owner, partners, clients, every AI agent and every factory skill. I
 | 2026-12-17 | PC F-01..F-02: project filter pills wrap on phones; 12px tags and AA repo-name contrast on project cards | "F-01: Fix, F-02: Fix" | filed with this PR |
 | 2026-12-17 | DL F-01..F-02: Live Demo header fits phones (device switch hidden, Close on screen); 44px dialog buttons on phones | "F-01: Fix, F-02: Fix" | filed with this PR |
 | 2026-12-17 | CT F-01..F-03: 16px contact fields on phones, autofill hints, single card (no card-in-card) on phones | "F-01: Fix, F-02: Fix, F-03: Fix" | filed with this PR |
+| 2026-12-17 | TB F-01..F-03: 44px targets on every touch device (pointer: coarse), 12px analytics feed text, one-line category badge | "F-01: Fix, F-02: Fix, F-03: Fix" | filed with this PR |
 
 ## 6. How to change this guide
 Propose a change with `/factory-design` (preview first), wait for the owner's written yes, then edit this file in the same pull request as the code.
