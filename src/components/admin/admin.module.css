@@ -492,7 +492,7 @@
 }
 
 /* Phones: 44px touch targets for row toggles and suggestion chips (design AT F-01, F-02). After the base rules so it wins. */
-@media (max-width: 767px) {
+@media (max-width: 767px), (pointer: coarse) {
   .statusToggle {
     width: 44px;
     height: 44px;

@@ -354,7 +354,7 @@
 }
 
 .trafficBadge {
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 700;
   padding: 2px 6px;
   border-radius: var(--radius-sm);
@@ -397,12 +397,12 @@
 
 .feedSubtitle {
   color: var(--text-muted);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
 }
 
 .feedTime {
   color: var(--text-muted);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   white-space: nowrap;
 }
 
@@ -435,7 +435,9 @@
   .rangeGroup {
     width: 100%;
   }
+}
 
+@media (max-width: 767px), (pointer: coarse) {
   .segmentBtn,
   .rangeGroup .rangeButton {
     flex: 1;

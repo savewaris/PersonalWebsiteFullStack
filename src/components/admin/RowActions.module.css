@@ -113,8 +113,8 @@
   }
 }
 
-/* Phones (fine or coarse pointer): 44px targets */
-@media (max-width: 767px) {
+/* Phones and touch tablets: 44px targets */
+@media (max-width: 767px), (pointer: coarse) {
   .primary,
   .trigger {
     min-height: 44px;
