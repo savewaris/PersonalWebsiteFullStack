@@ -212,3 +212,16 @@ h6 {
     justify-content: center;
   }
 }
+
+/* Dialog controls reach 44px on touch devices (inline-styled chips and small buttons included) */
+@media (pointer: coarse) {
+  [class*='Modal-module'][class*='body'] button,
+  [class*='Modal-module'][class*='body'] select,
+  [class*='Modal-module'][class*='body'] textarea,
+  [class*='Modal-module'][class*='body'] input:not([type='checkbox']):not([type='radio']) {
+    min-height: 44px;
+  }
+  [class*='Modal-module'][class*='body'] button {
+    min-width: 44px;
+  }
+}
