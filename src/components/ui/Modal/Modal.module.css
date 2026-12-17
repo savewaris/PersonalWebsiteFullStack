@@ -160,3 +160,10 @@
     max-height: calc(94vh - 70px);
   }
 }
+
+@media (pointer: coarse) {
+  .closeButton {
+    width: 44px;
+    height: 44px;
+  }
+}

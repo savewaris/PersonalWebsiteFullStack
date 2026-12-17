@@ -167,7 +167,7 @@ export default function SocialsClient({ initialSocials }: { initialSocials: Soci
                   <td>
                     <span
                       style={{
-                        fontSize: '0.7rem',
+                        fontSize: '0.75rem',
                         padding: '2px 8px',
                         borderRadius: '999px',
                         background: social.actionType === 'copy' ? 'rgba(34, 197, 94, 0.15)' : 'rgba(94, 106, 210, 0.15)',
