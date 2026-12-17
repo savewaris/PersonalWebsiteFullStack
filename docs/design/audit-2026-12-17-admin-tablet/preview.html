@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin on tablet (768px): Current vs Proposed</title>
+<style>
+:root{--bg:#000;--bg2:#0A0A0A;--t1:#EDEDED;--t2:#878787;--acc:#5e6ad2;--glow:rgba(94,106,210,.15);--b:rgba(255,255,255,.08)}
+*{box-sizing:border-box}body{margin:0;background:#16161a;color:var(--t1);font:15px/1.5 Inter,system-ui,sans-serif;padding:24px}
+h1{font-size:22px;margin:0 0 4px}.note{color:#aaa;max-width:780px}.row{display:flex;gap:28px;flex-wrap:wrap;margin-top:20px}
+.card{background:#202026;border-radius:12px;padding:16px;max-width:430px}.card h2{margin:0 0 6px;font-size:16px}
+.tag{background:#f97316;color:#000;font-weight:700;border-radius:4px;padding:1px 6px;font-size:12px;margin-right:6px}
+.sw button,.dec button{background:#2c2c34;color:#fff;border:1px solid #444;border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer}
+.sw button.on,.dec button.on{background:var(--acc);border-color:var(--acc)}
+.fw{width:392px;height:560px;border:8px solid #333;border-radius:18px;overflow:hidden;background:var(--bg)}
+.tab{width:768px;zoom:.5;padding:28px;background:var(--bg)}
+.tab h3{font:700 44px Outfit,Inter,sans-serif;margin:0 0 20px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.chip{background:#141414;border:1px solid var(--b);border-radius:20px;padding:6px 12px;font-size:.82rem;min-height:31px;display:inline-flex;align-items:center}
+.disc{background:rgba(94,106,210,.1);border:1px solid rgba(94,106,210,.2);border-radius:14px;padding:3px 10px;font-size:.8rem;color:var(--acc);min-height:30px;display:inline-flex;align-items:center}
+.tr{display:grid;grid-template-columns:50px 1.2fr 1fr 1.4fr 160px;gap:14px;align-items:center;padding:12px 4px;border-top:1px solid var(--b)}
+.ic{width:44px;height:44px;border:1px solid var(--b);border-radius:8px;display:flex;align-items:center;justify-content:center;background:#141414}
+.cat{display:inline-block;border:1px solid var(--b);background:rgba(255,255,255,.04);padding:2px 8px;border-radius:4px;font-size:.8rem;color:var(--t2);max-width:92px}
+.bar{height:6px;background:#222;border-radius:4px}.bar i{display:block;width:80%;height:6px;background:var(--acc);border-radius:4px}
+.ac{display:flex;gap:8px;justify-content:flex-end}.tg{width:30px;height:30px;border-radius:8px;border:1px solid var(--b);background:#000;color:var(--t2);display:flex;align-items:center;justify-content:center;font-size:13px}.more{width:44px;height:44px;border-radius:8px;border:1px solid var(--b);background:#000;color:#fff}
+.feed{margin-top:22px;border-top:1px solid var(--b);padding-top:14px}.fi{display:flex;justify-content:space-between;align-items:center;padding:8px 0}.fi b{font-size:15px}.fs{font-size:11.2px;color:var(--t2)}.ft{font-size:10.9px;color:var(--t2)}.fb{font-size:10px;border:1px solid var(--b);border-radius:6px;padding:1px 6px;color:#10b981}
+.p .chip{min-height:44px}.p .disc{min-height:44px;padding:3px 16px}.p .tg{width:44px;height:44px}.p .cat{white-space:nowrap;max-width:none}.p .fs{font-size:12px}.p .ft{font-size:12px}.p .fb{font-size:12px}
+.lbl{display:none;background:#f97316;color:#000;font-weight:700;font-size:20px;border-radius:6px;padding:0 8px;margin-left:8px}.p .lbl{display:inline-block}
+ul.ch{margin:8px 0 0;padding-left:18px;color:#ccc}textarea.n{width:100%;background:#111;color:#eee;border:1px solid #444;border-radius:8px;margin-top:8px;padding:8px}
+</style></head><body>
+<h1>Admin pages on a tablet (768px)</h1>
+<p class="note">Approximation redrawn from real production screenshots at 768×1024 on 2026-12-17 (<code>skills-768.png</code>, <code>analytics-768.png</code> beside this file) and measured values. Drawn at half size. Real tokens. Nothing is built.</p>
+<div class="sw"><button class="on" data-m="cur">Current</button> <button data-m="prop">Proposed</button> <button id="cmpb">Compare side by side</button></div>
+<div class="row" id="stage"></div>
+<div class="row">
+<div class="card"><h2><span class="tag">F-01</span>Tablets get desktop-size buttons</h2><p>The 44px touch rules stop at 767px, so a tablet exactly at 768px (and wider) gets 30px eye/star toggles, 30px suggestion chips, 28px "Discover Live" and "Verify" buttons, 37px "Add" buttons: about 110 controls on Skills alone. Proposed: apply the same 44px rules to every touch device (<code>pointer: coarse</code>), whatever its width. Mouse and trackpad desktops are unchanged.</p><p>Effort S. Standard: 44px touch targets (DESIGN.md §3). Not verified on a real tablet.</p>
+<div class="dec" data-f="F-01"><button>Fix</button> <button>Skip</button> <button>Later</button></div><textarea class="n" rows="2" placeholder="Note for F-01 (optional)"></textarea></div>
+<div class="card"><h2><span class="tag">F-02</span>Analytics activity feed text is 10–11px</h2><p>The live activity feed (Real/Bot badges 10px, "via Direct • Edge…" 11.2px, "3h ago" 10.9px, 63 items) is the smallest text in the admin. Proposed: 12px for all of them, same colours, all screen sizes.</p><p>Effort S. 3 of these also appear on project cards in the public site (already fixed there).</p>
+<div class="dec" data-f="F-02"><button>Fix</button> <button>Skip</button> <button>Later</button></div><textarea class="n" rows="2" placeholder="Note for F-02 (optional)"></textarea></div>
+<div class="card"><h2><span class="tag">F-03</span>Category badge breaks across two lines</h2><p>On the Skills table at tablet width the badge "AI Coding Agent" wraps ("AI Coding / Agent"), making those rows taller and uneven. Proposed: keep the badge on one line.</p><p>Effort S.</p>
+<div class="dec" data-f="F-03"><button>Fix</button> <button>Skip</button> <button>Later</button></div><textarea class="n" rows="2" placeholder="Note for F-03 (optional)"></textarea></div>
+<div class="card"><h2>Looked fine</h2><p>No overflow on any of the 13 admin pages at 768px; the menu becomes a hamburger drawer; tables and headers fit.</p><p><b>Not checked:</b> 1024/1180 landscape tablets, a real tablet, 200% text, form dialogs (add/edit) at 768px, the design-critique/ux-copy skills (not run).</p></div>
+</div>
+<p><button id="copy" style="background:var(--acc);color:#fff;border:0;border-radius:8px;padding:12px 18px;min-height:44px;cursor:pointer">Copy decisions</button> <span id="ok" class="note" style="white-space:pre"></span></p>
+<script>
+const rows=[['Opencode','AI Coding Agent'],['Claude Code CLI','AI Coding Agent'],['Next','Frontend']];
+const mk=c=>`<div><b>${c=='p'?'Proposed':'Current'}</b><div class="fw"><div class="tab ${c=='p'?'p':''}"><h3>Skills Management</h3><div style="margin-bottom:10px;color:var(--t2);font-size:15px;display:flex;justify-content:space-between;align-items:center"><span>SUGGESTED SKILLS</span><span class="disc">🌐 Discover Live Skills</span><span class="lbl">F-01</span></div><div class="chips"><span class="chip">+ Vue.js (Frontend)</span><span class="chip">+ Angular (Frontend)</span><span class="chip">+ Svelte (Frontend)</span></div>
+${rows.map(r=>`<div class="tr"><div class="ic">🛠</div><b>${r[0]}</b><span class="cat">${r[1]}</span><div class="bar"><i></i></div><div class="ac"><span class="tg">👁</span><span class="tg">★</span><span class="more">⋯</span></div></div>`).join('')}<span class="lbl" style="margin:6px 0 0">F-03 (badge)</span>
+<div class="feed"><b style="font-size:20px">Live activity</b><span class="lbl">F-02</span>${['project demo modal|via Direct • Edge on desktop|3h ago','resume download|via Google • Edge on mobile|5h ago'].map(x=>{const a=x.split('|');return `<div class="fi"><div><b>${a[0]}</b><div class="fs">${a[1]}</div></div><div style="display:flex;gap:10px;align-items:center"><span class="fb">Real</span><span class="ft">${a[2]}</span></div></div>`}).join('')}</div></div></div></div>`;
+const st=document.getElementById('stage');let mode='cur',cmp=false;
+function draw(){st.innerHTML=cmp?mk('')+mk('p'):mk(mode=='prop'?'p':'')}
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;cmp=false;document.querySelectorAll('.sw button').forEach(x=>x.classList.remove('on'));b.classList.add('on');draw()});
+document.getElementById('cmpb').onclick=e=>{cmp=true;document.querySelectorAll('.sw button').forEach(x=>x.classList.remove('on'));e.target.classList.add('on');draw()};
+document.querySelectorAll('.dec button').forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+document.getElementById('copy').onclick=()=>{const t=[...document.querySelectorAll('.dec')].map(d=>d.dataset.f+': '+(d.querySelector('.on')?.textContent||'undecided')+' '+(d.parentNode.querySelector('textarea.n').value||'')).join('\n');navigator.clipboard.writeText(t).then(()=>ok.textContent='Copied:\n'+t,()=>ok.textContent=t)};
+draw();
+</script></body></html>
