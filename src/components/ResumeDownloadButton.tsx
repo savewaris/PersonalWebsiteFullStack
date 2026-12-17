@@ -49,7 +49,7 @@ export function ResumeDownloadButton({ initialResumes = [] }: ResumeDownloadButt
           gap: '8px',
           cursor: 'pointer',
         }}
-        aria-label="Open resume download dialog"
+        aria-label="Download CV, opens resume options"
       >
         <FaFilePdf size={14} style={{ color: 'var(--accent-primary, #5e6ad2)' }} />
         <span>Download CV</span>
