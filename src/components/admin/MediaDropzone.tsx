@@ -192,7 +192,7 @@ export function MediaDropzone({
               ) : (
                 <div className={styles.imagePreviewWrap}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={value || ''} alt={label} className={styles.imagePreview} />
+                  <img src={value || ''} alt={label} className={styles.imagePreview} onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />
                 </div>
               )}
 
@@ -286,7 +286,7 @@ export function MediaDropzone({
               ) : (
                 <div className={styles.imagePreviewWrap} style={{ maxHeight: '140px' }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={value || ''} alt={label} className={styles.imagePreview} style={{ maxHeight: '140px' }} />
+                  <img src={value || ''} alt={label} className={styles.imagePreview} style={{ maxHeight: '140px' }} onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />
                 </div>
               )}
             </div>

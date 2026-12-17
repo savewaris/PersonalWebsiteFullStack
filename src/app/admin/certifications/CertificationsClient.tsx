@@ -54,6 +54,7 @@ export default function CertificationsClient({
     deletingItem,
     setDeletingItem,
     isSubmitting,
+    error,
     openCreate,
     openEdit,
     closeModal,
@@ -168,6 +169,8 @@ export default function CertificationsClient({
           </button>
         </div>
       </AdminPageHeader>
+
+      {error && <div className={styles.errorBanner}>{error}</div>}
 
       {/* Certifications Table */}
       <div className={styles.tableContainer}>

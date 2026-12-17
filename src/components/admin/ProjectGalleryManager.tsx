@@ -265,7 +265,7 @@ export function ProjectGalleryManager({
                 >
                   <span className={styles.galleryIndexBadge}>#{idx + 1}</span>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={imgUrl} alt={`Screenshot ${idx + 1}`} className={styles.galleryThumb} />
+                  <img src={imgUrl} alt={`Screenshot ${idx + 1}`} className={styles.galleryThumb} onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />
 
                   <div className={styles.galleryItemOverlay}>
                     <span className={styles.galleryDragHandle} title="Drag to reorder">
