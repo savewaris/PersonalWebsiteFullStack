@@ -383,3 +383,25 @@
   letter-spacing: 0.2px;
 }
 
+
+/* Phones: wrapping filter pills, 12px card meta, AA repo-name contrast (design PC F-01, F-02). Last in file so it wins. */
+@media (max-width: 767px) {
+  .filterContainer {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
+  .filterPill {
+    flex-shrink: 0;
+  }
+
+  .tagBadge,
+  .badgeViewOnly,
+  .cardFooterMeta {
+    font-size: 0.75rem;
+  }
+
+  .cardFooterMeta {
+    color: var(--text-secondary);
+  }
+}
