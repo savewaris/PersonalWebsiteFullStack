@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin phone touch targets: Current vs Proposed</title>
+<style>
+:root{--bg:#000;--bg2:#0A0A0A;--t1:#EDEDED;--t2:#878787;--t3:#5E5E5E;--acc:#5e6ad2;--glow:rgba(94,106,210,.15);--b:rgba(255,255,255,.08);--r:8px}
+*{box-sizing:border-box}body{margin:0;background:#16161a;color:var(--t1);font:15px/1.5 Inter,system-ui,sans-serif;padding:24px}
+h1{font-size:22px;margin:0 0 4px}.note{color:#aaa;max-width:760px}.row{display:flex;gap:28px;flex-wrap:wrap;margin-top:20px}
+.card{background:#202026;border-radius:12px;padding:16px;max-width:430px}.card h2{margin:0 0 6px;font-size:16px}
+.tag{background:#f97316;color:#000;font-weight:700;border-radius:4px;padding:1px 6px;font-size:12px;margin-right:6px}
+.sw button,.dec button{background:#2c2c34;color:#fff;border:1px solid #444;border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer}
+.sw button.on,.dec button.on{background:var(--acc);border-color:var(--acc)}
+.phone{width:375px;height:640px;border:8px solid #333;border-radius:30px;background:var(--bg);overflow:auto;padding:14px;scrollbar-width:none}
+.sec{color:var(--t2);font-size:12px;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.06em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:#141414;border:1px solid var(--b);color:var(--t1);border-radius:999px;padding:6px 14px;font-size:13px;min-height:31px;display:inline-flex;align-items:center}
+.pills{display:flex;gap:8px;flex-wrap:wrap}.pill{background:#141414;border:1px solid var(--b);color:var(--t2);border-radius:999px;padding:5px 14px;font-size:13px;min-height:30px;display:inline-flex;align-items:center}.pill.on{color:#fff;background:var(--acc)}
+.item{border:1px solid var(--b);border-radius:16px;background:var(--bg2);padding:14px;margin-top:10px}
+.bar{height:6px;background:#222;border-radius:4px;margin:8px 0}.bar i{display:block;height:6px;width:80%;background:var(--acc);border-radius:4px}
+.acts{display:flex;justify-content:flex-end;gap:8px;align-items:center}
+.tg{width:30px;height:30px;border-radius:var(--r);border:1px solid var(--b);background:#000;color:var(--t2);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;transition:transform .1s}.tg:active{transform:scale(.96)}.tg.f{color:var(--acc);background:var(--glow)}
+.more{width:44px;height:44px;border-radius:var(--r);border:1px solid var(--b);background:#000;color:#fff}
+.ver{color:var(--acc);font-size:12px;display:inline-flex;align-items:center;min-height:21px;padding:0}
+.rt{width:13px;height:16px;background:none;border:0;color:var(--t2);padding:0}
+.proposed .tg{width:44px;height:44px}.proposed .chip{min-height:44px}.proposed .pill{min-height:44px}.proposed .ver{min-height:44px;min-width:44px;padding:0 8px}.proposed .rt{width:44px;height:44px}
+.lbl{display:none;background:#f97316;color:#000;font-weight:700;font-size:11px;border-radius:4px;padding:0 5px;margin-left:6px}.proposed .lbl{display:inline-block}
+.sz{color:#f97316;font-size:11px}
+ul.ch{margin:8px 0 0;padding-left:18px;color:#ccc}textarea{width:100%;background:#111;color:#eee;border:1px solid #444;border-radius:8px;margin-top:8px;padding:8px}
+</style></head><body>
+<h1>Admin pages on phones: 44px touch targets (#150)</h1>
+<p class="note">Approximation redrawn from the real production admin at 375×667 (2026-12-17; <code>current-skills-375.png</code> beside this file) and measured sizes from all admin pages. Real tokens from <code>globals.css</code>. Nothing is built.</p>
+<div class="sw"><button class="on" data-m="cur">Current</button> <button data-m="prop">Proposed</button> <button id="cmpb">Compare side by side</button></div>
+<div class="row" id="stage"></div>
+<div class="row">
+<div class="card"><h2><span class="tag">F-01</span>Show/Feature toggles grow to 44px (C-07)</h2><p>The eye and star buttons on Skills, Interests, Hobbies, Certifications, Languages, Socials, Experience and Education rows are 30×30px (about 209 buttons). One shared component, so one change fixes every page. On phones the three row buttons (eye, star, ⋯) become a 44px row of equal size.</p><ul class="ch"><li>Phones only (≤767px); desktop stays 30px</li><li>Press scale 0.96 stays</li></ul><p>Effort S. Standard: 44px targets (DESIGN.md §3).</p>
+<div class="dec" data-f="F-01"><button>Fix</button> <button>Skip</button> <button>Later</button></div><textarea rows="2" placeholder="Note for F-01 (optional)"></textarea></div>
+<div class="card"><h2><span class="tag">F-02</span>Suggestion chips and filter pills 44px tall</h2><p>The "+ Vue.js…" suggestion chips are 30–31px tall and the Interests filter pills (All, Engineering…) are 30px. They get a 44px minimum height on phones. The suggestions list is already scrollable, so it just shows fewer rows at once.</p><ul class="ch"><li>Same pill shape, colours and text size; only the height changes</li></ul><p>Effort S. Standard: 44px targets.</p>
+<div class="dec" data-f="F-02"><button>Fix</button> <button>Skip</button> <button>Later</button></div><textarea rows="2" placeholder="Note for F-02 (optional)"></textarea></div>
+<div class="card"><h2><span class="tag">F-03</span>Certification "Verify" link and Resume toggles</h2><p>"Verify" links are 51×21px; the Resumes primary/visible toggle buttons are 13×16px. Both get a 44×44 tap area (the visible icon/text stays the same size; only the invisible hit area grows).</p><ul class="ch"><li>No change to how they look; padding adds the tap area</li></ul><p>Effort S. Standard: 44px targets.</p>
+<div class="dec" data-f="F-03"><button>Fix</button> <button>Skip</button> <button>Later</button></div><textarea rows="2" placeholder="Note for F-03 (optional)"></textarea></div>
+<div class="card"><h2>Also planned (no preview needed)</h2><p>Extend <code>tests/ui-ux/touch-targets.spec.ts</code> to these admin pages so they can't regress (internal).</p><p><b>Not checked:</b> other phone sizes, landscape, 200% text, a real phone. Measured only at 375 on production.</p></div>
+</div>
+<p><button id="copy" style="background:var(--acc);color:#fff;border:0;border-radius:8px;padding:12px 18px;min-height:44px;cursor:pointer">Copy decisions</button> <span id="ok" class="note" style="white-space:pre"></span></p>
+<script>
+const mk=c=>`<div><b>${c=='proposed'?'Proposed':'Current'}</b><div class="phone ${c}">
+<div class="sec">Quick add suggestions <span class="lbl">F-02</span></div><div class="chips"><span class="chip">+ Vue.js (Frontend)</span><span class="chip">+ Angular (Frontend)</span><span class="chip">+ Svelte</span><span class="chip">+ Redux</span></div>
+<div class="sec">Filter <span class="lbl">F-02</span></div><div class="pills"><span class="pill on">All</span><span class="pill">Engineering</span><span class="pill">Domain</span></div>
+<div class="sec">Skills</div>
+<div class="item"><b>Opencode</b><div class="bar"><i></i></div><div class="acts"><span class="sz">${c=='proposed'?'44':'30'}px</span><button class="tg" aria-label="Hide">👁</button><button class="tg f" aria-label="Feature">★</button><button class="more" aria-label="More">⋯</button><span class="lbl">F-01</span></div></div>
+<div class="item"><b>Codex CLI</b><div class="bar"><i></i></div><div class="acts"><button class="tg">👁</button><button class="tg">☆</button><button class="more">⋯</button></div></div>
+<div class="sec">Certification row <span class="lbl">F-03</span></div><div class="item">AWS Practitioner <a class="ver">Verify</a></div>
+<div class="sec">Resume row <span class="lbl">F-03</span></div><div class="item">Full-stack CV <button class="rt" aria-label="Primary">★</button><button class="rt" aria-label="Visible">👁</button></div>
+</div></div>`;
+const st=document.getElementById('stage');let mode='cur',cmp=false;
+function draw(){st.innerHTML=cmp?mk('cur')+mk('proposed'):mk(mode=='prop'?'proposed':'cur')}
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;cmp=false;document.querySelectorAll('.sw button').forEach(x=>x.classList.remove('on'));b.classList.add('on');draw()});
+document.getElementById('cmpb').onclick=e=>{cmp=true;document.querySelectorAll('.sw button').forEach(x=>x.classList.remove('on'));e.target.classList.add('on');draw()};
+document.querySelectorAll('.dec button').forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+document.getElementById('copy').onclick=()=>{const t=[...document.querySelectorAll('.dec')].map(d=>d.dataset.f+': '+(d.querySelector('.on')?.textContent||'undecided')+' '+(d.parentNode.querySelector('textarea').value||'')).join('\n');navigator.clipboard.writeText(t).then(()=>ok.textContent='Copied:\n'+t,()=>ok.textContent=t)};
+draw();
+</script></body></html>
