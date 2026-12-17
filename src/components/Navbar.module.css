@@ -140,6 +140,7 @@
         padding: 0 8px;
         border-right: none;
         border-top: 1px solid rgba(255, 255, 255, 0.05);
+        background-color: rgba(0, 0, 0, 0.92); /* HM F-01: page text must not show through the labels */
     }
 
     .logo {
@@ -178,7 +179,7 @@
 
     .navLinkLabelMobile {
         display: block;
-        font-size: 0.625rem;
+        font-size: 0.6875rem;
         line-height: 1;
     }
 

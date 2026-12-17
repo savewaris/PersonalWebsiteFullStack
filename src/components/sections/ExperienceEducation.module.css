@@ -250,7 +250,7 @@
 /* Education Specific Badges */
 .facultyBadge {
   font-size: 0.8rem;
-  color: var(--accent);
+  color: var(--accent-hover);
   background: rgba(124, 58, 237, 0.08);
   border: 1px solid rgba(124, 58, 237, 0.2);
   padding: 3px 9px;
