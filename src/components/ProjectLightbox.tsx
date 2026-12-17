@@ -118,6 +118,7 @@ function LightboxModal({
             borderRadius: '50%',
             width: '44px',
             height: '44px',
+            flexShrink: 0, // the flex header was squeezing it to 40px
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
