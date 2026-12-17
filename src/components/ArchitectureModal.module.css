@@ -310,3 +310,11 @@
 .footerBtnSecondary:hover {
   background: rgba(255, 255, 255, 0.1);
 }
+
+/* Phones: 44px dialog buttons (design DL F-02) */
+@media (max-width: 640px) {
+  .footerBtn,
+  .headerRepoLink {
+    min-height: 44px;
+  }
+}
