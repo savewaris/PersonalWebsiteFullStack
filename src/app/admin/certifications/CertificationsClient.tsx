@@ -486,7 +486,7 @@ export default function CertificationsClient({
                 style={{ flex: 1 }}
               />
             </div>
-            <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '4px' }}>
+            <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '4px' }}>
               Auto-resolved as: <strong>{currentResolvedLogo.iconKey}</strong> ({currentResolvedLogo.displayName})
             </span>
           </div>
