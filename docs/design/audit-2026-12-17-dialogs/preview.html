@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Project dialogs on phones: Current vs Proposed</title>
+<style>
+:root{--bg:#000;--t1:#EDEDED;--t2:#878787;--acc:#5e6ad2;--b:rgba(255,255,255,.08)}
+*{box-sizing:border-box}body{margin:0;background:#16161a;color:var(--t1);font:15px/1.5 Inter,system-ui,sans-serif;padding:24px}
+h1{font-size:22px;margin:0 0 4px}.note{color:#aaa;max-width:760px}.row{display:flex;gap:28px;flex-wrap:wrap;margin-top:20px}
+.card{background:#202026;border-radius:12px;padding:16px;max-width:430px}.card h2{margin:0 0 6px;font-size:16px}
+.tag{background:#f97316;color:#000;font-weight:700;border-radius:4px;padding:1px 6px;font-size:12px;margin-right:6px}
+.sw button,.dec button{background:#2c2c34;color:#fff;border:1px solid #444;border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer}
+.sw button.on,.dec button.on{background:var(--acc);border-color:var(--acc)}
+.phone{width:375px;height:640px;border:8px solid #333;border-radius:30px;background:#05060b;overflow:hidden;position:relative}
+.dlg{position:absolute;left:12px;right:12px;top:30px;bottom:12px;border:1px solid #fff;border-radius:24px;background:#0f111a;overflow:visible}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px;border-bottom:1px solid var(--b)}
+.hc{display:flex;align-items:center;gap:.65rem;flex-shrink:0}
+.sg{display:flex;background:rgba(0,0,0,.4);border:1px solid var(--b);border-radius:10px;padding:3px;gap:2px}.sg span{padding:4px 10px;font-size:13px;border-radius:8px;color:var(--t2);height:27px;display:inline-flex;align-items:center}.sg .on{background:var(--acc);color:#fff}
+.nt{border:1px solid var(--b);border-radius:8px;padding:0 12px;height:35px;display:inline-flex;align-items:center;font-size:13px;background:#1b1d27}
+.x{width:34px;height:34px;border-radius:50%;border:1px solid var(--b);background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;color:var(--t2)}
+.body{padding:16px;color:var(--t2);font-size:14px}.frame{height:150px;border:1px solid var(--b);border-radius:12px;background:#0a0b10;margin-bottom:12px}
+.proposed .sg{display:none}.proposed .nt{height:44px;min-width:44px}.proposed .x{width:44px;height:44px}
+.lbl{display:none;background:#f97316;color:#000;font-weight:700;font-size:11px;border-radius:4px;padding:0 5px;margin-left:6px}.proposed .lbl{display:inline-block}
+.off{position:absolute;left:380px;top:-1px;display:none}.off .x{outline:2px dashed #ef4444}.cur .off{display:block}
+.offnote{position:absolute;right:8px;top:70px;font-size:11px;color:#ef4444;display:none}.cur .offnote{display:block}
+ul.ch{margin:8px 0 0;padding-left:18px;color:#ccc}textarea{width:100%;background:#111;color:#eee;border:1px solid #444;border-radius:8px;margin-top:8px;padding:8px}
+</style></head><body>
+<h1>Project dialogs on phones (375px)</h1>
+<p class="note">Approximation redrawn from real production screenshots and measurements at 375×667 on 2026-12-17 (<code>live-demo-375.png</code>, <code>lightbox-375.png</code> beside this file). Real tokens. Nothing is built. In Current the Close button sits at x 441–475, off the 375px screen (dashed red).</p>
+<div class="sw"><button class="on" data-m="cur">Current</button> <button data-m="prop">Proposed</button> <button id="cmpb">Compare side by side</button></div>
+<div class="row" id="stage"></div>
+<div class="row">
+<div class="card"><h2><span class="tag">F-01</span>Live Demo: the Close button is off screen</h2><p>On a phone the Live Demo dialog header (Desktop / Tablet / Mobile switch + New Tab + Close) is wider than the screen: "New Tab" is cut off and Close sits 66px past the right edge (measured). You can only close with the Escape key or by tapping outside.</p><ul class="ch"><li>On phones hide the Desktop/Tablet/Mobile switch (the preview already fills a phone-width screen, so it only fits tablets and up)</li><li>Header keeps New Tab and Close, both inside the screen</li></ul><p>Effort S. Standard: nothing clipped, an obvious way to close (WCAG 2.1.2/2.5.8).</p>
+<div class="dec" data-f="F-01"><button>Fix</button> <button>Skip</button> <button>Later</button></div><textarea rows="2" placeholder="Note for F-01 (optional)"></textarea></div>
+<div class="card"><h2><span class="tag">F-02</span>Dialog buttons to 44px on phones</h2><p>Measured: dialog Close 34×34 (Live Demo, Architecture), Lightbox Close 37×40, New Tab 103×35, Architecture "Repository" 34px tall, "Close" 42px. All become 44px minimum on phones; icons and colours do not change.</p><p>Effort S. Standard: 44px targets (DESIGN.md §3).</p>
+<div class="dec" data-f="F-02"><button>Fix</button> <button>Skip</button> <button>Later</button></div><textarea rows="2" placeholder="Note for F-02 (optional)"></textarea></div>
+<div class="card"><h2>Looked fine</h2><p>Focus moves into every dialog, Escape closes them, the lightbox has no overflow, all controls have names.</p><p><b>Not checked:</b> other widths (360, 390, 430), landscape, 200% text, real phone swipe in the lightbox, the Architecture modal's content layout beyond its buttons, and the design-critique/ux-copy skills (not run).</p></div>
+</div>
+<p><button id="copy" style="background:var(--acc);color:#fff;border:0;border-radius:8px;padding:12px 18px;min-height:44px;cursor:pointer">Copy decisions</button> <span id="ok" class="note" style="white-space:pre"></span></p>
+<script>
+const mk=c=>`<div><b>${c=='proposed'?'Proposed':'Current'}</b><div class="phone ${c=='proposed'?'proposed':'cur'}"><div class="dlg"><div class="hd"><b style="font:700 15px Outfit,Inter">Habit Tracker</b><div class="hc"><div class="sg"><span class="on">Desktop</span><span>Tablet</span><span>Mobile</span></div><span class="nt">New Tab</span><span class="x" aria-label="Close modal">✕</span><span class="lbl">F-01 F-02</span></div></div><div class="body"><div class="frame"></div>View-Only Preview: interactive read-only habit &amp; task management OS</div></div><span class="offnote">Close is here →</span></div></div>`;
+const st=document.getElementById('stage');let mode='cur',cmp=false;
+function draw(){st.innerHTML=cmp?mk('cur')+mk('proposed'):mk(mode=='prop'?'proposed':'cur')}
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;cmp=false;document.querySelectorAll('.sw button').forEach(x=>x.classList.remove('on'));b.classList.add('on');draw()});
+document.getElementById('cmpb').onclick=e=>{cmp=true;document.querySelectorAll('.sw button').forEach(x=>x.classList.remove('on'));e.target.classList.add('on');draw()};
+document.querySelectorAll('.dec button').forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+document.getElementById('copy').onclick=()=>{const t=[...document.querySelectorAll('.dec')].map(d=>d.dataset.f+': '+(d.querySelector('.on')?.textContent||'undecided')+' '+(d.parentNode.querySelector('textarea').value||'')).join('\n');navigator.clipboard.writeText(t).then(()=>ok.textContent='Copied:\n'+t,()=>ok.textContent=t)};
+draw();
+</script></body></html>
