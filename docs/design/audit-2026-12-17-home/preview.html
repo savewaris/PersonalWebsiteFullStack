@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home page on phones: Current vs Proposed</title>
+<style>
+:root{--bg:#000;--bg2:#0A0A0A;--t1:#EDEDED;--t2:#878787;--t3:#5E5E5E;--acc:#5e6ad2;--b:rgba(255,255,255,.08)}
+*{box-sizing:border-box}body{margin:0;background:#16161a;color:var(--t1);font:15px/1.5 Inter,system-ui,sans-serif;padding:24px}
+h1{font-size:22px;margin:0 0 4px}.note{color:#aaa;max-width:760px}.row{display:flex;gap:28px;flex-wrap:wrap;margin-top:20px}
+.card{background:#202026;border-radius:12px;padding:16px;max-width:430px}.card h2{margin:0 0 6px;font-size:16px}
+.tag{background:#f97316;color:#000;font-weight:700;border-radius:4px;padding:1px 6px;font-size:12px;margin-right:6px}
+.sw button,.dec button{background:#2c2c34;color:#fff;border:1px solid #444;border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer}
+.sw button.on,.dec button.on{background:var(--acc);border-color:var(--acc)}
+.phone{width:375px;height:640px;border:8px solid #333;border-radius:30px;background:var(--bg);overflow:hidden;position:relative}
+.scroll{height:100%;overflow:auto;padding:14px 14px 80px;scrollbar-width:none}
+.cert{border:1px solid var(--b);border-radius:16px;background:#141414;padding:16px;margin-bottom:12px}.cert b{font-family:Outfit,Inter,sans-serif}.cert p{margin:4px 0;color:var(--t2);font-size:14px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.id{font:.72rem monospace;background:var(--bg);border:1px solid var(--b);color:var(--t3);padding:2px 7px;border-radius:4px}
+.fac{font-size:.8rem;color:#5e6ad2;background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.2);padding:3px 9px;border-radius:6px}
+nav{position:absolute;left:0;right:0;bottom:0;height:60px;background:rgba(0,0,0,.5);border-top:1px solid var(--b);display:flex;justify-content:space-around;align-items:center;color:var(--t2);font-size:10px;transition:background .2s}
+nav span{padding:4px 8px}nav .a{color:var(--t1)}
+.proposed nav{background:rgba(0,0,0,.92);font-size:11px}.proposed .id{color:var(--t2);font-size:.75rem}.proposed .fac{color:#7b85e0}
+.lbl{display:none;background:#f97316;color:#000;font-weight:700;font-size:11px;border-radius:4px;padding:0 5px;margin-left:6px}.proposed .lbl{display:inline-block}
+ul.ch{margin:8px 0 0;padding-left:18px;color:#ccc}textarea{width:100%;background:#111;color:#eee;border:1px solid #444;border-radius:8px;margin-top:8px;padding:8px}
+</style></head><body>
+<h1>Home page on phones (375px)</h1>
+<p class="note">Approximation redrawn from real production screenshots at 375×667 on 2026-12-17 (<code>top-375.png</code>, <code>certs-375.png</code> beside this file) and measured values. Real tokens from <code>globals.css</code>. Nothing is built. Scroll inside the phone: page text passes under the bottom bar.</p>
+<div class="sw"><button class="on" data-m="cur">Current</button> <button data-m="prop">Proposed</button> <button id="cmpb">Compare side by side</button></div>
+<div class="row" id="stage"></div>
+<div class="row">
+<div class="card"><h2><span class="tag">F-01</span>Bottom bar: text shows through it</h2><p>The bar's background is 50% see-through, so page text (e.g. "Commission", "Hexagonal Architecture") overlaps the nav labels as you scroll. A real phone's blur may soften this, but the labels still compete with the text behind them.</p><ul class="ch"><li>Phones only: bar background 50% → 92% black; the blur stays</li></ul><p>Effort S. Not verified on a real phone.</p>
+<div class="dec" data-f="F-01"><button>Fix</button> <button>Skip</button> <button>Later</button></div><textarea rows="2" placeholder="Note for F-01 (optional)"></textarea></div>
+<div class="card"><h2><span class="tag">F-02</span>Bottom bar labels are 10px</h2><p>Skills / Projects / Experience / Contact are 10px, the smallest text on the page. Proposed: 11px (fits the five-item bar at 375px; checked in the preview).</p><p>Effort S.</p>
+<div class="dec" data-f="F-02"><button>Fix</button> <button>Skip</button> <button>Later</button></div><textarea rows="2" placeholder="Note for F-02 (optional)"></textarea></div>
+<div class="card"><h2><span class="tag">F-03</span>Low-contrast small text</h2><p>Certificate "ID: …" badges (11.5px, contrast 3.2:1) and the Education faculty badge (accent text, 4.2:1) are below the 4.5:1 AA minimum (DESIGN.md §3). Proposed: IDs use the existing secondary text colour (5.9:1) at 12px; the faculty badge uses the existing hover accent (--accent-hover). No new colours.</p><p>Effort S. Measured on 9 badges on production.</p>
+<div class="dec" data-f="F-03"><button>Fix</button> <button>Skip</button> <button>Later</button></div><textarea rows="2" placeholder="Note for F-03 (optional)"></textarea></div>
+<div class="card"><h2>Looked fine (measured at 375)</h2><p>No horizontal overflow, all touch targets ≥44px, one h1 then h2 sections, every image has alt text, hero and certificate cards read clearly.</p><p><b>Not checked:</b> 390/430/360 widths, landscape, 200% text, a real phone, section-by-section screenshots of Skills, Projects, Languages, Hobbies and Contact (measured only), and the design-critique/ux-copy skills (not run).</p></div>
+</div>
+<p><button id="copy" style="background:var(--acc);color:#fff;border:0;border-radius:8px;padding:12px 18px;min-height:44px;cursor:pointer">Copy decisions</button> <span id="ok" class="note" style="white-space:pre"></span></p>
+<script>
+const items=[['AI FOR ALL Hackathon – Amazon Quick Training','Thammasat University (TURAC) × ThaksaAI','huTX9D-python-ZP9n'],['AiPASS – Gemini Enterprise','Thailand AI Passport (AiPASS) – National Digital Economy and Society Commission','ymexoocpbxt5'],['Python Fundamentals','Coursera','fb83726632bbc40a'],['Claude Code in Action','Anthropic Academy','e24427e15971992a'],['AI Agents in Action','Anthropic Academy','pc69m3gvs9c8']];
+const mk=c=>`<div><b>${c=='proposed'?'Proposed':'Current'}</b><div class="phone ${c}"><div class="scroll">${items.map(i=>`<div class="cert"><b>${i[0]}</b><p>${i[1]}</p><div class="badges"><span class="fac">🏛️ Information and Communication</span><span class="id">ID: ${i[2]}</span><span class="lbl">F-03</span></div></div>`).join('')}</div><nav><span>Skills</span><span>Projects</span><span>Experience</span><span class="a">Contact</span><span class="lbl" style="position:absolute;right:4px;top:-18px">F-01 F-02</span></nav></div></div>`;
+const st=document.getElementById('stage');let mode='cur',cmp=false;
+function draw(){st.innerHTML=cmp?mk('cur')+mk('proposed'):mk(mode=='prop'?'proposed':'cur')}
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;cmp=false;document.querySelectorAll('.sw button').forEach(x=>x.classList.remove('on'));b.classList.add('on');draw()});
+document.getElementById('cmpb').onclick=e=>{cmp=true;document.querySelectorAll('.sw button').forEach(x=>x.classList.remove('on'));e.target.classList.add('on');draw()};
+document.querySelectorAll('.dec button').forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+document.getElementById('copy').onclick=()=>{const t=[...document.querySelectorAll('.dec')].map(d=>d.dataset.f+': '+(d.querySelector('.on')?.textContent||'undecided')+' '+(d.parentNode.querySelector('textarea').value||'')).join('\n');navigator.clipboard.writeText(t).then(()=>ok.textContent='Copied:\n'+t,()=>ok.textContent=t)};
+draw();
+</script></body></html>
