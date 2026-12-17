@@ -24,7 +24,8 @@
 
 .socials {
     display: flex;
-    gap: 24px;
+    flex-wrap: wrap;
+    gap: 0 24px;
 }
 
 .socials a {
@@ -34,4 +35,11 @@
 
 .socials a:hover {
     color: var(--text-primary);
+}
+
+/* Phones: the fixed 60px bottom navbar must not cover the footer (NF F-01) */
+@media (max-width: 767px) {
+    .footer {
+        padding-bottom: calc(48px + 60px + env(safe-area-inset-bottom));
+    }
 }
