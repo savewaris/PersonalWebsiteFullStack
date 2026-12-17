@@ -103,7 +103,7 @@ function LightboxModal({
         onClick={(e) => e.stopPropagation()}
       >
         <div>
-          {title && <h4 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 600 }}>{title}</h4>}
+          {title && <h2 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 600 }}>{title}</h2>}
           <span style={{ fontSize: '0.85rem', color: 'rgba(255, 255, 255, 0.7)' }}>
             {currentIndex + 1} / {images.length}
           </span>
