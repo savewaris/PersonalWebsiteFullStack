@@ -149,6 +149,12 @@
     padding: 1rem 1.25rem;
   }
 
+  /* DL F-02: 44px touch target on phones */
+  .closeButton {
+    width: 44px;
+    height: 44px;
+  }
+
   .body {
     padding: 1.25rem;
     max-height: calc(94vh - 70px);

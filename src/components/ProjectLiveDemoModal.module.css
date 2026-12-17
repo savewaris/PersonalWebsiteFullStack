@@ -293,3 +293,14 @@
   text-align: center;
   flex-shrink: 0;
 }
+
+/* Phones: no viewport switcher (the preview already fills a phone screen) so New Tab and Close fit; 44px buttons (design DL F-01, F-02) */
+@media (max-width: 640px) {
+  .deviceSwitcher {
+    display: none;
+  }
+
+  .btnAction {
+    min-height: 44px;
+  }
+}

@@ -368,6 +368,7 @@ export function ArchitectureModal({ isOpen, project, onClose }: ArchitectureModa
       href={project.repoUrl}
       target="_blank"
       rel="noopener noreferrer"
+      className={styles.headerRepoLink}
       style={{
         display: 'inline-flex',
         alignItems: 'center',
