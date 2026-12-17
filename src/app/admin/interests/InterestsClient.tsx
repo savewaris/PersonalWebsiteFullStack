@@ -101,6 +101,7 @@ export default function InterestsClient({ initialInterests }: { initialInterests
             <button
               key={cat}
               type="button"
+              className="filterPill"
               onClick={() => setSelectedCategoryFilter(cat)}
               style={{
                 padding: '6px 14px',

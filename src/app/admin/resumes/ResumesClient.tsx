@@ -339,7 +339,7 @@ export default function ResumesClient({ initialResumes }: ResumesClientProps) {
                     <button
                       type="button"
                       onClick={() => handleTogglePrimary(resume.id)}
-                      className={styles.iconButton}
+                      className={`${styles.iconButton} admin-touch-link`}
                       style={{ color: resume.isPrimary ? '#4ade80' : undefined }}
                       title={resume.isPrimary ? 'Current primary default' : 'Set as primary default'}
                       aria-label={`${resume.isPrimary ? 'Primary resume' : 'Set as primary'}: ${resume.title}`}
@@ -352,7 +352,7 @@ export default function ResumesClient({ initialResumes }: ResumesClientProps) {
                     <button
                       type="button"
                       onClick={() => handleToggleActive(resume.id, resume.isActive)}
-                      className={styles.iconButton}
+                      className={`${styles.iconButton} admin-touch-link`}
                       style={{ color: resume.isActive ? '#60a5fa' : '#94a3b8' }}
                       title={resume.isActive ? 'Active on homepage' : 'Hidden from homepage'}
                       aria-label={`${resume.isActive ? 'Hide' : 'Show'} on homepage: ${resume.title}`}

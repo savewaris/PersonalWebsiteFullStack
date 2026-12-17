@@ -269,6 +269,7 @@ export default function CertificationsClient({
                           href={cert.credentialUrl}
                           target="_blank"
                           rel="noopener noreferrer"
+                          className="admin-touch-link"
                           style={{
                             color: 'var(--accent)',
                             display: 'inline-flex',

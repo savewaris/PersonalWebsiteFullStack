@@ -60,14 +60,14 @@ test.describe('Global Standards: Interactive Touch Targets & Usability', () => {
 });
 
 test.describe('Admin: phone touch targets', () => {
-  test('/admin, /admin/projects and /admin/analytics controls are at least 44px on phones', async ({ page, request }, testInfo) => {
+  test('controls on all admin list pages are at least 44px on phones', async ({ page, request }, testInfo) => {
     // Phone project only: one login keeps us under the 5/min login rate limit.
     test.skip(!testInfo.project.name.startsWith('Mobile'), 'phone-only check');
     const login = await request.post('/api/auth', { data: { password: process.env.ADMIN_PASSWORD || 'admin123' } });
     test.skip(!login.ok(), 'ADMIN_PASSWORD not valid for this environment');
     await page.context().addCookies((await request.storageState()).cookies);
 
-    for (const route of ['/admin', '/admin/projects', '/admin/analytics']) {
+    for (const route of ['/admin', '/admin/projects', '/admin/analytics', '/admin/skills', '/admin/interests', '/admin/hobbies', '/admin/certifications', '/admin/languages', '/admin/socials', '/admin/resumes', '/admin/experience', '/admin/education']) {
       await page.goto(route, { waitUntil: 'networkidle' });
       const issues = await findUndersized(page, 44);
       expect(

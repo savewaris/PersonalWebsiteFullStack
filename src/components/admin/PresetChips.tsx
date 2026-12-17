@@ -97,6 +97,7 @@ export function PresetChips<T>({
         {allowWebSearch && (
           <button
             type="button"
+            className="admin-touch-link"
             onClick={() => setShowWebSearch(!showWebSearch)}
             style={{
               display: 'inline-flex',
