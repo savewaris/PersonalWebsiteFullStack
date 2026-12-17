@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { revalidatePath } from 'next/cache';
 import { ensureHttps } from './url-utils';
+import { verifySessionToken } from './session';
 
 export { ensureHttps };
 
@@ -39,7 +40,7 @@ export function revalidatePortfolioData() {
 export async function isAuthSessionValid(): Promise<boolean> {
   const cookieStore = await cookies();
   const session = cookieStore.get('admin_session');
-  return session?.value === 'true';
+  return verifySessionToken(session?.value);
 }
 
 export async function requireAuthSession() {
