@@ -39,6 +39,7 @@ Read by: the owner, partners, clients, every AI agent and every factory skill. I
 | 2026-12-17 | H-01..H-04: 44px admin Projects/Analytics controls on phones, named icon links, touch test covers admin pages | "Fix" on all 4 cards | filed with this PR |
 | 2026-12-17 | R4 F-01..F-03: Analytics pills single-line, tighter phone page titles, labelled Demo/Repo chips on project cards | "1" (fix all three) | filed with this PR |
 | 2026-12-17 | NF F-01..F-02: footer clears the phone bottom bar; social links wrap (C-01 + footer) | "F-01: Fix, F-02: Fix" | filed with this PR |
+| 2026-12-17 | AT F-01..F-03: 44px phone touch targets for row toggles (C-07), suggestion chips and filter pills, Verify link and Resume toggles | "F-01: Fix, F-02: Fix, F-03: Fix" | #150 / filed with this PR |
 
 ## 6. How to change this guide
 Propose a change with `/factory-design` (preview first), wait for the owner's written yes, then edit this file in the same pull request as the code.
