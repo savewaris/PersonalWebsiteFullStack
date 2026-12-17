@@ -224,4 +224,9 @@ h6 {
   [class*='Modal-module'][class*='body'] button {
     min-width: 44px;
   }
+  [class*='Modal-module'][class*='body'] a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
 }
