@@ -202,6 +202,7 @@ h6 {
   [class*='verifyBtn'],
   [class*='primaryButton'],
   [class*='rangeButton'],
+  [class*='filterPill'],
   .admin-touch-link,
   [class*='topIconLink'] {
     min-height: 44px;
