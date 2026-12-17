@@ -196,3 +196,18 @@ h6 {
     min-height: 44px;
   }
 }
+
+/* Touch tablets (any width): the same 44px for admin buttons and links (design TB F-01) */
+@media (pointer: coarse) {
+  [class*='verifyBtn'],
+  [class*='primaryButton'],
+  [class*='rangeButton'],
+  .admin-touch-link,
+  [class*='topIconLink'] {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

@@ -142,6 +142,7 @@ export default function SkillsClient({ initialSkills }: { initialSkills: Skill[]
                       style={{
                         fontSize: '0.75rem',
                         padding: '3px 8px',
+                        whiteSpace: 'nowrap',
                         borderRadius: '4px',
                         background: 'rgba(255, 255, 255, 0.05)',
                         border: '1px solid var(--border)',
