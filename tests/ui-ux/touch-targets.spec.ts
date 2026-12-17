@@ -60,7 +60,7 @@ test.describe('Global Standards: Interactive Touch Targets & Usability', () => {
 });
 
 test.describe('Admin: phone touch targets', () => {
-  test('all admin list pages' controls are at least 44px on phones', async ({ page, request }, testInfo) => {
+  test('controls on all admin list pages are at least 44px on phones', async ({ page, request }, testInfo) => {
     // Phone project only: one login keeps us under the 5/min login rate limit.
     test.skip(!testInfo.project.name.startsWith('Mobile'), 'phone-only check');
     const login = await request.post('/api/auth', { data: { password: process.env.ADMIN_PASSWORD || 'admin123' } });
