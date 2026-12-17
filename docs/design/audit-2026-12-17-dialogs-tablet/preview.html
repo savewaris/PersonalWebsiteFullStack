@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FIX PREVIEW: PersonalWebsite admin dialogs tablet</title>
+<!--
+  FIX PREVIEW TEMPLATE (reuse in any project). Copy this file, then change ONLY the parts marked EDIT.
+  1. EDIT the project tokens (:root) from the project's DESIGN.md / theme file. Never invent colours.
+  2. EDIT the header, the "Current" and "Proposed" screen markup inside the phone (use the real components, same data in both).
+  3. EDIT the change cards (one per change, F-01, F-02, ...). Keep fields and order.
+  4. Never say Before/After/New/Old: only "Current" and "Proposed". Label what is drawn vs what is real.
+  Nothing here is built into the app until the owner writes a yes.
+  Why these parts (research 2026-12-17): previews are the default review surface; PRs carry before/after images and a 'Visual changes' section;
+  reviewers want old / new / difference views and per-change approval, then a written yes. See PREVIEW-STANDARD.md for sources.
+-->
+<style>
+/* EDIT: project tokens */
+:root{--bg:#0a0a0a;--surface:#151515;--raised:#1f1f1f;--line:#333;--text:#f2f2f2;--muted:#a3a3a3;--accent:#ffb86b}
+/* fixed page look: do not change */
+*{box-sizing:border-box}body{margin:0;background:#222;color:#eee;font:14px/1.45 system-ui,sans-serif;padding:20px}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:22px 0 8px;color:#ccc}
+.wrap{max-width:1100px;margin:0 auto}.note{background:#2a1f0a;border:1px solid #7a5a1a;border-radius:10px;padding:8px 12px;font-size:12px;margin:10px 0}
+.top{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.top button,.top label{background:#111;border:1px solid #444;color:#ddd;border-radius:99px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
+.top button.on{background:#f2f2f2;color:#0a0a0a}
+.stage{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+.col{text-align:center}.col small{display:block;color:#aaa;margin:0 0 6px;text-transform:uppercase;letter-spacing:1px}
+.phone{width:390px;height:700px;background:var(--bg);color:var(--text);border-radius:38px;border:8px solid #000;position:relative;overflow:hidden;text-align:left;flex:none}
+.scr{position:absolute;inset:0;overflow:auto;padding:28px 20px}
+.f{display:inline-block;background:var(--accent);color:#000;border-radius:99px;font:700 11px system-ui;padding:1px 7px;margin-left:6px;vertical-align:middle}
+.hidef .f{display:none}
+.card{background:#181818;border-radius:12px;padding:12px 14px;margin:10px 0}.card h3{margin:0 0 6px;font-size:15px}
+.card dl{margin:0;display:grid;grid-template-columns:130px 1fr;gap:4px 12px}.card dt{color:#999}.card dd{margin:0}
+.dec{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.dec button{background:#111;border:1px solid #444;color:#ddd;border-radius:99px;padding:6px 14px;cursor:pointer;font:inherit}.dec button.on{background:var(--accent);color:#000;border-color:var(--accent)}
+.dec input{flex:1;min-width:160px;background:#111;border:1px solid #444;border-radius:8px;color:#eee;padding:6px 10px;font:inherit}
+.states{display:flex;gap:10px;flex-wrap:wrap}.states div{background:#181818;border-radius:10px;padding:10px;min-width:130px;font-size:12px}
+.nc{color:#ff8a80}.foot{margin-top:24px}.foot button{background:var(--accent);color:#000;border:0;border-radius:99px;padding:10px 20px;font:700 14px system-ui;cursor:pointer}
+#stack{position:relative;width:390px;height:700px;margin:0 auto}#stack .phone{position:absolute;inset:0}
+#stack.slide .top2{clip-path:inset(0 0 0 var(--cut,50%))}#stack.diff .top2{mix-blend-mode:difference}
+#rng{width:390px;display:block;margin:10px auto}.hint{color:#aaa;font-size:12px;text-align:center}
+pre{background:#111;border-radius:10px;padding:10px;white-space:pre-wrap;font-size:12px}
+</style></head>
+<body><div class="wrap">
+
+<!-- 1. HEADER (EDIT) -->
+<h1>PersonalWebsite: admin dialogs and pages at 768px touch <span style="color:#999;font-weight:400">· 2026-12-17</span></h1>
+<div>Scope: admin add/edit dialogs (Education, Socials) plus the Education, Socials and Dashboard pages at 768px touch. Issues: filed after your yes.</div>
+<div class="note"><b>What is real and what is drawn.</b> "Current" measured live on production 2026-12-17 (768x1024, touch emulation, admin Socials add dialog); drawn here at phone scale from the real values. "Proposed" is drawn from the same tokens. Education and Dashboard pages and their list controls measured clean (no control under 44px, no text under 12px, no overflow). Nothing is built until you write a yes.</div>
+
+<!-- 2. SWITCH (fixed) -->
+<div class="top">
+  <button id="bc" class="on">Current</button><button id="bp">Proposed</button>
+  <button id="bs">Side by side</button><button id="bw">Slide</button><label><input type="checkbox" id="lab" checked> show F-NN labels</label>
+  <button id="aa">Approve all</button>
+</div>
+
+<!-- 3. PHONE(S): same screen, same data, same state in both (EDIT the inside of .scr) -->
+<div class="stage" id="stage">
+  <div class="col" id="cc"><small>Current</small><div class="phone"><div class="scr"><h2 style="margin-top:0">Edit social link</h2>
+<div style="display:flex;justify-content:flex-end"><div style="width:32px;height:32px;border-radius:50%;border:1px solid #444;display:flex;align-items:center;justify-content:center;margin-top:-52px">✕</div></div>
+<div style="height:42px;border:1px solid var(--line);border-radius:6px;padding:0 10px;display:flex;align-items:center;margin:8px 0;color:var(--muted)">Platform name</div>
+<div style="height:42px;border:1px solid var(--line);border-radius:6px;padding:0 10px;display:flex;align-items:center;margin:8px 0;color:var(--muted)">https://</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0"><span style="min-height:26px;padding:0 12px;display:inline-flex;align-items:center;border-radius:99px;background:var(--raised);font-size:12px">GitHub</span><span style="min-height:26px;padding:0 12px;display:inline-flex;align-items:center;border-radius:99px;background:var(--raised);font-size:12px">LinkedIn</span><span style="min-height:26px;padding:0 12px;display:inline-flex;align-items:center;border-radius:99px;background:var(--raised);font-size:12px">X</span><span style="min-height:26px;padding:0 12px;display:inline-flex;align-items:center;border-radius:99px;background:var(--raised);font-size:12px">Discord</span></div>
+<div style="font-size:11.2px;color:var(--muted);margin:8px 0">🌐 Redirect · 📋 Copy</div>
+<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px"><span style="height:42px;padding:0 16px;border:1px solid var(--line);border-radius:4px;display:inline-flex;align-items:center">Cancel</span><span style="height:42px;padding:0 16px;background:var(--accent);color:#000;border-radius:4px;display:inline-flex;align-items:center;font-weight:700">Save</span></div></div></div></div>
+
+  <div class="col" id="cp" hidden><small>Proposed</small><div class="phone"><div class="scr">
+<h2 style="margin-top:0">Edit social link <span class="f">F-01</span></h2>
+<div style="display:flex;justify-content:flex-end"><div style="width:44px;height:44px;border-radius:50%;border:1px solid #444;display:flex;align-items:center;justify-content:center;margin-top:-52px">✕</div></div>
+<div style="height:44px;border:1px solid var(--line);border-radius:6px;padding:0 10px;display:flex;align-items:center;margin:8px 0;color:var(--muted)">Platform name <span class="f">F-02</span></div>
+<div style="height:44px;border:1px solid var(--line);border-radius:6px;padding:0 10px;display:flex;align-items:center;margin:8px 0;color:var(--muted)">https://</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0"><span style="min-height:44px;padding:0 12px;display:inline-flex;align-items:center;border-radius:99px;background:var(--raised);font-size:12px">GitHub</span><span style="min-height:44px;padding:0 12px;display:inline-flex;align-items:center;border-radius:99px;background:var(--raised);font-size:12px">LinkedIn</span><span style="min-height:44px;padding:0 12px;display:inline-flex;align-items:center;border-radius:99px;background:var(--raised);font-size:12px">X</span><span style="min-height:44px;padding:0 12px;display:inline-flex;align-items:center;border-radius:99px;background:var(--raised);font-size:12px">Discord</span> <span class="f">F-03</span></div>
+<div style="font-size:12px;color:var(--muted);margin:8px 0">🌐 Redirect · 📋 Copy <span class="f">F-03</span></div>
+<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px"><span style="height:44px;padding:0 16px;border:1px solid var(--line);border-radius:4px;display:inline-flex;align-items:center">Cancel</span><span style="height:44px;padding:0 16px;background:var(--accent);color:#000;border-radius:4px;display:inline-flex;align-items:center;font-weight:700">Save <span class="f">F-02</span></span></div>
+  </div></div></div>
+</div>
+
+<div id="stackbox" hidden><div id="stack"></div><input id="rng" type="range" min="0" max="100" value="50" hidden>
+  <div class="hint" id="hint"></div></div>
+
+<!-- 4. ONE CARD PER CHANGE (EDIT; keep the fields and their order) -->
+<h2>Changes</h2>
+<div class="card" data-f="F-01"><h3><span class="f" style="margin:0 6px 0 0">F-01</span> Dialog close button 44px on touch tablets</h3>
+  <dl><dt>Screen</dt><dd>All admin dialogs (Modal)</dd><dt>Problem</dt><dd>Close button is 34px (32px measured) above 640px wide; only phones get 44px.</dd><dt>Standard broken</dt><dd>WCAG 2.5.8 / DESIGN.md: 44px touch targets (already applied to phones and to the rest of admin at 768px)</dd><dt>Exact change</dt><dd>Modal.module.css: also 44x44 under (pointer: coarse).</dd><dt>Effort</dt><dd>S</dd></dl>
+  <div class="dec"><button>Fix</button><button>Skip</button><button>Later</button><input placeholder="note (optional)"></div></div>
+<div class="card" data-f="F-02"><h3><span class="f" style="margin:0 6px 0 0">F-02</span> Dialog fields and buttons 44px on touch</h3>
+  <dl><dt>Screen</dt><dd>Education and Socials add/edit dialogs</dd><dt>Problem</dt><dd>Inputs, selects, dates, Cancel and Save are 42px tall (2px short).</dd><dt>Standard broken</dt><dd>WCAG 2.5.8 / DESIGN.md: 44px touch targets (already applied to phones and to the rest of admin at 768px)</dd><dt>Exact change</dt><dd>admin.module.css form inputs and secondary/primary buttons: min-height 44px under (pointer: coarse).</dd><dt>Effort</dt><dd>S</dd></dl>
+  <div class="dec"><button>Fix</button><button>Skip</button><button>Later</button><input placeholder="note (optional)"></div></div>
+<div class="card" data-f="F-03"><h3><span class="f" style="margin:0 6px 0 0">F-03</span> Socials dialog preset chips 44px and 12px text</h3>
+  <dl><dt>Screen</dt><dd>Socials add dialog and list</dd><dt>Problem</dt><dd>Preset chips are 26px tall, small buttons 18px, icon buttons 28x29; the Redirect and Copy tags are 11.2px.</dd><dt>Standard broken</dt><dd>WCAG 2.5.8 / DESIGN.md: 44px touch targets (already applied to phones and to the rest of admin at 768px)</dd><dt>Exact change</dt><dd>Preset chips and buttons min-height 44px on touch; Redirect/Copy tags 0.75rem (12px).</dd><dt>Effort</dt><dd>M</dd></dl>
+  <div class="dec"><button>Fix</button><button>Skip</button><button>Later</button><input placeholder="note (optional)"></div></div>
+
+<!-- 5. STATES for each changed screen (draw each, or write NOT CHECKED) -->
+<h2>States</h2>
+<div class="states"><div>Default<br>[drawn above]</div><div>Loading<br><span class="nc">NOT CHECKED</span></div><div>Empty<br><span class="nc">NOT CHECKED</span></div><div>Error<br><span class="nc">NOT CHECKED</span></div><div>Success<br><span class="nc">NOT CHECKED</span></div></div>
+
+<!-- 6. ACCESSIBILITY (EDIT numbers) -->
+<h2>Accessibility</h2>
+<div class="states"><div>Contrast of changed colours<br>unchanged colours</div><div>Touch target<br>Current 26-42px, Proposed 44px</div><div>Text at 200%<br><span class="nc">NOT CHECKED</span></div><div>Reduce motion<br>no motion changed</div></div>
+
+<!-- 7. FOOTER (fixed): copy decisions -->
+<div class="foot"><button id="copy">Copy decisions</button> <button id="copypr" title="A ready-made table to paste into the pull request description">Copy "Visual changes" for the PR</button> <small style="color:#999">(2nd button: the same decisions as a table for the PR description; you do not need it, only "Copy decisions")</small><div id="msg" style="margin-top:8px;color:#ffb86b"></div><textarea id="out" hidden rows="8" style="width:100%;margin-top:6px;background:#111;color:#eee;border:1px solid #444;border-radius:8px;padding:8px"></textarea></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),cc=$('#cc'),cp=$('#cp'),st=$('#stage'),sb=$('#stackbox'),stk=$('#stack'),rng=$('#rng');
+const ids={c:'#bc',p:'#bp',s:'#bs',w:'#bw'};
+function buildStack(mode){
+  stk.innerHTML='';stk.className=mode==='w'?'slide':'diff';
+  const a=cc.querySelector('.phone').cloneNode(true),b=cp.querySelector('.phone').cloneNode(true);b.classList.add('top2');
+  stk.append(a,b);rng.hidden=mode!=='w';
+  $('#hint').textContent=mode==='w'?'Drag: left of the line is Current, right is Proposed (static copy, buttons do not work here).':'Difference: black = identical, bright = changed (static copy).';
+}
+function show(m){
+  const stacked=m==='w';
+  st.hidden=stacked;sb.hidden=!stacked;cc.hidden=m==='p';cp.hidden=m==='c';
+  if(stacked)buildStack(m);
+  for(const k in ids)$(ids[k]).classList.toggle('on',k===m);
+}
+$('#bc').onclick=()=>show('c');$('#bp').onclick=()=>show('p');$('#bs').onclick=()=>show('s');$('#bw').onclick=()=>show('w');
+rng.oninput=()=>stk.style.setProperty('--cut',rng.value+'%');
+$('#lab').onchange=e=>document.body.classList.toggle('hidef',!e.target.checked);
+const decide=(b)=>{b.parentNode.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')};
+document.querySelectorAll('.dec button').forEach(b=>b.onclick=()=>decide(b));
+$('#aa').onclick=()=>document.querySelectorAll('.dec').forEach(d=>decide(d.querySelector('button')));
+const rows=()=>[...document.querySelectorAll('.card[data-f]')].map(c=>{const d=c.querySelector('.dec .on'),n=c.querySelector('input').value;return{f:c.dataset.f,t:c.querySelector('h3').textContent.replace(c.dataset.f,'').trim(),d:d?d.textContent:'(no decision)',n}});
+const out=(t)=>{const o=$('#out');o.hidden=false;o.value=t;o.focus();o.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  $('#msg').textContent=ok?'Copied. Paste it to Claude.':'Could not copy automatically: the text is selected below, press Ctrl+C.'};
+$('#copy').onclick=()=>out(rows().map(r=>`${r.f}: ${r.d}${r.n?' - '+r.n:''}`).join('\n'));
+$('#copypr').onclick=()=>out('## Visual changes\n\n| Change | Decision |\n|---|---|\n'+rows().map(r=>`| ${r.f} ${r.t} | ${r.d}${r.n?' ('+r.n+')':''} |`).join('\n')+'\n\nCurrent vs Proposed: attach the screenshots here.');
+</script></body></html>

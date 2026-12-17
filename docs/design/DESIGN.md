@@ -46,6 +46,7 @@ Read by: the owner, partners, clients, every AI agent and every factory skill. I
 | 2026-12-17 | CT F-01..F-03: 16px contact fields on phones, autofill hints, single card (no card-in-card) on phones | "F-01: Fix, F-02: Fix, F-03: Fix" | filed with this PR |
 | 2026-12-17 | TB F-01..F-03: 44px targets on every touch device (pointer: coarse), 12px analytics feed text, one-line category badge | "F-01: Fix, F-02: Fix, F-03: Fix" | filed with this PR |
 | 2026-12-17 | ST F-01: 12px minimum for admin tag chips and badges | "F-01: Fix" | filed with this PR |
+| 2026-12-17 | DL2 F-01..F-03: 44px dialog close, fields and Socials chips on touch tablets; Socials tags 12px | "F-01: Fix F-02: Fix F-03: Fix" | filed with this PR |
 
 ## 6. How to change this guide
 Propose a change with `/factory-design` (preview first), wait for the owner's written yes, then edit this file in the same pull request as the code.
