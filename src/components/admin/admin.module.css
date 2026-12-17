@@ -353,18 +353,6 @@
   border-color: var(--text-primary);
 }
 
-/* Phones: 44px touch targets for row toggles and suggestion chips (design AT F-01, F-02) */
-@media (max-width: 767px) {
-  .statusToggle {
-    width: 44px;
-    height: 44px;
-  }
-
-  .chip {
-    min-height: 44px;
-  }
-}
-
 .emptyState {
   text-align: center;
   padding: 64px 20px;
@@ -501,6 +489,18 @@
   color: var(--accent);
   border-color: rgba(94, 106, 210, 0.35);
   background: var(--accent-glow);
+}
+
+/* Phones: 44px touch targets for row toggles and suggestion chips (design AT F-01, F-02). After the base rules so it wins. */
+@media (max-width: 767px) {
+  .statusToggle {
+    width: 44px;
+    height: 44px;
+  }
+
+  .chip {
+    min-height: 44px;
+  }
 }
 
 
