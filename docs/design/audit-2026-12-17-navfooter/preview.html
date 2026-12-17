@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Navbar + footer on phones: Current vs Proposed</title>
+<style>
+:root{--bg:#000;--bg2:#0A0A0A;--t1:#EDEDED;--t2:#878787;--acc:#5e6ad2;--b:rgba(255,255,255,.08);--r:8px}
+*{box-sizing:border-box}body{margin:0;background:#16161a;color:var(--t1);font:15px/1.5 Inter,system-ui,sans-serif;padding:24px}
+h1{font-size:22px;margin:0 0 4px}.note{color:#aaa;max-width:760px}.row{display:flex;gap:28px;flex-wrap:wrap;margin-top:20px}
+.card{background:#202026;border-radius:12px;padding:16px;max-width:420px}.card h2{margin:0 0 6px;font-size:16px}
+.tag{background:#f97316;color:#000;font-weight:700;border-radius:4px;padding:1px 6px;font-size:12px;margin-right:6px}
+.sw button,.dec button{background:#2c2c34;color:#fff;border:1px solid #444;border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer}
+.sw button.on,.dec button.on{background:var(--acc);border-color:var(--acc)}
+.phone{width:375px;height:600px;border:8px solid #333;border-radius:30px;background:var(--bg);position:relative;overflow:hidden;margin-top:12px}
+.scroll{height:100%;overflow:auto;scroll-behavior:auto;scrollbar-width:none}.pad{height:520px;padding:16px;color:var(--t2)}
+.fcard{height:150px;border:1px solid var(--b);border-radius:24px;background:#111;padding:16px;margin-bottom:24px}
+footer{border-top:1px solid var(--b);padding:48px 0;background:var(--bg)}
+.fc{padding:0 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px}
+footer p{margin:0;color:var(--t2);font-size:.9rem}.soc{display:flex;gap:24px;color:var(--t2);font-size:.9rem}.soc a::before{content:'';width:14px;height:14px;border-radius:3px;background:var(--t2);margin-right:6px}.soc a{white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;color:inherit}
+.proposed footer{padding-bottom:calc(48px + 60px + env(safe-area-inset-bottom))}.proposed .soc{flex-wrap:wrap;gap:0 24px}
+nav{position:absolute;left:0;right:0;bottom:0;height:60px;background:rgba(10,10,10,.95);border-top:1px solid var(--b);display:flex;justify-content:space-around;align-items:center;font-size:11px;color:var(--t2)}
+nav span{padding:4px 8px;border-radius:8px}nav .a{background:rgba(255,255,255,.08);color:var(--t1)}
+.lbl{position:absolute;z-index:5;right:6px;background:#f97316;color:#000;font-weight:700;font-size:12px;border-radius:4px;padding:1px 6px;display:none}
+.proposed .lbl{display:block}
+.cmp{display:none}.on-cmp .cmp{display:flex}
+ul.ch{margin:8px 0 0;padding-left:18px;color:#ccc}textarea{width:100%;background:#111;color:#eee;border:1px solid #444;border-radius:8px;margin-top:8px;padding:8px}
+</style></head><body>
+<h1>Navbar + footer on phones</h1>
+<p class="note">Approximation redrawn from a real 375×667 screenshot of the running site (2026-12-17, <code>current-375.png</code> beside this file). Tokens are the real ones from <code>globals.css</code>. Nothing here is built.</p>
+<div class="sw"><button class="on" data-m="cur">Current</button> <button data-m="prop">Proposed</button> <button id="cmpb">Compare side by side</button></div>
+<div class="row" id="stage"></div>
+<div class="row">
+<div class="card"><h2><span class="tag">F-01</span>Footer hides under the bottom bar</h2><p>Measured at 375px, scrolled to the end: the footer's last row (GitHub / LinkedIn / Instagram) sits 12px under the navbar (links end at 619px, navbar starts at 607px), so the links are half covered and hard to tap.</p>
+<ul class="ch"><li>Footer bottom padding grows by the bar height (60px) plus the phone safe area</li><li>Only phones (≤767px); desktop rail unchanged</li></ul><p>Effort S. Standard: touch targets, nothing covered (DESIGN.md §3, C-01).</p>
+<div class="dec" data-f="F-01"><button>Fix</button> <button>Skip</button> <button>Later</button></div><textarea rows="2" placeholder="Note for F-01 (optional)"></textarea></div>
+<div class="card"><h2><span class="tag">F-02</span>Fourth social link is cut off</h2><p>The social row does not wrap: a fourth link runs off the right edge at 375px and cannot be read or tapped.</p>
+<ul class="ch"><li>Social row wraps onto a second line, 24px between links, each link keeps its 44px height</li></ul><p>Effort S. Standard: no clipped content, 44px targets.</p>
+<div class="dec" data-f="F-02"><button>Fix</button> <button>Skip</button> <button>Later</button></div><textarea rows="2" placeholder="Note for F-02 (optional)"></textarea></div>
+<div class="card"><h2>Not a visual fix (no preview needed)</h2><p>Experience/Education heading order h3→h4 and the modal specs from #111 stay as plain code changes; they do not alter the look.</p><p><b>Not checked:</b> other phone sizes (360, 390, 430), foldables, landscape, 200% text, real phone. Only 375×667 was measured.</p></div>
+</div>
+<p><button id="copy" style="background:var(--acc);color:#fff;border:0;border-radius:8px;padding:12px 18px;min-height:44px;cursor:pointer">Copy decisions</button> <span id="ok" class="note"></span></p>
+<script>
+const mk=(cls)=>`<div><b>${cls=='proposed'?'Proposed':'Current'}</b><div class="phone ${cls}"><div class="scroll"><div class="pad"><div class="fcard">Contact card (shortened)</div>Scroll down ↓ to the footer</div>
+<footer><div class="fc"><p>© 2026 Waris Khamkaweepart. Built with Next.js, Prisma &amp; PostgreSQL.</p><div class="soc"><a>GitHub</a><a>LinkedIn</a><a>Instagram</a><a>Medium</a></div></div></footer></div>
+<nav><span>Home</span><span>Skills</span><span>Projects</span><span>Experience</span><span class="a">Contact</span></nav><span class="lbl" style="top:380px">F-01 / F-02</span></div></div>`;
+const st=document.getElementById('stage');let mode='cur',cmp=false;
+function draw(){st.innerHTML=cmp?mk('cur')+mk('proposed'):mk(mode=='prop'?'proposed':'cur');st.querySelectorAll('.scroll').forEach(s=>s.scrollTop=1e5);setTimeout(()=>st.querySelectorAll('.scroll').forEach(s=>s.scrollTop=1e5),50)}
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;cmp=false;document.querySelectorAll('.sw button').forEach(x=>x.classList.remove('on'));b.classList.add('on');draw()});
+document.getElementById('cmpb').onclick=e=>{cmp=true;document.querySelectorAll('.sw button').forEach(x=>x.classList.remove('on'));e.target.classList.add('on');draw()};
+document.querySelectorAll('.dec button').forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+document.getElementById('copy').onclick=()=>{const t=[...document.querySelectorAll('.dec')].map(d=>d.dataset.f+': '+(d.querySelector('.on')?.textContent||'undecided')+' '+(d.parentNode.querySelector('textarea').value||'')).join('\n');navigator.clipboard.writeText(t).then(()=>ok.textContent='Copied:\n'+t,()=>ok.textContent=t)};
+draw();
+</script></body></html>
