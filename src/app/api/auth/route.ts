@@ -1,5 +1,6 @@
 import { cookies } from 'next/headers';
 import crypto from 'crypto';
+import { createSessionToken } from '@/lib/session';
 import { apiSuccess, apiError, parseJsonBody, isAuthSessionValid } from '@/lib/api-utils';
 
 // In-memory rate limiting map: IP -> { attempts: number, resetTime: number }
@@ -62,14 +63,18 @@ export async function POST(request: Request) {
     return apiError('Password is required', 400);
   }
 
-  const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin123';
+  const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
+  const token = createSessionToken();
+  if (!ADMIN_PASSWORD || !token) {
+    return apiError('Admin login is not configured (set ADMIN_PASSWORD)', 503);
+  }
 
   if (safeCompare(data.password, ADMIN_PASSWORD)) {
     // Reset rate limit on successful authentication
     resetRateLimit(ip);
 
     const cookieStore = await cookies();
-    cookieStore.set('admin_session', 'true', {
+    cookieStore.set('admin_session', token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'lax',

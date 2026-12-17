@@ -49,5 +49,7 @@ export default defineConfig({
     url: 'http://localhost:3000',
     reuseExistingServer: !process.env.CI,
     timeout: 120 * 1000,
+    // test-only password so the admin tests can log in; the app has no built-in default
+    env: { ADMIN_PASSWORD: process.env.ADMIN_PASSWORD || 'admin123' },
   },
 });
