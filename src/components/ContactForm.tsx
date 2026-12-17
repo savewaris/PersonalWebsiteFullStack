@@ -44,6 +44,8 @@ export default function ContactForm() {
                         <input
                             id="name"
                             type="text"
+                            autoComplete="name"
+                            enterKeyHint="next"
                             required
                             value={formData.name}
                             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -57,6 +59,8 @@ export default function ContactForm() {
                         <input
                             id="email"
                             type="email"
+                            autoComplete="email"
+                            enterKeyHint="next"
                             required
                             value={formData.email}
                             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -69,6 +73,7 @@ export default function ContactForm() {
                         <label htmlFor="message">Message</label>
                         <textarea
                             id="message"
+                            enterKeyHint="send"
                             required
                             value={formData.message}
                             onChange={(e) => setFormData({ ...formData, message: e.target.value })}

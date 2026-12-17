@@ -118,3 +118,18 @@
     text-align: center;
     margin-top: 8px;
 }
+
+/* Phones: 16px fields stop iOS zooming on focus; one card instead of a card inside a card (design CT F-01, F-03) */
+@media (max-width: 767px) {
+    .container {
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        padding: 0;
+    }
+
+    .input,
+    .textarea {
+        font-size: 16px;
+    }
+}
