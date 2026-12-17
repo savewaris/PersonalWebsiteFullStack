@@ -70,6 +70,7 @@ export default function ResumesClient({ initialResumes }: ResumesClientProps) {
   const [isPrimary, setIsPrimary] = useState(false);
   const [isActive, setIsActive] = useState(true);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [listError, setListError] = useState<string | null>(null);
   const [modalError, setModalError] = useState<string | null>(null);
 
   // Edit-details modal state (multipart PUT: metadata + optional replacement PDF)
@@ -210,7 +211,8 @@ export default function ResumesClient({ initialResumes }: ResumesClientProps) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ isPrimary: true }),
       });
-      if (res.ok) {
+      if (!res.ok) throw new Error('Failed to set primary resume');
+      {
         setResumes((prev) =>
           prev.map((r) => ({
             ...r,
@@ -220,6 +222,7 @@ export default function ResumesClient({ initialResumes }: ResumesClientProps) {
       }
     } catch (err) {
       console.error('Error toggling primary:', err);
+      setListError('Could not set the primary resume. Please try again.');
     }
   };
 
@@ -230,13 +233,15 @@ export default function ResumesClient({ initialResumes }: ResumesClientProps) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ isActive: !currentActive }),
       });
-      if (res.ok) {
+      if (!res.ok) throw new Error('Failed to update resume');
+      {
         setResumes((prev) =>
           prev.map((r) => (r.id === id ? { ...r, isActive: !currentActive } : r))
         );
       }
     } catch (err) {
       console.error('Error toggling active:', err);
+      setListError('Could not update the resume. Please try again.');
     }
   };
 
@@ -258,6 +263,8 @@ export default function ResumesClient({ initialResumes }: ResumesClientProps) {
           + Upload Real Resume
         </button>
       </AdminPageHeader>
+
+      {listError && <div className={styles.errorBanner}>{listError}</div>}
 
       <div className={styles.tableContainer}>
         {resumes.length === 0 ? (
@@ -421,6 +428,14 @@ export default function ResumesClient({ initialResumes }: ResumesClientProps) {
           <div className={styles.formGroup}>
             <label>Select PDF File</label>
             <div
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  document.getElementById('resumeFileInput')?.click();
+                }
+              }}
               onClick={() => document.getElementById('resumeFileInput')?.click()}
               style={{
                 border: '1px dashed var(--border)',

@@ -145,6 +145,7 @@ export default function ProjectsClient({ initialProjects }: { initialProjects: P
                             src={project.imageUrl}
                             alt={project.title}
                             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                            onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
                           />
                         ) : (
                           <FaGlobe size={18} color="var(--text-secondary)" />
