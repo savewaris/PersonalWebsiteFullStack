@@ -137,8 +137,7 @@ function LightboxModal({
         style={{
           position: 'relative',
           width: '100%',
-          maxWidth: '1100px',
-          height: '70vh',
+          height: 'calc(100dvh - 180px)', // leaves room for the title bar and thumbnails
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -183,7 +182,7 @@ function LightboxModal({
               alt={title ? `${title} Screenshot ${currentIndex + 1}` : 'Project Screenshot'}
               fill
               style={{ objectFit: 'contain' }}
-              sizes="(max-width: 1200px) 100vw, 1100px"
+              sizes="100vw"
               priority
               onError={() => markFailed(currentImage)}
             />

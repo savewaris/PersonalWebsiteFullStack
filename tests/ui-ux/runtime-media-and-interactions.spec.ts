@@ -50,3 +50,37 @@ test.describe('Runtime media & interactions on "/"', () => {
     await expect(tab).toHaveAttribute('aria-selected', 'true');
   });
 });
+
+test('live demo frame fills the dialog in every device mode', async ({ page }) => {
+  await page.goto('/');
+  const demo = page.locator('#projects').getByRole('button', { name: 'Live Demo' }).first();
+  test.skip((await demo.count()) === 0, 'no project with a live demo in this database');
+  await demo.click();
+  const frame = page.locator('[role="dialog"] iframe');
+  const gap = () =>
+    frame.evaluate((f) => f.parentElement!.parentElement!.clientHeight - f.getBoundingClientRect().height);
+  // viewport area padding (12px) + notch-free frame border (8px max)
+  await expect.poll(gap).toBeLessThanOrEqual(24);
+  for (const mode of ['Tablet', 'Mobile']) {
+    const button = page.getByRole('button', { name: mode, exact: true });
+    if (!(await button.isVisible())) continue; // switcher is hidden on phones
+    await button.click();
+    await expect.poll(gap).toBeLessThanOrEqual(24);
+  }
+});
+
+test('gallery image uses the screen without covering the controls', async ({ page }) => {
+  await page.goto('/');
+  const opener = page.locator('[aria-label$=" gallery"]').first();
+  test.skip((await opener.count()) === 0, 'no project image in this database');
+  await opener.click();
+  const image = page.locator('[role="dialog"] img').first();
+  const close = page.getByRole('button', { name: 'Close Lightbox' });
+  const viewport = page.viewportSize()!;
+  await expect(image).toBeVisible();
+  const box = (await image.boundingBox())!;
+  const closeBox = (await close.boundingBox())!;
+  expect(box.width).toBeGreaterThanOrEqual(viewport.width - 42);
+  expect(box.height).toBeGreaterThanOrEqual(viewport.height - 182);
+  expect(box.y).toBeGreaterThanOrEqual(closeBox.y + closeBox.height);
+});
