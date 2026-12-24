@@ -1,35 +1,27 @@
 'use client';
 
 import { useState } from 'react';
-import ReactMarkdown from 'react-markdown';
-import { StaggerItem } from '@/components/MotionWrappers';
-import { PortfolioIcon } from '@/components/PortfolioIcon';
-import { ProjectMediaPreview } from '@/components/ProjectMediaPreview';
+import Image from 'next/image';
+import { motion } from 'framer-motion';
+import { SideIn } from '@/components/lookd/SideIn';
 import { ProjectLightbox } from '@/components/ProjectLightbox';
 import { ProjectLiveDemoModal } from '@/components/ProjectLiveDemoModal';
 import { ArchitectureModal } from '@/components/ArchitectureModal';
 import { ensureHttps } from '@/lib/url-utils';
-import {
-  hasActiveLiveDemo,
-  isArchitectureProject,
-  parseGalleryImages,
-  getProjectStatusLabel,
-  getRepoSlug,
-  parseProjectTags,
-} from '@/domain/projects';
-import { FaProjectDiagram, FaGithub } from 'react-icons/fa';
-import styles from '@/app/page.module.css';
-import projectStyles from './Projects.module.css';
-import type { Project } from '@prisma/client';
+import { hasActiveLiveDemo, isArchitectureProject, parseGalleryImages, parseProjectTags } from '@/domain/projects';
+import { FaProjectDiagram, FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
+import styles from '@/components/lookd/LookD.module.css';
+import type { Experience, Project } from '@prisma/client';
 
 interface ProjectsSectionProps {
   projects: Project[];
+  experiences: Experience[];
 }
 
-const CATEGORIES = ['All', 'Full-Stack', 'Architecture', 'Mobile'] as const;
+const CATEGORIES = ['All', 'Web', 'Mobile', 'Data'] as const;
 type Category = typeof CATEGORIES[number];
 
-export function ProjectsSection({ projects }: ProjectsSectionProps) {
+export function ProjectsSection({ projects, experiences }: ProjectsSectionProps) {
   const [activeCategory, setActiveCategory] = useState<Category>('All');
   const [selectedDemoProject, setSelectedDemoProject] = useState<Project | null>(null);
   const [selectedArchitectureProject, setSelectedArchitectureProject] = useState<Project | null>(null);
@@ -67,63 +59,29 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
     }
   };
 
-  const matchesCategory = (project: Project, category: Category): boolean => {
-    if (category === 'All') return true;
-    const tagsLower = (project.tags || '').toLowerCase();
-    const titleLower = (project.title || '').toLowerCase();
-
-    if (category === 'Full-Stack') {
-      return (
-        tagsLower.includes('full-stack') ||
-        tagsLower.includes('next.js') ||
-        tagsLower.includes('react') ||
-        tagsLower.includes('node') ||
-        titleLower.includes('planner') ||
-        titleLower.includes('task') ||
-        titleLower.includes('brain')
-      );
-    }
-    if (category === 'Architecture') {
-      return (
-        tagsLower.includes('architecture') ||
-        tagsLower.includes('clean code') ||
-        tagsLower.includes('ddd') ||
-        project.demoType === 'architecture'
-      );
-    }
-    if (category === 'Mobile') {
-      return (
-        tagsLower.includes('mobile') ||
-        tagsLower.includes('flutter') ||
-        tagsLower.includes('dart') ||
-        titleLower.includes('nutrin')
-      );
-    }
-    return false;
+  const categoryOf = (project: Project): Category => {
+    const text = `${project.tags} ${project.title}`.toLowerCase();
+    if (/mobile|flutter|dart|react native/.test(text)) return 'Mobile';
+    if (/\b(data|sql|python|power bi)\b/.test(text)) return 'Data';
+    return 'Web';
   };
 
-  const filteredProjects = projects.filter((p) => matchesCategory(p, activeCategory));
-
-  const getCategoryCount = (cat: Category): number => {
-    return projects.filter((p) => matchesCategory(p, cat)).length;
-  };
+  const rows = [
+    ...projects.map((project) => ({ key: project.id, category: categoryOf(project), project, experience: null })),
+    ...experiences
+      .filter((e) => /data/i.test(e.role))
+      .map((experience) => ({ key: experience.id, category: 'Data' as Category, project: null, experience })),
+  ];
+  const visible = rows.filter((r) => activeCategory === 'All' || r.category === activeCategory);
 
   return (
     <>
-      <StaggerItem id="projects" className={`${styles.bentoItem} ${styles.span4}`}>
-        {/* Section Header */}
-        <div className={projectStyles.sectionHeader}>
-          <h2 className={projectStyles.sectionTitle}>
-            <span>🚀</span> Featured Projects
-          </h2>
-          <span className={projectStyles.badgeCount}>{projects.length} Showcased</span>
-        </div>
+      <section id="projects" className={styles.block}>
+        <h2 className={styles.title}>Recent work</h2>
 
-        {/* Category Filter Pills */}
-        <div className={projectStyles.filterContainer} role="tablist" aria-label="Project Categories">
+        <div className={styles.chips} role="tablist" aria-label="Project Categories">
           {CATEGORIES.map((cat) => {
-            const count = getCategoryCount(cat);
-            if (cat !== 'All' && count === 0) return null;
+            if (cat !== 'All' && !rows.some((r) => r.category === cat)) return null;
             const isActive = activeCategory === cat;
             return (
               <button
@@ -134,163 +92,77 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                 aria-selected={isActive}
                 aria-controls="projects-panel"
                 onClick={() => setActiveCategory(cat)}
-                className={`${projectStyles.filterPill} ${isActive ? projectStyles.filterPillActive : ''}`}
+                className={styles.chip}
               >
+                {isActive && <motion.i layoutId="work-filter" className={styles.indicator} transition={{ duration: 0.25 }} />}
                 <span>{cat}</span>
-                <span className={projectStyles.filterCount}>{count}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Projects Bento Grid */}
-        <div className={projectStyles.projectsGrid} role="tabpanel" id="projects-panel" aria-labelledby={`project-tab-${activeCategory}`}>
-          {filteredProjects.map((project) => {
-            const hasRealLiveDemo = hasActiveLiveDemo(project);
-            const isArchitecture = isArchitectureProject(project);
-            const liveDemoLink = hasRealLiveDemo ? ensureHttps(project.demoUrl) : null;
-            const githubRepoLink = ensureHttps(project.repoUrl);
-            const galleryImages = parseGalleryImages(project.galleryImages);
-            const tags = parseProjectTags(project.tags);
-
-            const isNutrin = project.title.toLowerCase().includes('nutrin');
-            const isSecondBrain =
-              project.title.toLowerCase().includes('agent second brain') ||
-              (project.repoUrl || '').includes('agent-second-brain');
-            const repoSlug = getRepoSlug(project.repoUrl);
-            const statusLabel = getProjectStatusLabel(project);
-
-            return (
-              <div
-                key={project.id}
-                className={projectStyles.projectCard}
-              >
-                {/* Media Preview (Video on Hover + Poster + Gallery) */}
-                <ProjectMediaPreview
-                  title={project.title}
-                  imageUrl={project.imageUrl}
-                  videoPreviewUrl={project.videoPreviewUrl}
-                  galleryImages={galleryImages}
-                  onOpenGallery={(idx) => handleOpenGallery(project, idx)}
-                  height="125px"
-                />
-
-                <div className={projectStyles.projectContent}>
-                  {/* Top Row: Category Tag + View-Only Badge + GitHub Icon Link */}
-                  <div className={projectStyles.cardTopRow}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-                      {isNutrin ? (
-                        <span className={projectStyles.catBadgeMobile}>Flutter / Dart</span>
-                      ) : isSecondBrain ? (
-                        <span className={projectStyles.catBadgeDefault}>Autonomous AI Swarm</span>
-                      ) : isArchitecture ? (
-                        <span className={projectStyles.catBadgeArchitecture}>Clean Architecture</span>
-                      ) : (
-                        <span className={projectStyles.catBadgeDefault}>TypeScript</span>
-                      )}
-
-                      {hasRealLiveDemo && (
-                        <span className={projectStyles.badgeViewOnly} title="Interactive Read-Only View">
-                          👁️ View-Only
-                        </span>
+        <div role="tabpanel" id="projects-panel" aria-labelledby={`project-tab-${activeCategory}`}>
+          <ul className={styles.list}>
+            {visible.map(({ key, project, experience }, i) => {
+              const side = i % 2 ? 'right' : 'left';
+              if (!project) {
+                return (
+                  <li key={key}>
+                    <SideIn from={side}>
+                      <div className={styles.row}>
+                        <div>
+                          <h3>{experience.company}</h3>
+                          <p>{experience.role}</p>
+                        </div>
+                      </div>
+                    </SideIn>
+                  </li>
+                );
+              }
+              const demo = hasActiveLiveDemo(project) ? ensureHttps(project.demoUrl) : null;
+              const repo = ensureHttps(project.repoUrl);
+              const image = collectGalleryImages(project)[0];
+              return (
+                <li key={key}>
+                  <SideIn from={side}>
+                    <div className={styles.row}>
+                      <div>
+                        <h3>{project.title}</h3>
+                        <p>{parseProjectTags(project.tags).slice(0, 3).join(', ')}</p>
+                        <div className={styles.links}>
+                          {isArchitectureProject(project) ? (
+                            <button type="button" onClick={() => setSelectedArchitectureProject(project)} className={styles.link} data-track-event="project_architecture_modal">
+                              <FaProjectDiagram aria-hidden /> Architecture
+                            </button>
+                          ) : demo && project.demoType === 'external' ? (
+                            <a href={demo} target="_blank" rel="noopener noreferrer" className={styles.link} data-track-event="project_demo">
+                              <FaExternalLinkAlt aria-hidden /> Live Demo
+                            </a>
+                          ) : demo ? (
+                            <button type="button" onClick={() => setSelectedDemoProject(project)} className={styles.link} data-track-event="project_demo_modal">
+                              <FaExternalLinkAlt aria-hidden /> Live Demo
+                            </button>
+                          ) : null}
+                          {repo && (
+                            <a href={repo} target="_blank" rel="noopener noreferrer" className={styles.link} data-track-event="project_repo" aria-label={`${project.title} on GitHub`}>
+                              <FaGithub aria-hidden /> GitHub
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                      {image && (
+                        <button type="button" className={styles.thumb} onClick={() => handleOpenGallery(project)} aria-label={`Open ${project.title} screenshots`}>
+                          <Image src={image} alt="" width={224} height={152} />
+                        </button>
                       )}
                     </div>
-
-                    {githubRepoLink && (
-                      <a
-                        href={githubRepoLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={projectStyles.topIconLink}
-                        title="View on GitHub"
-                        aria-label="View on GitHub"
-                      >
-                        <FaGithub size={15} />
-                      </a>
-                    )}
-                  </div>
-
-                  {/* Project Title */}
-                  <h3 className={projectStyles.projectTitle}>{project.title}</h3>
-
-                  {/* Technology Badges */}
-                  <div className={projectStyles.tagContainer}>
-                    {tags.slice(0, 3).map((tag, idx) => (
-                      <span key={idx} className={projectStyles.tagBadge}>
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Description */}
-                  <div className={projectStyles.projectDesc}>
-                    <ReactMarkdown>{project.description}</ReactMarkdown>
-                  </div>
-
-                  {/* Card Bottom Meta (Repo slug & Status Indicator) */}
-                  <div className={projectStyles.cardFooterMeta}>
-                    <span>{repoSlug}</span>
-                    <span className={projectStyles.statusIndicator}>{statusLabel}</span>
-                  </div>
-
-                  {/* Action CTAs */}
-                  <div className={projectStyles.projectLinks}>
-                    {isArchitecture ? (
-                      <button
-                        type="button"
-                        onClick={() => setSelectedArchitectureProject(project)}
-                        className={projectStyles.btnArchitecture}
-                        data-track-event="project_architecture_modal"
-                        style={{ cursor: 'pointer', border: 'none' }}
-                      >
-                        <FaProjectDiagram size={13} />
-                        <span>Architecture</span>
-                      </button>
-                    ) : hasRealLiveDemo && liveDemoLink ? (
-                      project.demoType === 'external' ? (
-                        <a
-                          href={liveDemoLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={projectStyles.btnPrimary}
-                          data-track-event="project_demo"
-                        >
-                          <PortfolioIcon platform="Web" size={13} />
-                          <span>Live Demo</span>
-                        </a>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => setSelectedDemoProject(project)}
-                          className={projectStyles.btnPrimary}
-                          data-track-event="project_demo_modal"
-                          style={{ cursor: 'pointer', border: 'none' }}
-                        >
-                          <PortfolioIcon platform="Web" size={13} />
-                          <span>Live Demo</span>
-                        </button>
-                      )
-                    ) : null}
-
-                    {githubRepoLink && (
-                      <a
-                        href={githubRepoLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={projectStyles.btnSecondary}
-                        data-track-event="project_repo"
-                      >
-                        <PortfolioIcon platform="GitHub" size={13} />
-                        <span>GitHub</span>
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+                  </SideIn>
+                </li>
+              );
+            })}
+          </ul>
         </div>
-      </StaggerItem>
+      </section>
 
       {/* Lightbox Screenshot Modal */}
       <ProjectLightbox
