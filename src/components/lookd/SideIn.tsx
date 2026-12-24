@@ -1,13 +1,12 @@
 'use client';
 
-import { MotionConfig, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 
 /** Enters once from the side; a plain fade under reduced motion. */
 export function SideIn({ from = 'left', className, children }: { from?: 'left' | 'right'; className?: string; children: React.ReactNode }) {
   return (
-    // reducedMotion="user" drops the movement and keeps the fade, without a server/client mismatch
-    <MotionConfig reducedMotion="user">
     <motion.div
+      data-enter
       className={className}
       initial={{ opacity: 0, x: from === 'left' ? -48 : 48 }}
       whileInView={{ opacity: 1, x: 0 }}
@@ -16,6 +15,5 @@ export function SideIn({ from = 'left', className, children }: { from?: 'left' |
     >
       {children}
     </motion.div>
-    </MotionConfig>
   );
 }

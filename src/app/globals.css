@@ -66,6 +66,11 @@
   }
 }
 
+/* Entrance movement off under reduced motion; fades stay. CSS, so server and client markup match. */
+@media (prefers-reduced-motion: reduce) {
+  [data-enter] { transform: none !important; }
+}
+
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
