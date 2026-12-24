@@ -19,7 +19,7 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
   const hiddenCount = sorted.length - INITIAL_COUNT;
 
   return (
-    <StaggerItem id="skills" className={`${styles.bentoItem} ${styles.span4}`}>
+    <StaggerItem id="skills" className={`${styles.bentoItem} ${styles.span2}`}>
       <h2 className={styles.bentoTitle}>Core Skills</h2>
       <div
         id="skills-list"

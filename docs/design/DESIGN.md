@@ -60,3 +60,5 @@ Read by: the owner, partners, clients, every AI agent and every factory skill. I
 
 ## 6. How to change this guide
 Propose a change with `/factory-design` (preview first), wait for the owner's written yes, then edit this file in the same pull request as the code.
+
+> 2026-12-24: the owner rejected look D after seeing it live ("revert to dark version, I hate this one"). It was reverted; the dark tokens in section 1 apply to every page. The look D lines above and C-09..C-15 are void.
