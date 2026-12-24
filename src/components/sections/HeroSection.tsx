@@ -1,8 +1,9 @@
 import Link from 'next/link';
+import { StaggerItem } from '@/components/MotionWrappers';
 import { ResumeDownloadButton } from '@/components/ResumeDownloadButton';
-import { HeroAvatar } from '@/components/lookd/HeroAvatar';
 import { getActiveResumes } from '@/lib/data/resumes';
-import styles from '@/components/lookd/LookD.module.css';
+import styles from '@/app/page.module.css';
+import heroStyles from './HeroSection.module.css';
 
 export async function HeroSection() {
   const activeResumes = await getActiveResumes();
@@ -16,16 +17,54 @@ export async function HeroSection() {
   }));
 
   return (
-    <section id="hello" className={`${styles.block} ${styles.hero}`}>
-      <HeroAvatar />
-      <h1 className={styles.hello}>Hi, my name is <span>Waris</span>.</h1>
-      <p className={styles.lead}>I build web apps, mobile apps and dashboards.</p>
-      <div className={styles.actions}>
-        <Link href="#contact" className={`${styles.btn} ${styles.primary}`}>Start a project</Link>
-        <span className={styles.cv}>
-          <ResumeDownloadButton initialResumes={serializedResumes} />
-        </span>
+    <StaggerItem className={`${styles.bentoItem} ${styles.span3} ${heroStyles.heroCard}`}>
+      {/* Top Profile & Availability Pill */}
+      <div className={heroStyles.topRow}>
+        <div className={heroStyles.profileInfo}>
+          <div className={heroStyles.avatarCircle}>W</div>
+          <div className={heroStyles.nameBlock}>
+            <span className={heroStyles.nameTitle}>Waris (Save)</span>
+            <span className={heroStyles.roleSubtitle}>Full-Stack Software Engineer</span>
+          </div>
+        </div>
+
+        <div className={heroStyles.statusPill}>
+          <span className={heroStyles.pulsingDot} />
+          <span>Available for Hire</span>
+        </div>
       </div>
-    </section>
+
+      {/* Main Headline */}
+      <h1 className={heroStyles.headline}>
+        Building High-Performance Full-Stack Systems & Clean Architectures
+      </h1>
+
+      {/* Bio Paragraph */}
+      <p className={heroStyles.bio}>
+        Specializing in Next.js 16, TypeScript, Distributed Backend Services, and Hexagonal Design.
+        Obsessed with pixel-perfect physics micro-interactions and zero-dependency domain boundaries.
+      </p>
+
+      {/* Tech Stack Chips */}
+      <div className={heroStyles.chipsContainer}>
+        <span className={heroStyles.chip}>Next.js 16</span>
+        <span className={heroStyles.chip}>TypeScript</span>
+        <span className={heroStyles.chip}>Prisma ORM</span>
+        <span className={heroStyles.chip}>PostgreSQL (Neon)</span>
+        <span className={heroStyles.chip}>Flutter / Dart</span>
+        <span className={heroStyles.chip}>Hexagonal Architecture</span>
+      </div>
+
+      {/* Action Buttons */}
+      <div className={heroStyles.actionsRow}>
+        <Link href="#projects" className={heroStyles.ctaPrimary}>
+          Explore Projects
+        </Link>
+        <ResumeDownloadButton initialResumes={serializedResumes} />
+        <Link href="#contact" className={heroStyles.ctaSecondary}>
+          Get in Touch
+        </Link>
+      </div>
+    </StaggerItem>
   );
 }
