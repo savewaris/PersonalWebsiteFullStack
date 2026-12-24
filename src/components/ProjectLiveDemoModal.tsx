@@ -28,6 +28,7 @@ export function ProjectLiveDemoModal({ isOpen, project, onClose }: ProjectLiveDe
   const [copied, setCopied] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [timedOut, setTimedOut] = useState(false);
+  const [frameReady, setFrameReady] = useState(false);
   const [prevProjectId, setPrevProjectId] = useState<string | null>(null);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -38,13 +39,19 @@ export function ProjectLiveDemoModal({ isOpen, project, onClose }: ProjectLiveDe
     if (isOpen) {
       setIsLoading(true);
       setTimedOut(false);
+      setFrameReady(false);
     }
   }
 
   useEffect(() => {
     if (!isOpen) return;
+    // Mount the embedded site after the open spring settles, so its load does not stutter the animation.
+    const settle = setTimeout(() => setFrameReady(true), 400);
     const t = setTimeout(() => setTimedOut(true), 12000);
-    return () => clearTimeout(t);
+    return () => {
+      clearTimeout(settle);
+      clearTimeout(t);
+    };
   }, [isOpen, prevProjectId]);
 
   useEffect(() => () => { if (copyTimer.current) clearTimeout(copyTimer.current); }, []);
@@ -196,13 +203,15 @@ export function ProjectLiveDemoModal({ isOpen, project, onClose }: ProjectLiveDe
                   <span>Loading View-Only Sandbox...</span>
                 </div>
               )}
-              <iframe
-                src={demoUrl}
-                title={`${project.title} Interactive Demo`}
-                className={styles.iframe}
-                sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-                onLoad={() => setIsLoading(false)}
-              />
+              {frameReady && (
+                <iframe
+                  src={demoUrl}
+                  title={`${project.title} Interactive Demo`}
+                  className={styles.iframe}
+                  sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                  onLoad={() => setIsLoading(false)}
+                />
+              )}
               {timedOut && isLoading && (
                 <div className={styles.loadingOverlay}>
                   <span>This site may block embedding.</span>
