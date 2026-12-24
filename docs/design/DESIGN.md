@@ -8,6 +8,8 @@ Read by: the owner, partners, clients, every AI agent and every factory skill. I
 - Fonts: `--font-sans` Inter for text; `--font-display` Outfit for headings. Sizes: `--font-size-xs..2xl`.
 - Radius: `--radius-sm 8px` controls, `--radius-md 16px` cards, `--radius-lg 24px`, `--radius-full` pills. Shadow: `--shadow-xl`.
 - Motion: `--motion-fast 100ms` press feedback, `--motion-base 200ms` slides and fades, `--motion-ease cubic-bezier(.25,.8,.25,1)`. Transform and opacity only.
+- **Public home page only (look D, approved; admin keeps the tokens above):** page `#fffaf2`, card `#fff`, soft `#ffefd9`, ink `#2b2140`, muted `#5d5473`, action `#6b3df5`, mint `#7ee8c2`, peach `#ffb86b`. Fonts: Fredoka headings, Nunito text. Define them as tokens scoped to the public page.
+- Public page motion: side entrance 48px/400ms once; hover focus 200ms; filter indicator 250ms; 3D phone swing 400ms with about 10% overshoot. Reduce motion: fades only.
 
 ## 2. Components (numbered, so everyone names the same thing)
 | Id | What it is | Used on | Source file |
@@ -20,6 +22,13 @@ Read by: the owner, partners, clients, every AI agent and every factory skill. I
 | C-06 | SortableTable and RowActions (Edit + menu) | Admin | `src/components/admin/SortableTable.tsx`, `RowActions.tsx` |
 | C-07 | StatusToggleButtons (visible / featured) | Admin | `src/components/admin/StatusToggleButtons.tsx` |
 | C-08 | Dashboard stat card | Admin | `src/app/admin/page.tsx` |
+| C-09 | Avatar hero | Home | new |
+| C-10 | Guide avatar (pose and bubble per section) | Home | new |
+| C-11 | Side entrance wrapper | Home | `src/components/FadeIn.tsx` |
+| C-12 | Role cards | Home | new |
+| C-13 | Recent work list with hover focus | Home | new, replaces project cards |
+| C-14 | Featured project 3D phone | Home | new |
+| C-15 | Work filter chips | Home | new |
 
 ## 3. Rules
 - Accessibility: text contrast at least 4.5:1 (3:1 large text); touch targets at least 44px on phones; every icon-only control has an accessible name; honour `prefers-reduced-motion`.
@@ -47,6 +56,7 @@ Read by: the owner, partners, clients, every AI agent and every factory skill. I
 | 2026-12-17 | TB F-01..F-03: 44px targets on every touch device (pointer: coarse), 12px analytics feed text, one-line category badge | "F-01: Fix, F-02: Fix, F-03: Fix" | filed with this PR |
 | 2026-12-17 | ST F-01: 12px minimum for admin tag chips and badges | "F-01: Fix" | filed with this PR |
 | 2026-12-17 | DL2 F-01..F-03: 44px dialog close, fields and Socials chips on touch tablets; Socials tags 12px | "F-01: Fix F-02: Fix F-03: Fix" | filed with this PR |
+| 2026-12-24 | P F-01..F-08: avatar hero, guide avatar, side entrances, role cards, recent work list, hover focus, 3D featured phone (Tiddy Studio), work filters; preview `portfolio-refs-preview.html` | "F-01..F-08: Fix", F-07 "use tiddy studio instead" | filed with this PR |
 
 ## 6. How to change this guide
 Propose a change with `/factory-design` (preview first), wait for the owner's written yes, then edit this file in the same pull request as the code.

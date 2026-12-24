@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FIX PREVIEW: Portfolio, your picked references</title>
+<!--
+  FIX PREVIEW TEMPLATE (reuse in any project). Copy this file, then change ONLY the parts marked EDIT.
+  1. EDIT the project tokens (:root) from the project's DESIGN.md / theme file. Never invent colours.
+  2. EDIT the header, the "Current" and "Proposed" screen markup inside the phone (use the real components, same data in both).
+  3. EDIT the change cards (one per change, F-01, F-02, ...). Keep fields and order.
+  4. Never say Before/After/New/Old: only "Current" and "Proposed". Label what is drawn vs what is real.
+  Nothing here is built into the app until the owner writes a yes.
+  Why these parts (research 2026-12-17): previews are the default review surface; PRs carry before/after images and a 'Visual changes' section;
+  reviewers want old / new / difference views and per-change approval, then a written yes. See PREVIEW-STANDARD.md for sources.
+-->
+<style>
+:root{--bg:#fffaf2;--surface:#fff;--raised:#ffefd9;--line:#2b2140;--text:#2b2140;--muted:#5d5473;--accent:#ffb86b}
+/* phone inside only */
+.pr{font-family:Nunito,system-ui;padding:0!important;overflow-x:hidden!important}.pr h2,.pr h3,.pr h4{font-family:Fredoka,system-ui;color:var(--text);margin:0 0 8px}.pr h2{font-size:26px}.pr h4{font-size:19px}
+.pr section{padding:28px 20px}.pr p{margin:4px 0;color:var(--muted)}
+.hero{text-align:center}.band{background:repeating-linear-gradient(45deg,#ffefd9 0 4px,transparent 4px 9px)}
+.hero img{width:190px;height:190px;object-fit:cover;border-radius:50%;border:3px solid var(--line);transition:transform .2s;animation:bob 3s ease-in-out infinite}@keyframes bob{50%{translate:0 -6px}}
+.btn{display:inline-block;background:#6b3df5;color:#fff;border:0;border-radius:99px;padding:12px 22px;font:800 15px Nunito,system-ui;cursor:pointer;min-height:44px;transition:transform .1s}
+.pr button:active,.row:active,.role:active{transform:scale(.97)}
+.in{opacity:0;transform:translateX(-48px);transition:opacity .4s,transform .4s cubic-bezier(.2,.8,.2,1)}.in.r{transform:translateX(48px)}.in.on{opacity:1;transform:none}
+.role{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;text-align:center;transition-property:opacity,transform}
+.ic{width:52px;height:52px;border-radius:50%;background:#7ee8c2;display:grid;place-items:center;margin:0 auto 8px;font:700 18px Fredoka,monospace}
+.role b{display:block;color:#6b3df5;margin-top:10px}
+.chips{display:flex;position:relative;gap:4px;margin:8px 0}.chips button{flex:1;background:none;border:0;min-height:44px;font:800 14px Nunito;color:var(--text);position:relative;z-index:1;cursor:pointer}
+#ind{position:absolute;left:0;top:0;height:100%;background:#ffd9a8;border-radius:99px;transition:transform .25s,width .25s}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:2px solid var(--line);padding:16px 0;cursor:pointer;transition:opacity .2s,transform .2s}
+.row img,.row i{width:76px;height:52px;object-fit:cover;border-radius:8px;background:var(--raised);flex:none;transition:transform .25s}
+.list:has(.row:hover) .row:not(:hover),.list:has(.row.act) .row:not(.act){opacity:.4}.row:hover,.row.act{transform:translateX(6px)}.row:hover img,.row.act img{transform:scale(1.12) rotate(-3deg)}
+.row[hidden]{display:none}
+.stage3d{perspective:800px;background:#2b2140;color:#fff;text-align:center}.pr .stage3d h2,.pr .stage3d p{color:#fff}
+.dev{width:170px;height:340px;margin:16px auto;border:7px solid #000;border-radius:28px;overflow:hidden;background:#000;transform:rotateY(-55deg) rotateX(12deg) translateY(40px);opacity:0;transition:transform .4s cubic-bezier(.34,1.56,.64,1),opacity .3s}
+.dev.on{transform:rotateY(-12deg) rotateX(4deg);opacity:1}.dev img{width:100%}
+#guide{position:sticky;bottom:8px;display:flex;justify-content:flex-end;align-items:flex-end;gap:6px;padding:0 8px;height:0;pointer-events:none}
+#guide div{transform:translateY(-100%);display:flex;align-items:flex-end;gap:6px}
+#guide img{width:74px;transition:transform .2s}#say{background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px 10px;font:800 12px Nunito;max-width:170px;margin-bottom:30px}
+#guide img.pop{transform:scale(1.15) rotate(6deg)}
+@media(prefers-reduced-motion:reduce){.in,.in.r,.dev,.dev.on,.row:hover,.row.act{transform:none}.hero img{animation:none}}
+/* fixed page look: do not change */
+*{box-sizing:border-box}body{margin:0;background:#222;color:#eee;font:14px/1.45 system-ui,sans-serif;padding:20px}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:22px 0 8px;color:#ccc}
+.wrap{max-width:1100px;margin:0 auto}.note{background:#2a1f0a;border:1px solid #7a5a1a;border-radius:10px;padding:8px 12px;font-size:12px;margin:10px 0}
+.top{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.top button,.top label{background:#111;border:1px solid #444;color:#ddd;border-radius:99px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
+.top button.on{background:#f2f2f2;color:#0a0a0a}
+.stage{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+.col{text-align:center}.col small{display:block;color:#aaa;margin:0 0 6px;text-transform:uppercase;letter-spacing:1px}
+.phone{width:390px;height:700px;background:var(--bg);color:var(--text);border-radius:38px;border:8px solid #000;position:relative;overflow:hidden;text-align:left;flex:none}
+.scr{position:absolute;inset:0;overflow:auto;padding:28px 20px}
+.f{display:inline-block;background:var(--accent);color:#000;border-radius:99px;font:700 11px system-ui;padding:1px 7px;margin-left:6px;vertical-align:middle}
+.hidef .f{display:none}
+.card{background:#181818;border-radius:12px;padding:12px 14px;margin:10px 0}.card h3{margin:0 0 6px;font-size:15px}
+.card dl{margin:0;display:grid;grid-template-columns:130px 1fr;gap:4px 12px}.card dt{color:#999}.card dd{margin:0}
+.dec{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.dec button{background:#111;border:1px solid #444;color:#ddd;border-radius:99px;padding:6px 14px;cursor:pointer;font:inherit}.dec button.on{background:var(--accent);color:#000;border-color:var(--accent)}
+.dec input{flex:1;min-width:160px;background:#111;border:1px solid #444;border-radius:8px;color:#eee;padding:6px 10px;font:inherit}
+.states{display:flex;gap:10px;flex-wrap:wrap}.states div{background:#181818;border-radius:10px;padding:10px;min-width:130px;font-size:12px}
+.nc{color:#ff8a80}.foot{margin-top:24px}.foot button{background:var(--accent);color:#000;border:0;border-radius:99px;padding:10px 20px;font:700 14px system-ui;cursor:pointer}
+#stack{position:relative;width:390px;height:700px;margin:0 auto}#stack .phone{position:absolute;inset:0}
+#stack.slide .top2{clip-path:inset(0 0 0 var(--cut,50%))}#stack.diff .top2{mix-blend-mode:difference}
+#rng{width:390px;display:block;margin:10px auto}.hint{color:#aaa;font-size:12px;text-align:center}
+pre{background:#111;border-radius:10px;padding:10px;white-space:pre-wrap;font-size:12px}
+</style><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet"></head>
+<body><div class="wrap">
+
+<!-- 1. HEADER (EDIT) -->
+<h1>Portfolio: your picked references <span style="color:#999;font-weight:400">· 2026-12-24</span></h1>
+<div>Scope: the public home page. Look D and avatar A as already approved.</div>
+<div class="note"><b>What is real and what is drawn.</b> "Current" is a screenshot of your live site dated 2026-12-23. "Proposed" is drawn here: scroll inside the phone, hover or tap the work rows, try the filters. Pose art is small (200px) and an Agent Second Brain screenshot is still missing. Nothing is built yet. <b>NOT CHECKED:</b> real phone, tablet, desktop layout, 200% text, landscape.</div>
+<div class="note">Counts: 0 Blocker, 0 Major, 8 Minor (all are new features you asked for).</div>
+
+<!-- 2. SWITCH (fixed) -->
+<div class="top">
+  <button id="bc" class="on">Current</button><button id="bp">Proposed</button>
+  <button id="bs">Side by side</button><button id="bw">Slide</button><label><input type="checkbox" id="lab" checked> show F-NN labels</label>
+  <button id="aa">Approve all</button>
+</div>
+
+<!-- 3. PHONE(S): same screen, same data, same state in both (EDIT the inside of .scr) -->
+<div class="stage" id="stage">
+<div class="col" id="cc"><small>Current</small><div class="phone"><div class="scr" style="padding:0"><img src="newlook-preview/home-390.jpeg" alt="Current home page" style="width:100%"></div></div></div>
+<div class="col" id="cp" hidden><small>Proposed</small><div class="phone"><div class="scr pr" id="ps">
+<section class="hero" data-say="Hi! Scroll, I'll show you around." data-pose="pose-thumb">
+ <div class="band"><span class="f">F-01</span><br><img id="face" src="newlook-preview/avatar-a.png" alt="Waris avatar"></div>
+ <h2>Hi, my name is <span style="color:#6b3df5">Waris</span>.</h2><p>I build web apps, mobile apps and dashboards.</p><p><button class="btn">Start a project</button></p></section>
+<section data-say="Three things I do." data-pose="pose-point"><h2>What I do <span class="f">F-04</span></h2>
+<div class="role in "><div class="ic">&lt;/&gt;</div><h4>Web developer</h4><p>Sites and web apps with an admin page.</p><b>What I enjoy building</b><p>Portfolios, dashboards, internal tools</p><b>Tools</b><p>Next.js, React, TypeScript, PostgreSQL</p></div>
+<div class="role in r"><div class="ic">▯</div><h4>Mobile developer</h4><p>Phone apps from idea to prototype.</p><b>What I enjoy building</b><p>Trackers, utilities</p><b>Tools</b><p>Flutter, Dart, React Native</p></div>
+<div class="role in "><div class="ic">▥</div><h4>Data analyst</h4><p>I find out what the numbers say.</p><b>Experience I draw from</b><p>GISTDA internship</p><b>Tools</b><p>SQL, Python, Power BI</p></div></section>
+<section data-say="Recent work. Tap a row." data-pose="pose-point"><h2>Recent work <span class="f">F-05</span> <span class="f">F-06</span></h2>
+ <div class="chips"><span id="ind"></span><button data-k="all">All</button><button data-k="web">Web</button><button data-k="mobile">Mobile</button><button data-k="data">Data</button></div><span class="f">F-08</span>
+ <div class="list"><div class="row in " data-k="mobile" tabindex="0"><div><h4>Tiddy Studio</h4><p>Mobile app</p></div><img src="newlook-preview/tiddy-home.png" alt=""></div><div class="row in r" data-k="web" tabindex="0"><div><h4>Agent Second Brain</h4><p>AI agent system</p></div><i></i></div><div class="row in " data-k="web" tabindex="0"><div><h4>This website</h4><p>Next.js portfolio and admin</p></div><img src="newlook-preview/site.jpeg" alt=""></div><div class="row in r" data-k="web" tabindex="0"><div><h4>Personal Planner</h4><p>Tasks and habits</p></div><i></i></div><div class="row in " data-k="data" tabindex="0"><div><h4>GISTDA hot spots</h4><p>Data analysis, internship</p></div><i></i></div></div><span class="f">F-03</span></section>
+<section class="stage3d" data-say="This one is my favourite." data-pose="pose-wave"><h2>Featured project <span class="f">F-07</span></h2><p>Tiddy Studio, my NFC tag app</p><div class="dev in3"><img src="newlook-preview/tiddy-home.png" alt="Tiddy Studio home screen"></div><button class="btn">View project</button></section>
+<section class="hero" data-say="Let's work together!" data-pose="pose-thumb"><h2>Let's work together</h2><button class="btn">Start a project</button><p style="height:120px"></p></section>
+<div id="guide"><div><span id="say"></span><img id="g" src="newlook-preview/pose-thumb.png" alt=""></div></div><span class="f">F-02</span>
+</div></div></div>
+</div>
+
+<div id="stackbox" hidden><div id="stack"></div><input id="rng" type="range" min="0" max="100" value="50" hidden>
+  <div class="hint" id="hint"></div></div>
+
+<!-- 4. ONE CARD PER CHANGE (EDIT; keep the fields and their order) -->
+<h2>Changes</h2>
+<div class="card" data-f="F-01"><h3><span class="f" style="margin:0 6px 0 0">F-01</span> Face avatar hero</h3><dl><dt>Screen</dt><dd>Home (from: Robb Owen)</dd><dt>Problem</dt><dd>Hero is text only; no face, so nothing is memorable.</dd><dt>Standard broken</dt><dd>None. This is your new-look request.</dd><dt>Exact change</dt><dd>Your avatar large and centred on a striped band, then "Hi, my name is Waris". Floats 6px over 3s and tilts toward the pointer (max 8°).</dd><dt>Effort</dt><dd>M</dd></dl><div class="dec"><button>Fix</button><button>Skip</button><button>Later</button><input placeholder="note (optional)"></div></div>
+<div class="card" data-f="F-02"><h3><span class="f" style="margin:0 6px 0 0">F-02</span> Avatar that reacts to the section</h3><dl><dt>Screen</dt><dd>Home (from: Josh Comeau)</dd><dt>Problem</dt><dd>Nothing on the page responds to the visitor.</dd><dt>Standard broken</dt><dd>None. This is your new-look request.</dd><dt>Exact change</dt><dd>A small avatar stays in the corner, changes pose and speech bubble per section, 0.2s pop. Joins your approved tour.</dd><dt>Effort</dt><dd>M</dd></dl><div class="dec"><button>Fix</button><button>Skip</button><button>Later</button><input placeholder="note (optional)"></div></div>
+<div class="card" data-f="F-03"><h3><span class="f" style="margin:0 6px 0 0">F-03</span> Items slide in from the sides</h3><dl><dt>Screen</dt><dd>Home (from: Adham Dannaway)</dd><dt>Problem</dt><dd>Content appears flat.</dd><dt>Standard broken</dt><dd>None. This is your new-look request.</dd><dt>Exact change</dt><dd>Cards and rows enter from alternate sides: 48px, 400ms ease-out, once.</dd><dt>Effort</dt><dd>S</dd></dl><div class="dec"><button>Fix</button><button>Skip</button><button>Later</button><input placeholder="note (optional)"></div></div>
+<div class="card" data-f="F-04"><h3><span class="f" style="margin:0 6px 0 0">F-04</span> Three role cards</h3><dl><dt>Screen</dt><dd>Home (from: mattfarley.ca)</dd><dt>Problem</dt><dd>A long skill list does not say what you can be hired for.</dd><dt>Standard broken</dt><dd>None. This is your new-look request.</dd><dt>Exact change</dt><dd>Three cards: Web, Mobile, Data. Icon, one line, what you enjoy, tools. No made-up numbers.</dd><dt>Effort</dt><dd>M</dd></dl><div class="dec"><button>Fix</button><button>Skip</button><button>Later</button><input placeholder="note (optional)"></div></div>
+<div class="card" data-f="F-05"><h3><span class="f" style="margin:0 6px 0 0">F-05</span> "Recent work" list</h3><dl><dt>Screen</dt><dd>Home (from: Dennis Snellenberg)</dd><dt>Problem</dt><dd>Project cards are heavy and slow to scan.</dd><dt>Standard broken</dt><dd>None. This is your new-look request.</dd><dt>Exact change</dt><dd>Big name, one line, small picture per row, with your 4 projects plus the GISTDA work.</dd><dt>Effort</dt><dd>M</dd></dl><div class="dec"><button>Fix</button><button>Skip</button><button>Later</button><input placeholder="note (optional)"></div></div>
+<div class="card" data-f="F-06"><h3><span class="f" style="margin:0 6px 0 0">F-06</span> Focus on hover / tap</h3><dl><dt>Screen</dt><dd>Home (from: Brittany Chiang)</dd><dt>Problem</dt><dd>All items compete equally.</dd><dt>Standard broken</dt><dd>None. This is your new-look request.</dd><dt>Exact change</dt><dd>Hovered or tapped row stays full, others fade to 40% in 200ms and it shifts 6px.</dd><dt>Effort</dt><dd>S</dd></dl><div class="dec"><button>Fix</button><button>Skip</button><button>Later</button><input placeholder="note (optional)"></div></div>
+<div class="card" data-f="F-07"><h3><span class="f" style="margin:0 6px 0 0">F-07</span> Featured project on a 3D phone</h3><dl><dt>Screen</dt><dd>Home (from: Tamal Sen)</dd><dt>Problem</dt><dd>No project stands out.</dd><dt>Standard broken</dt><dd>None. This is your new-look request.</dd><dt>Exact change</dt><dd>One dark panel: a tilted phone swings in (underdamped spring, about 10% overshoot, 400ms) with the Tiddy Studio home screen.</dd><dt>Effort</dt><dd>M</dd></dl><div class="dec"><button>Fix</button><button>Skip</button><button>Later</button><input placeholder="note (optional)"></div></div>
+<div class="card" data-f="F-08"><h3><span class="f" style="margin:0 6px 0 0">F-08</span> Work filters</h3><dl><dt>Screen</dt><dd>Home (from: Tamal Sen)</dd><dt>Problem</dt><dd>Visitors cannot narrow to what they need.</dd><dt>Standard broken</dt><dd>None. This is your new-look request.</dd><dt>Exact change</dt><dd>All / Web / Mobile / Data with a sliding highlight (250ms).</dd><dt>Effort</dt><dd>S</dd></dl><div class="dec"><button>Fix</button><button>Skip</button><button>Later</button><input placeholder="note (optional)"></div></div>
+<h2>About seanhalpin.xyz</h2><div class="card">You liked everything and want to learn design first. That is a learning goal, not a change to build. Ask for a short lesson plan any time.</div>
+
+<!-- 5. STATES for each changed screen (draw each, or write NOT CHECKED) -->
+<h2>States</h2>
+<div class="states"><div>Default<br>drawn above</div><div>Press<br>scale 0.97, 100ms</div><div>Filtered<br>try the chips</div><div>Loading / Error<br><span class="nc">NOT CHECKED</span></div></div>
+
+<!-- 6. ACCESSIBILITY (EDIT numbers) -->
+<h2>Accessibility</h2>
+<div class="states"><div>Contrast<br><span class="nc">NOT MEASURED</span></div><div>Touch target<br>buttons and chips 44px</div><div>Text at 200%<br><span class="nc">NOT CHECKED</span></div><div>Reduce motion<br>no sliding, floating or 3D swing; fades only</div></div>
+
+<!-- 7. FOOTER (fixed): copy decisions -->
+<div class="foot"><button id="copy">Copy decisions</button> <button id="copypr" title="A ready-made table to paste into the pull request description">Copy "Visual changes" for the PR</button> <small style="color:#999">(2nd button: the same decisions as a table for the PR description; you do not need it, only "Copy decisions")</small><div id="msg" style="margin-top:8px;color:#ffb86b"></div><textarea id="out" hidden rows="8" style="width:100%;margin-top:6px;background:#111;color:#eee;border:1px solid #444;border-radius:8px;padding:8px"></textarea></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),cc=$('#cc'),cp=$('#cp'),st=$('#stage'),sb=$('#stackbox'),stk=$('#stack'),rng=$('#rng');
+const ids={c:'#bc',p:'#bp',s:'#bs',w:'#bw'};
+function buildStack(mode){
+  stk.innerHTML='';stk.className=mode==='w'?'slide':'diff';
+  const a=cc.querySelector('.phone').cloneNode(true),b=cp.querySelector('.phone').cloneNode(true);b.classList.add('top2');
+  stk.append(a,b);rng.hidden=mode!=='w';
+  $('#hint').textContent=mode==='w'?'Drag: left of the line is Current, right is Proposed (static copy, buttons do not work here).':'Difference: black = identical, bright = changed (static copy).';
+}
+function show(m){
+  const stacked=m==='w';
+  st.hidden=stacked;sb.hidden=!stacked;cc.hidden=m==='p';cp.hidden=m==='c';
+  if(stacked)buildStack(m);
+  for(const k in ids)$(ids[k]).classList.toggle('on',k===m);
+}
+$('#bc').onclick=()=>show('c');$('#bp').onclick=()=>show('p');$('#bs').onclick=()=>show('s');$('#bw').onclick=()=>show('w');
+rng.oninput=()=>stk.style.setProperty('--cut',rng.value+'%');
+$('#lab').onchange=e=>document.body.classList.toggle('hidef',!e.target.checked);
+const decide=(b)=>{b.parentNode.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')};
+document.querySelectorAll('.dec button').forEach(b=>b.onclick=()=>decide(b));
+$('#aa').onclick=()=>document.querySelectorAll('.dec').forEach(d=>decide(d.querySelector('button')));
+const rows=()=>[...document.querySelectorAll('.card[data-f]')].map(c=>{const d=c.querySelector('.dec .on'),n=c.querySelector('input').value;return{f:c.dataset.f,t:c.querySelector('h3').textContent.replace(c.dataset.f,'').trim(),d:d?d.textContent:'(no decision)',n}});
+const out=(t)=>{const o=$('#out');o.hidden=false;o.value=t;o.focus();o.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  $('#msg').textContent=ok?'Copied. Paste it to Claude.':'Could not copy automatically: the text is selected below, press Ctrl+C.'};
+$('#copy').onclick=()=>out(rows().map(r=>`${r.f}: ${r.d}${r.n?' - '+r.n:''}`).join('\n'));
+$('#copypr').onclick=()=>out('## Visual changes\n\n| Change | Decision |\n|---|---|\n'+rows().map(r=>`| ${r.f} ${r.t} | ${r.d}${r.n?' ('+r.n+')':''} |`).join('\n')+'\n\nCurrent vs Proposed: attach the screenshots here.');
+
+const ps=$('#ps');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{root:ps,threshold:.2});
+ps.querySelectorAll('.in,.dev').forEach(e=>io.observe(e));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const s=e.target.dataset;$('#say').textContent=s.say;const g=$('#g');g.src='newlook-preview/'+s.pose+'.png';g.classList.add('pop');setTimeout(()=>g.classList.remove('pop'),200)}),{root:ps,rootMargin:'-45% 0px -45% 0px'});
+ps.querySelectorAll('section').forEach(s=>so.observe(s));
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)ps.onpointermove=e=>{const r=ps.getBoundingClientRect();$('#face').style.transform='rotate('+((e.clientX-r.left)/r.width-.5)*16+'deg)'};
+const chips=[...ps.querySelectorAll('.chips button')],rowsW=[...ps.querySelectorAll('.row')];
+const pick=b=>{const i=$('#ind');i.style.width=b.offsetWidth+'px';i.style.transform='translateX('+b.offsetLeft+'px)';rowsW.forEach(r=>{r.hidden=b.dataset.k!=='all'&&r.dataset.k!==b.dataset.k})};
+chips.forEach(b=>b.onclick=()=>pick(b));$('#bp').addEventListener('click',()=>pick(chips[0]));$('#bs').addEventListener('click',()=>pick(chips[0]));
+rowsW.forEach(r=>r.onclick=()=>{const on=!r.classList.contains('act');rowsW.forEach(x=>x.classList.remove('act'));r.classList.toggle('act',on)});
+$('#bs').click();
+</script></body></html>
