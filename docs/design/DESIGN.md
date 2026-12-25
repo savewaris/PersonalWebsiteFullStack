@@ -2,14 +2,20 @@
 
 Read by: the owner, partners, clients, every AI agent and every factory skill. If this file and a screen disagree, the file wins until the owner approves a change here.
 
+**Style approval:** NOT APPROVED
+Only after the owner says yes to the whole style page (`docs/design/style-page.html`), replace with the date and the owner's exact words. An agent never approves it. While it says NOT APPROVED, every visible change needs a preview and a yes.
+
 ## 1. Tokens (the only colours, fonts and sizes allowed)
-- Source file: `src/app/globals.css` (`:root`). Never hard-code a value that is not in it.
-- Colours: `--bg-primary #000000` page; `--bg-secondary #0A0A0A` cards; `--bg-tertiary rgba(255,255,255,.04)` and `--bg-elevated rgba(255,255,255,.08)` surfaces; `--text-primary #EDEDED`, `--text-secondary #878787`, `--text-tertiary #5E5E5E`; `--accent #5e6ad2` actions and focus (`--accent-hover #7b85e0`, `--accent-glow`); `--danger #ef4444` errors only; `--border` and `--border-hover` lines. Aliases: `--bg-card`, `--bg-card-hover`, `--border-subtle`, `--accent-primary`, `--text-muted`.
-- Fonts: `--font-sans` Inter for text; `--font-display` Outfit for headings. Sizes: `--font-size-xs..2xl`.
-- Radius: `--radius-sm 8px` controls, `--radius-md 16px` cards, `--radius-lg 24px`, `--radius-full` pills. Shadow: `--shadow-xl`.
-- Motion: `--motion-fast 100ms` press feedback, `--motion-base 200ms` slides and fades, `--motion-ease cubic-bezier(.25,.8,.25,1)`. Transform and opacity only.
-- **Public home page only (look D, approved; admin keeps the tokens above):** page `#fffaf2`, card `#fff`, soft `#ffefd9`, ink `#2b2140`, muted `#5d5473`, action `#6b3df5`, mint `#7ee8c2`, peach `#ffb86b`. Fonts: Fredoka headings, Nunito text. Define them as tokens scoped to the public page.
-- Public page motion: side entrance 48px/400ms once; hover focus 200ms; filter indicator 250ms; 3D phone swing 400ms with about 10% overshoot. Reduce motion: fades only.
+- Source file: `src/app/globals.css` (`:root`). Never hard-code a value that is not in it. Items marked **(new)** are not in that file yet; the first code PR after approval adds or changes them.
+- Page and surfaces: `--bg-primary #000000` page; `--bg-secondary #0A0A0A` cards; `#161616` raised (fields, tags, hover) **(new, replaces the see-through white `--bg-tertiary` / `--bg-elevated`)**; `#242424` lines **(new, replaces see-through white `--border`)**, `#333333` around fields and second-choice buttons.
+- Text: `--text-primary #EDEDED`; `--text-secondary #8F8F8F` **(new, was `#878787`)**. `--text-tertiary #5E5E5E` is only 3.05:1 on cards: never for words.
+- Visitor pages accent: green `#10B981`, light green `#34D399` for words, `#0B2A20` behind the chosen item **(new tokens; the green is hard-coded today)**. Black words on green; white on green fails contrast. The main button in the hero is `#EDEDED` with black words.
+- Admin accent: `--accent #5E6AD2` with white words; `#8F98E8` for words **(new, was `--accent-hover #7B85E0`)**; `#171930` behind the chosen item **(new)**.
+- `--danger #EF4444`: errors and delete only.
+- Fonts: `--font-display` Outfit for headings, `--font-sans` Inter for text. Sizes: 36 headline (26 on phones), 24 section, 18 card, 16 text, 14 small, 12 tags; 11 only under phone menu icons.
+- Space: 8, 12, 16, 24, 32px. Radius: `--radius-sm 8px` controls, `--radius-md 16px` cards inside a section and tables, `--radius-lg 24px` big boxes, `--radius-full` filters.
+- Motion: `--motion-fast 100ms` press, `--motion-base 200ms` slides and fades, 250ms opening, `--motion-ease cubic-bezier(.25,.8,.25,1)`. Transform and opacity only.
+- Icons: Font Awesome (`react-icons/fa`) only. Brand logos it lacks may come from `react-icons/si`.
 
 ## 2. Components (numbered, so everyone names the same thing)
 | Id | What it is | Used on | Source file |
@@ -22,25 +28,35 @@ Read by: the owner, partners, clients, every AI agent and every factory skill. I
 | C-06 | SortableTable and RowActions (Edit + menu) | Admin | `src/components/admin/SortableTable.tsx`, `RowActions.tsx` |
 | C-07 | StatusToggleButtons (visible / featured) | Admin | `src/components/admin/StatusToggleButtons.tsx` |
 | C-08 | Dashboard stat card | Admin | `src/app/admin/page.tsx` |
-| C-09 | Avatar hero | Home | new |
-| C-10 | Guide avatar (pose and bubble per section) | Home | new |
-| C-11 | Side entrance wrapper | Home | `src/components/FadeIn.tsx` |
-| C-12 | Role cards | Home | new |
-| C-13 | Recent work list with hover focus | Home | new, replaces project cards |
-| C-14 | Featured project 3D phone | Home | new |
-| C-15 | Work filter chips | Home | new |
+
+C-09 to C-15 belonged to look D, which the owner rejected. Do not reuse those numbers.
+
+### Kinds of screen (a new kind needs a preview and a yes)
+Home sections, list, table, form, pop-up window, dashboard, sign in, page not found.
 
 ## 3. Rules
-- Accessibility: text contrast at least 4.5:1 (3:1 large text); touch targets at least 44px on phones; every icon-only control has an accessible name; honour `prefers-reduced-motion`.
+- Accessibility: text contrast at least 4.5:1 (3:1 large text); touch targets at least 44px; every icon-only control has an accessible name; honour `prefers-reduced-motion`.
 - Wording: plain words; say what happened and what to do next.
-- Motion: every button, tab, toggle and list change responds (press scale 0.96 within 100ms; sliding indicators for active states).
+- **When to animate:** press feedback, a state or value that changes, moving between screens, opening and closing, adding or removing a list item, waiting. Nothing else: no entrance animation on every section, no looping decoration. 150-300ms (press 100ms); reduce-motion fades instead.
 - One style across every page. Need a new look? Change a token or component here first.
+- Dark only. On 2026-12-24 the owner rejected the light look D after seeing it live: "revert to dark version, I hate this one".
 - PR titles use conventional-commit types (`feat`, `fix`, `docs`, ...).
 
-## 4. Automatic checks
-- `npm run test:ui` : WCAG 2.2 AA (axe), responsive overflow, touch targets (currently 24px minimum; raised to 44px on phones by the approved G-02 fix), landmarks, reduced motion.
+## 4. No AI slop (check every built screen; one hit = fix before the PR)
+- Purple-to-blue gradients, glow, glass blur or gradient text.
+- Emoji used as icons, or icons from more than one set.
+- A wall of identical rounded cards, or cards inside cards inside cards, where a plain list would do.
+- Big empty slogans instead of what the screen does.
+- Decorative charts, made-up numbers, fake reviews or fake logos.
+- Everything centred, everything the same size, no clear first thing to look at.
+- Default library look with nothing from sections 1 and 2 applied.
 
-## 5. Approval log (append only)
+Known hits today, to fix after approval: gradients in `HeroSection`, `page`, `Certifications`, `ExperienceEducation`, `Projects`, `not-found` and admin `.recommendSection` styles; emoji in public section headings, chips and several admin pages; looping pulses; entrance fades in `MotionWrappers.tsx`.
+
+## 5. Automatic checks
+- `npm run test:ui` : WCAG 2.2 AA (axe), responsive overflow, touch targets (the check allows 24px; the rule above is 44px), landmarks, reduced motion.
+
+## 6. Approval log (append only)
 | Date | Change | Owner's words | Issue / PR |
 |---|---|---|---|
 | 2026-12-16 | F-01..F-07: nav labels, skills show-all, dashboard header and cards, projects row actions, analytics names, motion tokens | "Fix" on all 7 cards | #113-#119 / PRs #120-#125 |
@@ -58,7 +74,5 @@ Read by: the owner, partners, clients, every AI agent and every factory skill. I
 | 2026-12-17 | DL2 F-01..F-03: 44px dialog close, fields and Socials chips on touch tablets; Socials tags 12px | "F-01: Fix F-02: Fix F-03: Fix" | filed with this PR |
 | 2026-12-24 | P F-01..F-08: avatar hero, guide avatar, side entrances, role cards, recent work list, hover focus, 3D featured phone (Tiddy Studio), work filters; preview `portfolio-refs-preview.html` | "F-01..F-08: Fix", F-07 "use tiddy studio instead" | filed with this PR |
 
-## 6. How to change this guide
+## 7. How to change this guide
 Propose a change with `/factory-design` (preview first), wait for the owner's written yes, then edit this file in the same pull request as the code.
-
-> 2026-12-24: the owner rejected look D after seeing it live ("revert to dark version, I hate this one"). It was reverted; the dark tokens in section 1 apply to every page. The look D lines above and C-09..C-15 are void.
